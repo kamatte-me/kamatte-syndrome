@@ -55,12 +55,13 @@ pnpm workspaceと[Turborepo](https://turborepo.dev/)を使用したモノレポ�
 │   ├── github-actions-artifacts/     # GitHub Actions Artifact操作の共通処理
 │   ├── image-optimization-core/
 │   ├── oembed-endpoint-resolver/
-│   ├── remark-gfm-subset/
-│   ├── remark-mdx-url-embed/
+│   ├── satteri-mdast-newline-to-break/
+│   ├── satteri-mdast-url-embed/
 │   ├── sitemap-generator/
 │   ├── tsconfig/
 │   ├── vite-plugin-optimized-social-image/
-│   └── vite-plugin-react-optimized-responsive-image/
+│   ├── vite-plugin-react-optimized-responsive-image/
+│   └── vite-plugin-satteri-mdx/
 ├── pnpm-workspace.yaml
 ├── package.json
 └── turbo.json
