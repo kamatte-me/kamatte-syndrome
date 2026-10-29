@@ -13,7 +13,7 @@ export function OEmbedView({ metadata, url, className }: OEmbedViewProps) {
     return (
       <a
         className={cn(
-          'not-prose block overflow-hidden border border-cutout-hole no-underline',
+          'not-prose border-cutout-hole block overflow-hidden border no-underline',
           className,
         )}
         href={url}

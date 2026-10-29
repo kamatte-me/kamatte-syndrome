@@ -12,7 +12,7 @@ export function CultureCard({ item, onOpen }: CultureCardProps) {
     <li>
       <button
         type="button"
-        className="group grid aspect-square w-full cursor-pointer grid-rows-[minmax(0,1fr)_auto] overflow-hidden border border-cutout-hole text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-hole"
+        className="group border-cutout-hole focus-visible:outline-cutout-hole grid aspect-square w-full cursor-pointer grid-rows-[minmax(0,1fr)_auto] overflow-hidden border text-left focus-visible:outline focus-visible:outline-2"
         onClick={() => onOpen(item.slug)}
       >
         <span
@@ -36,7 +36,7 @@ export function CultureCard({ item, onOpen }: CultureCardProps) {
             className={cultureCardStyles.playIndicator}
           />
         </span>
-        <span className="flex min-h-20 items-center justify-center p-4 text-center font-bold text-cutout-hole text-lg leading-snug [word-break:auto-phrase]">
+        <span className="text-cutout-hole flex min-h-20 items-center justify-center p-4 text-center text-lg leading-snug font-bold [word-break:auto-phrase]">
           {item.name}
         </span>
       </button>

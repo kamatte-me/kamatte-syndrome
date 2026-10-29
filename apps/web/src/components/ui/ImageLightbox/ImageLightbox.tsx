@@ -489,7 +489,7 @@ export function ImageLightbox({
         ref={closeButtonRef}
         type="button"
         aria-label="画像の拡大表示を閉じる"
-        className={`${styles.closeControl} ${closeControlClassName} cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-readable focus-visible:outline-offset-[-2px]`}
+        className={`${styles.closeControl} ${closeControlClassName} focus-visible:outline-cutout-readable cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]`}
         data-image-lightbox-close=""
         onClick={handleCloseClick}
         onPointerCancel={handleClosePointerCancel}

@@ -44,12 +44,14 @@ export type ContentImageProps =
     });
 
 export function createReactImage(image: ImageVariantEntry) {
+  // biome-ignore lint/correctness/noComponentHookFactories: Factories are called once per imported image module, not during render.
   return function ReactImage(props: ReactImageProps) {
     return <ContentImage {...props} image={image} />;
   };
 }
 
 export function createReactImageCollection(manifest: ImageVariantManifest) {
+  // biome-ignore lint/correctness/noComponentHookFactories: Factories are called once per imported image module, not during render.
   return function ReactImageCollection(props: ReactImageCollectionProps) {
     return <ContentImage {...props} manifest={manifest} />;
   };

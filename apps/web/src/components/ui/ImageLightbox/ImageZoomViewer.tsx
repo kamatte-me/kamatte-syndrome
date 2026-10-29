@@ -503,7 +503,7 @@ export function ImageZoomViewer({
       aria-busy={imageStatus === 'loading'}
       aria-describedby={instructionsId}
       aria-label="画像ズームビューアー"
-      className={`${styles.viewerRoot} flex min-h-0 flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-readable focus-visible:outline-offset-[-2px]`}
+      className={`${styles.viewerRoot} focus-visible:outline-cutout-readable flex min-h-0 flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]`}
       tabIndex={0}
     >
       <p className="sr-only" id={instructionsId}>
@@ -528,7 +528,7 @@ export function ImageZoomViewer({
 
       {imageStatus === 'error' ? (
         <p
-          className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center p-4 text-center font-display font-normal text-7xl text-cutout-hole leading-none sm:text-8xl md:text-9xl"
+          className="font-display text-cutout-hole pointer-events-none absolute inset-0 z-[1] flex items-center justify-center p-4 text-center text-7xl leading-none font-normal sm:text-8xl md:text-9xl"
           role="alert"
         >
           <span aria-hidden="true">Error</span>

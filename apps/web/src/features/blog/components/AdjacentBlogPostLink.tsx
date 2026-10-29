@@ -21,7 +21,7 @@ export function AdjacentBlogPostLink({
   return (
     <Link
       aria-label={`${label}: ${post.title}`}
-      className="group inline-flex h-full max-w-full items-start gap-1.5 text-cutout-hole hover:text-cutout-hole sm:gap-3"
+      className="group text-cutout-hole hover:text-cutout-hole inline-flex h-full max-w-full items-start gap-1.5 sm:gap-3"
       params={{ slug: post.slug }}
       to="/blog/$slug"
     >
@@ -29,8 +29,8 @@ export function AdjacentBlogPostLink({
         <Icon className="size-6 self-center sm:size-8" src={iconUrl} />
       ) : null}
       <span className={cn('min-w-0', !isPrevious && 'text-right')}>
-        <span className="block text-cutout-muted text-xs">{label}</span>
-        <span className="block font-medium text-sm [overflow-wrap:anywhere] group-hover:underline sm:text-base">
+        <span className="text-cutout-muted block text-xs">{label}</span>
+        <span className="block text-sm font-medium [overflow-wrap:anywhere] group-hover:underline sm:text-base">
           {post.title}
         </span>
       </span>

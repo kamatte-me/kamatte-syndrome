@@ -25,7 +25,7 @@ export function LinkCardView({ url, state, className }: LinkCardViewProps) {
   return (
     <a
       className={cn(
-        'not-prose grid h-32 overflow-hidden border border-cutout-hole text-cutout-hole no-underline',
+        'not-prose border-cutout-hole text-cutout-hole grid h-32 overflow-hidden border no-underline',
         styles.card,
         hasImage
           ? 'grid-cols-[minmax(0,1fr)_8rem] sm:grid-cols-[minmax(0,1fr)_160px] md:grid-cols-[minmax(0,1fr)_auto]'
@@ -37,20 +37,20 @@ export function LinkCardView({ url, state, className }: LinkCardViewProps) {
       target="_blank"
     >
       <span className="flex min-h-full min-w-0 flex-col gap-1.5 p-3 sm:p-4">
-        <span className="line-clamp-2 min-w-0 font-bold text-sm leading-5">
+        <span className="line-clamp-2 min-w-0 text-sm leading-5 font-bold">
           {title}
         </span>
         {description ? (
           <span
             className={cn(
-              'line-clamp-2 text-cutout-readable text-xs leading-4',
+              'text-cutout-readable line-clamp-2 text-xs leading-4',
               styles.readableText,
             )}
           >
             {description}
           </span>
         ) : null}
-        <span className="mt-auto flex min-w-0 items-center gap-1.5 text-cutout-muted text-xs leading-4">
+        <span className="text-cutout-muted mt-auto flex min-w-0 items-center gap-1.5 text-xs leading-4">
           {metadata?.favicon ? (
             <img
               alt=""
@@ -64,7 +64,7 @@ export function LinkCardView({ url, state, className }: LinkCardViewProps) {
         </span>
       </span>
       {image ? (
-        <span className="min-h-full overflow-hidden border-cutout-hole border-l bg-transparent md:w-auto md:max-w-64">
+        <span className="border-cutout-hole min-h-full overflow-hidden border-l bg-transparent md:w-auto md:max-w-64">
           <img
             alt=""
             className="h-full w-full object-cover md:w-auto md:max-w-64 md:object-contain"

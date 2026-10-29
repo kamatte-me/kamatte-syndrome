@@ -3,7 +3,7 @@ import { SubscribeSection } from './SubscribeSection';
 export function DonationSection() {
   return (
     <SubscribeSection heading="お布施">
-      <p className="text-base text-cutout-readable">
+      <p className="text-cutout-readable text-base">
         え、ぼくを信仰してる？
         <br />
         特に何の関係もないのですが、
@@ -11,7 +11,7 @@ export function DonationSection() {
           href="https://www.amazon.jp/hz/wishlist/ls/1ILW0SXR5ZNR6?ref_=wl_share"
           target="_blank"
           rel="noreferrer"
-          className="text-cutout-hole underline decoration-cutout-hole underline-offset-4 hover:text-cutout-hole"
+          className="text-cutout-hole decoration-cutout-hole hover:text-cutout-hole underline underline-offset-4"
         >
           これ
         </a>

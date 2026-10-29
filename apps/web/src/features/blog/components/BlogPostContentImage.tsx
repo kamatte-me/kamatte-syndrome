@@ -26,7 +26,7 @@ export function BlogPostContentImage({
     <ImageLightboxTrigger
       alt={alt}
       originalSrc={src}
-      className="mx-auto my-[2em] block w-fit [&>picture]:block [&>picture]:max-w-full [&_img]:my-0 [&_picture]:my-0"
+      className="mx-auto my-[2em] block w-fit [&_img]:my-0 [&_picture]:my-0 [&>picture]:block [&>picture]:max-w-full"
     >
       {image}
     </ImageLightboxTrigger>

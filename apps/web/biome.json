@@ -11,10 +11,12 @@
     },
     "rules": {
       "nursery": {
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "level": "error",
           "fix": "safe"
-        },
+        }
+      },
+      "suspicious": {
         "useBaseline": {
           "level": "error",
           "options": {
