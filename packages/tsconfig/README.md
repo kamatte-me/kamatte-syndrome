@@ -14,12 +14,12 @@
 
 ## Presets
 
-| Preset | 用途 |
-| --- | --- |
-| `tsconfig.base.json` | strictnessやmodule resolutionなど、全環境で共有する基本設定 |
+| Preset                  | 用途                                                                      |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `tsconfig.base.json`    | strictnessやmodule resolutionなど、全環境で共有する基本設定               |
 | `tsconfig.browser.json` | DOMを使えるbrowser向けコード、またはNode.js APIに依存しないshared package |
-| `tsconfig.react.json` | React/TSXを含むbrowser向けコード |
-| `tsconfig.node.json` | Vite configなど、Node.js上で実行されるtooling/config code |
+| `tsconfig.react.json`   | React/TSXを含むbrowser向けコード                                          |
+| `tsconfig.node.json`    | Vite configなど、Node.js上で実行されるtooling/config code                 |
 
 `tsconfig.react.json`は`tsconfig.browser.json`を継承し、`jsx: "react-jsx"`だけを追加します。
 

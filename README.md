@@ -94,16 +94,16 @@ pnpm install
 
 すべてリポジトリルートで実行します。
 
-| コマンド | 内容 |
-| --- | --- |
-| `pnpm dev` | Webアプリの開発サーバーを起動 |
-| `pnpm build` | すべてのworkspaceパッケージとアプリをビルド |
-| `pnpm start` | ビルド済みアプリを起動 |
-| `pnpm lint` | Biomeによるフォーマット・lintチェック |
-| `pnpm lint:fix` | Biomeによる安全な自動修正 |
-| `pnpm typecheck` | workspace全体のTypeScript型チェック |
-| `pnpm test` | workspace全体のVitestテスト |
-| `pnpm vercel:env:pull` | Vercelの環境変数を各workspaceに取得 |
+| コマンド               | 内容                                        |
+| ---------------------- | ------------------------------------------- |
+| `pnpm dev`             | Webアプリの開発サーバーを起動               |
+| `pnpm build`           | すべてのworkspaceパッケージとアプリをビルド |
+| `pnpm start`           | ビルド済みアプリを起動                      |
+| `pnpm lint`            | Biomeによるフォーマット・lintチェック       |
+| `pnpm lint:fix`        | Biomeによる安全な自動修正                   |
+| `pnpm typecheck`       | workspace全体のTypeScript型チェック         |
+| `pnpm test`            | workspace全体のVitestテスト                 |
+| `pnpm vercel:env:pull` | Vercelの環境変数を各workspaceに取得         |
 
 Webアプリだけを対象にする場合は、たとえば`pnpm --filter web test`のように`--filter web`を付けます。
 

@@ -27,6 +27,16 @@
       "quoteStyle": "single"
     }
   },
+  "markdown": {
+    "formatter": {
+      "formatEmbeds": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
   "assist": {
     "actions": {
       "source": {
@@ -34,20 +44,24 @@
       }
     }
   },
-  "markdown": {
-    "formatter": {
-      "enabled": false
+  "overrides": [
+    {
+      "includes": ["pnpm-lock.yaml", ".agents/skills/**"],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "enabled": false
+      },
+      "assist": {
+        "enabled": false
+      }
     },
-    "linter": {
-      "enabled": false
+    {
+      "includes": ["AGENTS.md"],
+      "formatter": {
+        "enabled": false
+      }
     }
-  },
-  "yaml": {
-    "formatter": {
-      "enabled": false
-    },
-    "linter": {
-      "enabled": false
-    }
-  }
+  ]
 }
