@@ -97,7 +97,7 @@ export const OEmbedHtml = memo(
           styles.root,
           'w-full [&_iframe]:max-w-full [&_iframe]:border-0 [&_img]:max-w-full',
           fitIframes
-            ? 'h-full [&_iframe]:h-full [&_iframe]:max-h-full [&_iframe]:w-full [&_img]:max-h-full'
+            ? 'h-full [&_iframe]:size-full [&_iframe]:max-h-full [&_img]:max-h-full'
             : 'my-3 overflow-hidden',
         )}
         data-oembed-height-sync-key={heightSyncKey}

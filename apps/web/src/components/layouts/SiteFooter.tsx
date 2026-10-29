@@ -9,7 +9,7 @@ const policyLinks = [
 export function SiteFooter() {
   return (
     <footer className="grid shrink-0 justify-items-center gap-3 px-4 pt-5 pb-6 text-center sm:px-8 lg:px-10">
-      <p className="text-cutout-hole m-0 text-xs leading-normal">
+      <p className="m-0 text-xs leading-normal text-cutout-hole">
         © {copyrightStartYear} {englishSiteName}
       </p>
       <nav
@@ -20,7 +20,7 @@ export function SiteFooter() {
           <Link
             key={link.to}
             to={link.to}
-            className="text-cutout-hole focus-visible:outline-cutout-hole text-xs leading-none underline-offset-4 hover:underline hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="text-xs leading-none text-cutout-hole underline-offset-4 hover:underline hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cutout-hole"
           >
             {link.label}
           </Link>

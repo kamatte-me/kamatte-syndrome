@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import closeFillIcon from '@/assets/icons/close_fill.svg';
 import unhappyDizzyFillIcon from '@/assets/icons/unhappy_dizzy_fill.svg?inline';
 import { Icon } from '@/components/ui/Icon';
+import { cn } from '@/utils/classNames';
 import { addViewportListeners, createRafScheduler } from '@/utils/viewportRaf';
 import styles from './ImageLightbox.module.css';
 import { ImageZoomViewer } from './ImageZoomViewer';
@@ -427,7 +428,7 @@ export function ImageLightbox({
       ref={dialogRef}
       aria-label="画像の拡大表示"
       aria-modal="true"
-      className={`${styles.overlay} ${overlayClassName}`}
+      className={cn(styles.overlay, overlayClassName)}
       role="dialog"
       tabIndex={-1}
     >
@@ -489,7 +490,11 @@ export function ImageLightbox({
         ref={closeButtonRef}
         type="button"
         aria-label="画像の拡大表示を閉じる"
-        className={`${styles.closeControl} ${closeControlClassName} focus-visible:outline-cutout-readable cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]`}
+        className={cn(
+          styles.closeControl,
+          closeControlClassName,
+          'cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cutout-readable',
+        )}
         data-image-lightbox-close=""
         onClick={handleCloseClick}
         onPointerCancel={handleClosePointerCancel}
@@ -504,7 +509,10 @@ export function ImageLightbox({
       </button>
 
       <div
-        className={`${styles.viewerLayer} absolute inset-0 flex min-h-0 overflow-hidden`}
+        className={cn(
+          styles.viewerLayer,
+          'absolute inset-0 flex min-h-0 overflow-hidden',
+        )}
       >
         <ImageZoomViewer
           key={src}

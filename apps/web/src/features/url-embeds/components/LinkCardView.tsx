@@ -25,7 +25,7 @@ export function LinkCardView({ url, state, className }: LinkCardViewProps) {
   return (
     <a
       className={cn(
-        'not-prose border-cutout-hole text-cutout-hole grid h-32 overflow-hidden border no-underline',
+        'not-prose grid h-32 overflow-hidden border border-cutout-hole text-cutout-hole no-underline',
         styles.card,
         hasImage
           ? 'grid-cols-[minmax(0,1fr)_8rem] sm:grid-cols-[minmax(0,1fr)_160px] md:grid-cols-[minmax(0,1fr)_auto]'
@@ -43,18 +43,18 @@ export function LinkCardView({ url, state, className }: LinkCardViewProps) {
         {description ? (
           <span
             className={cn(
-              'text-cutout-readable line-clamp-2 text-xs leading-4',
+              'line-clamp-2 text-xs leading-4 text-cutout-readable',
               styles.readableText,
             )}
           >
             {description}
           </span>
         ) : null}
-        <span className="text-cutout-muted mt-auto flex min-w-0 items-center gap-1.5 text-xs leading-4">
+        <span className="mt-auto flex min-w-0 items-center gap-1.5 text-xs leading-4 text-cutout-muted">
           {metadata?.favicon ? (
             <img
               alt=""
-              className="h-3.5 w-3.5 shrink-0 rounded-sm"
+              className="size-3.5 shrink-0 rounded-sm"
               height={16}
               src={metadata.favicon}
               width={16}
@@ -64,10 +64,10 @@ export function LinkCardView({ url, state, className }: LinkCardViewProps) {
         </span>
       </span>
       {image ? (
-        <span className="border-cutout-hole min-h-full overflow-hidden border-l bg-transparent md:w-auto md:max-w-64">
+        <span className="min-h-full overflow-hidden border-l border-cutout-hole bg-transparent md:w-auto md:max-w-64">
           <img
             alt=""
-            className="h-full w-full object-cover md:w-auto md:max-w-64 md:object-contain"
+            className="size-full object-cover md:w-auto md:max-w-64 md:object-contain"
             loading="lazy"
             src={image}
           />

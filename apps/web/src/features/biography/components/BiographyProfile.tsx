@@ -32,7 +32,7 @@ export function BiographyProfile({ history }: BiographyProfileProps) {
           href={authorGitHubUrl}
           target="_blank"
           rel="noreferrer"
-          className="border-cutout-hole text-cutout-hole inline-flex items-center gap-2 rounded-full border px-4 py-2 text-base leading-none font-bold"
+          className="inline-flex items-center gap-2 rounded-full border border-cutout-hole px-4 py-2 text-base leading-none font-bold text-cutout-hole"
         >
           <img
             src={githubIcon}

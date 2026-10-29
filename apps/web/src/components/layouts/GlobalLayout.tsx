@@ -45,7 +45,7 @@ export function GlobalLayout({ children }: { children: ReactNode }) {
     <div className={cn(styles.shell, 'relative min-h-dvh p-2 sm:p-5')}>
       <PsychedelicBackground />
       <CutoutFilter />
-      <div className="text-cutout-hole relative z-[1] min-h-[calc(100dvh-16px)] sm:min-h-[calc(100dvh-40px)]">
+      <div className="relative z-[1] min-h-[calc(100dvh-16px)] text-cutout-hole sm:min-h-[calc(100dvh-40px)]">
         <div
           aria-hidden="true"
           className={cn(

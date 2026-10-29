@@ -29,7 +29,7 @@ export function CultureItemModal({ item, onClose }: CultureItemModalProps) {
           </div>
 
           <div className="flex flex-col gap-5 p-5 md:contents [@media_(orientation:landscape)_and_(max-width:767px)_and_(max-height:500px)]:min-h-0 [@media_(orientation:landscape)_and_(max-width:767px)_and_(max-height:500px)]:flex-1 [@media_(orientation:landscape)_and_(max-width:767px)_and_(max-height:500px)]:p-5">
-            <header className="border-cutout-hole shrink-0 border-b pb-3 md:col-span-2 md:col-start-1 md:row-start-1 md:mx-7 md:mt-6 md:pb-4">
+            <header className="shrink-0 border-b border-cutout-hole pb-3 md:col-span-2 md:col-start-1 md:row-start-1 md:mx-7 md:mt-6 md:pb-4">
               <h2
                 className="text-3xl leading-tight font-bold md:text-center lg:text-4xl"
                 id="culture-modal-title"

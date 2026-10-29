@@ -14,7 +14,7 @@ export function PortfolioItemCard({ item }: PortfolioItemCardProps) {
   const link = item.link || undefined;
 
   return (
-    <li className="border-cutout-hole border">
+    <li className="border border-cutout-hole">
       <div className="grid items-start gap-5 p-4 sm:p-6 md:grid-cols-[minmax(9rem,11rem)_1fr] md:gap-6">
         <PortfolioImage item={item} link={link} />
 
@@ -28,7 +28,7 @@ export function PortfolioItemCard({ item }: PortfolioItemCardProps) {
                   href={link}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-cutout-hole hover:text-cutout-hole inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 text-cutout-hole hover:text-cutout-hole"
                 >
                   {item.name}
                   <Icon className="size-4" src={externalLinkIcon} />

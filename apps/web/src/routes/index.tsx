@@ -23,7 +23,7 @@ function App() {
           aria-hidden="true"
           className={cn(
             styles.logoMask,
-            'bg-cutout-hole block h-40 w-full max-w-80 sm:h-48 sm:max-w-[24rem] md:h-56 md:max-w-[28rem] lg:h-60 lg:max-w-[30rem]',
+            'block h-40 w-full max-w-80 bg-cutout-hole sm:h-48 sm:max-w-[24rem] md:h-56 md:max-w-[28rem] lg:h-60 lg:max-w-[30rem]',
           )}
         />
       </h1>
@@ -45,7 +45,7 @@ function App() {
         <div
           className={cn(
             styles.speechBubble,
-            'text-cutout-hole relative order-1 max-w-full translate-y-3 px-6 pt-4 pb-5 sm:px-7 sm:pt-5 sm:pb-6 md:order-2 md:-translate-y-5 md:px-8 md:pt-7 md:pb-7 lg:-translate-y-6 lg:px-9 lg:pt-8 lg:pb-8',
+            'relative order-1 max-w-full translate-y-3 px-6 pt-4 pb-5 text-cutout-hole sm:px-7 sm:pt-5 sm:pb-6 md:order-2 md:-translate-y-5 md:px-8 md:py-7 lg:-translate-y-6 lg:px-9 lg:py-8',
           )}
         >
           <span aria-hidden="true" className={styles.speechBubbleShape} />

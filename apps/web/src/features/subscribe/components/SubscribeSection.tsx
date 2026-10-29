@@ -14,9 +14,9 @@ export function SubscribeSection({
   return (
     <section
       {...props}
-      className={cn('border-cutout-hole border p-4 sm:p-6', className)}
+      className={cn('border border-cutout-hole p-4 sm:p-6', className)}
     >
-      <h2 className="border-cutout-hole text-cutout-hole mb-6 border-b pb-3 text-2xl leading-tight font-bold sm:text-3xl">
+      <h2 className="mb-6 border-b border-cutout-hole pb-3 text-2xl leading-tight font-bold text-cutout-hole sm:text-3xl">
         {heading}
       </h2>
 

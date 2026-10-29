@@ -59,9 +59,9 @@ export function BlogPagination({
         />
       )}
 
-      <p className="font-display text-cutout-hole min-w-24 text-center leading-none font-normal tabular-nums">
+      <p className="min-w-24 text-center font-display leading-none font-normal text-cutout-hole tabular-nums">
         <span className="text-4xl">{currentPage}</span>
-        <span className="text-cutout-muted text-2xl">
+        <span className="text-2xl text-cutout-muted">
           <span className="mx-1">/</span>
           {totalPages}
         </span>

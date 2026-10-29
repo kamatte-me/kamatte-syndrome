@@ -14,7 +14,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
       <Link
         to="/blog/$slug"
         params={{ slug: post.slug }}
-        className="border-cutout-hole flex gap-4 border p-4 sm:gap-6 sm:p-6"
+        className="flex gap-4 border border-cutout-hole p-4 sm:gap-6 sm:p-6"
       >
         <div className="size-18 shrink-0 overflow-hidden sm:size-30">
           <ContentImage
@@ -32,7 +32,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
           <h2 className="text-lg leading-snug font-bold sm:text-2xl">
             {post.title}
           </h2>
-          <div className="text-cutout-muted mt-2 text-sm">
+          <div className="mt-2 text-sm text-cutout-muted">
             {formatPostDate(post.publishedAt)}
           </div>
         </div>

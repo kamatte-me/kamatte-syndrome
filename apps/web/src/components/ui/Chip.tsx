@@ -13,7 +13,7 @@ export function Chip({ asChild = false, className, ...props }: ChipProps) {
     <Component
       {...props}
       className={cn(
-        'border-cutout-hole text-cutout-hole inline-flex w-fit max-w-full rounded-full border px-3 py-1 text-xs',
+        'inline-flex w-fit max-w-full rounded-full border border-cutout-hole px-3 py-1 text-xs text-cutout-hole',
         className,
       )}
     />

@@ -19,7 +19,20 @@
       "test": "recommended"
     },
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "nursery": {
+        "useTailwindSortedClasses": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "useTailwindShorthandClasses": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "useTailwindStaticClassStrings": "error",
+        "noTailwindRawColors": "error",
+        "noTailwindLegacyUtilities": "error"
+      }
     }
   },
   "javascript": {

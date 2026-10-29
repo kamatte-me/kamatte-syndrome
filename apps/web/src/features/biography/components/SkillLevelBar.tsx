@@ -14,7 +14,7 @@ export function SkillLevelBar({ level, name }: SkillLevelBarProps) {
       role="progressbar"
     >
       <div
-        className="bg-cutout-hole h-full rounded-full"
+        className="h-full rounded-full bg-cutout-hole"
         style={{ width: `${level}%` }}
       />
     </div>

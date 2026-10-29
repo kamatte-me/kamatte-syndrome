@@ -17,7 +17,7 @@ export function LineOfficialAccountSection() {
           />
           <a
             href="https://lin.ee/ZsmmUMP"
-            className="focus-visible:outline-cutout-hole inline-flex hover:opacity-85 focus-visible:outline focus-visible:outline-2"
+            className="inline-flex hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-hole"
           >
             <LineButtonImage
               alt="友だち追加"
@@ -30,7 +30,7 @@ export function LineOfficialAccountSection() {
           </a>
         </div>
 
-        <div className="text-cutout-readable grid gap-5 text-base">
+        <div className="grid gap-5 text-base text-cutout-readable">
           <p>
             めったに更新されないことで一定の評価を得ているこのブログ。
             <br />
@@ -38,7 +38,7 @@ export function LineOfficialAccountSection() {
           </p>
           <p>
             そんなキミのために、LINEで
-            <b className="text-cutout-hole font-bold">ブログの更新を通知</b>
+            <b className="font-bold text-cutout-hole">ブログの更新を通知</b>
             するぞ！！！
             <br />
             登録してライバルに差をつけろ！！！

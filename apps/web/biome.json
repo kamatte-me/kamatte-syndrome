@@ -10,12 +10,6 @@
       "react": "recommended"
     },
     "rules": {
-      "nursery": {
-        "useTailwindSortedClasses": {
-          "level": "error",
-          "fix": "safe"
-        }
-      },
       "suspicious": {
         "useBaseline": {
           "level": "error",
@@ -38,6 +32,9 @@
       }
     }
   ],
+  "tailwind": {
+    "stylesheet": "./src/styles.css"
+  },
   "css": {
     "parser": {
       "tailwindDirectives": true
