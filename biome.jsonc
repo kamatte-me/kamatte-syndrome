@@ -1,0 +1,87 @@
+{
+  "$schema": "node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main"
+  },
+  "files": {
+    "ignoreUnknown": true
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space"
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "test": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      // These rules belong to apps/web but must stay in the root config:
+      // nested configs don't trigger the project scan that loads
+      // tailwind.stylesheet, so theme tokens sort as unknown classes.
+      // Move them to apps/web/biome.jsonc once this is fixed.
+      // https://github.com/biomejs/biome/issues/12936
+      "nursery": {
+        "useTailwindSortedClasses": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "useTailwindShorthandClasses": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "useTailwindStaticClassStrings": "error",
+        "noTailwindRawColors": "error",
+        "noTailwindLegacyUtilities": "error"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "formatEmbeds": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // .claude/skills/* are symlinks to .agents/skills/*. Biome follows them
+      // (since 2.6.9), so both paths must be excluded.
+      "includes": ["pnpm-lock.yaml", ".agents/skills/**", ".claude/skills/**"],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "enabled": false
+      },
+      "assist": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["AGENTS.md"],
+      "formatter": {
+        "enabled": false
+      }
+    }
+  ]
+}

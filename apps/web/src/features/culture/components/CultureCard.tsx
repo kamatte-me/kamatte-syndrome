@@ -36,7 +36,7 @@ export function CultureCard({ item, onOpen }: CultureCardProps) {
             className={cultureCardStyles.playIndicator}
           />
         </span>
-        <span className="flex min-h-20 items-center justify-center p-4 text-center font-bold text-cutout-hole text-lg leading-snug [word-break:auto-phrase]">
+        <span className="flex min-h-20 items-center justify-center p-4 text-center text-lg leading-snug font-bold [word-break:auto-phrase] text-cutout-hole">
           {item.name}
         </span>
       </button>

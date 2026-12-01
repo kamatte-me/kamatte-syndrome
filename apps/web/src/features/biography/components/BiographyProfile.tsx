@@ -23,7 +23,7 @@ export function BiographyProfile({ history }: BiographyProfileProps) {
 
       <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
         <div>
-          <h2 className="font-display font-normal text-5xl leading-none sm:text-6xl">
+          <h2 className="font-display text-5xl leading-none font-normal sm:text-6xl">
             {author}
           </h2>
         </div>
@@ -32,7 +32,7 @@ export function BiographyProfile({ history }: BiographyProfileProps) {
           href={authorGitHubUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-cutout-hole px-4 py-2 font-bold text-base text-cutout-hole leading-none"
+          className="inline-flex items-center gap-2 rounded-full border border-cutout-hole px-4 py-2 text-base leading-none font-bold text-cutout-hole"
         >
           <img
             src={githubIcon}

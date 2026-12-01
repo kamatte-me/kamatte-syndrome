@@ -32,7 +32,7 @@ export function ImageLightboxTrigger({
       data-image-lightbox-trigger=""
       data-image-lightbox-src={originalSrc}
       className={cn(
-        'inline-block max-w-full cursor-zoom-in appearance-none border-0 bg-transparent p-0 align-middle leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-readable focus-visible:outline-offset-4',
+        'inline-block max-w-full cursor-zoom-in appearance-none border-0 bg-transparent p-0 align-middle leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cutout-readable',
         className,
       )}
     >

@@ -18,10 +18,9 @@ const getBiographyPageData = createServerFn({ method: 'GET' }).handler(
   async () => {
     return {
       history: biography.history,
-      revisedAt:
-        biography.revisedAt > skillSet.revisedAt
-          ? biography.revisedAt
-          : skillSet.revisedAt,
+      revisedAt: new Date(
+        Math.max(biography.revisedAt.getTime(), skillSet.revisedAt.getTime()),
+      ),
       skills: skillSet.skills,
     };
   },

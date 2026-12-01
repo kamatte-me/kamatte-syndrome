@@ -29,8 +29,8 @@ export function AdjacentBlogPostLink({
         <Icon className="size-6 self-center sm:size-8" src={iconUrl} />
       ) : null}
       <span className={cn('min-w-0', !isPrevious && 'text-right')}>
-        <span className="block text-cutout-muted text-xs">{label}</span>
-        <span className="block font-medium text-sm [overflow-wrap:anywhere] group-hover:underline sm:text-base">
+        <span className="block text-xs text-cutout-muted">{label}</span>
+        <span className="block text-sm font-medium [overflow-wrap:anywhere] group-hover:underline sm:text-base">
           {post.title}
         </span>
       </span>

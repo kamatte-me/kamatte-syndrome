@@ -200,6 +200,13 @@
     margin-bottom: clamp(0rem, 1dvh, 0.75rem);
   }
 
+  [data-cutout-layer="content"] .navigationOpen {
+    --cutout-hole: var(--cutout-stencil-hole-source);
+
+    background-color: transparent;
+    filter: none;
+  }
+
   [data-cutout-layer="stencil"] .navigationOpen {
     position: absolute;
     top: calc(var(--mobile-menu-scroll-y) - var(--cutout-inset));
@@ -213,13 +220,6 @@
 
   [data-cutout-layer="stencil"][data-cutout-mobile-menu-open] .navigationOpen {
     top: calc(-1 * var(--cutout-inset));
-  }
-
-  [data-cutout-layer="content"] .navigationOpen {
-    --cutout-hole: var(--cutout-stencil-hole-source);
-
-    background-color: transparent;
-    filter: none;
   }
 
   [data-cutout-layer="content"] .navigationOpen .menuLink,
@@ -291,9 +291,14 @@
   .navigationOpen {
     overflow-x: hidden;
     overflow-y: auto;
-    overscroll-behavior: contain;
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
+  }
+
+  @supports (overscroll-behavior: contain) {
+    .navigationOpen {
+      overscroll-behavior: contain;
+    }
   }
 
   .menuButtonOpen {
@@ -321,9 +326,14 @@
     padding-top: max(5.75rem, calc(env(safe-area-inset-top) + 4.75rem));
     padding-bottom: max(3rem, calc(env(safe-area-inset-bottom) + 2.5rem));
     overflow-y: auto;
-    overscroll-behavior: contain;
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
+  }
+
+  @supports (overscroll-behavior: contain) {
+    .navigationOpen {
+      overscroll-behavior: contain;
+    }
   }
 
   .navigationOpen .menuLogoLink {

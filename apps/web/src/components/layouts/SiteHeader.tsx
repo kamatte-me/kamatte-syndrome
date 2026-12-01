@@ -446,7 +446,7 @@ export function SiteHeader({
           <div className="relative flex items-center justify-center gap-4 md:justify-start">
             <HeaderLogoLink
               className={cn(
-                'inline-flex h-10 w-15 shrink-0 items-center justify-center text-cutout-hole no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-hole focus-visible:outline-offset-4 sm:h-14 sm:w-20',
+                'inline-flex h-10 w-15 shrink-0 items-center justify-center text-cutout-hole no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cutout-hole sm:h-14 sm:w-20',
                 isHomePage && 'invisible md:visible',
               )}
               onClick={handleLogoClick}
@@ -532,7 +532,7 @@ function MobileMenuButton({
       aria-expanded={isMobileMenuOpen}
       aria-label={isMobileMenuOpen ? 'メニューを閉じる' : 'メニューを開く'}
       className={cn(
-        'absolute right-0 inline-flex size-10 items-center justify-center border-0 bg-transparent p-0 text-cutout-hole focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-hole focus-visible:outline-offset-4 md:static md:hidden',
+        'absolute right-0 inline-flex size-10 items-center justify-center border-0 bg-transparent p-0 text-cutout-hole focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cutout-hole md:static md:hidden',
         isMobileMenuOpen && styles.menuButtonOpen,
       )}
       onClick={onToggle}
@@ -579,7 +579,7 @@ function HeaderNavigation({
       <HeaderLogoLink
         className={cn(
           styles.menuLogoLink,
-          'inline-flex h-[98px] w-[140px] shrink-0 items-center justify-center text-cutout-hole no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-hole focus-visible:outline-offset-4 sm:h-[140px] sm:w-[200px] md:hidden',
+          'inline-flex h-[98px] w-[140px] shrink-0 items-center justify-center text-cutout-hole no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cutout-hole sm:h-[140px] sm:w-[200px] md:hidden',
         )}
         onClick={onLogoClick}
       />
@@ -596,7 +596,7 @@ function HeaderNavigation({
           to={link.to}
           className={cn(
             styles.menuLink,
-            'inline-flex min-h-10 items-center justify-center rounded-md px-2 pt-[3px] pb-1 font-bold font-display text-[1.2rem] text-cutout-hole leading-none no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cutout-hole focus-visible:outline-offset-4 lg:text-[1.4rem]',
+            'inline-flex min-h-10 items-center justify-center rounded-md px-2 pt-[3px] pb-1 font-display text-[1.2rem] leading-none font-bold text-cutout-hole no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cutout-hole lg:text-[1.4rem]',
           )}
           onClick={onNavigate}
         >

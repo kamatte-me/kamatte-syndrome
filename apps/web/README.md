@@ -54,16 +54,16 @@ pnpm dev
 
 すべてリポジトリルートで実行します。
 
-| コマンド | 内容 |
-| --- | --- |
-| `pnpm dev` | Vite開発サーバーを起動 |
-| `pnpm --filter web build` | 本番用にビルド |
-| `pnpm --filter web start` | `.output/server/index.mjs` を起動 |
-| `pnpm --filter web build:analyze` | バンドル分析を有効にしてビルド |
-| `pnpm --filter web typecheck` | アプリのTypeScript型チェック |
-| `pnpm --filter web test` | Vitestテストを実行 |
-| `pnpm --filter web sync:content` | Vercelのビルド環境でコンテンツをclone |
-| `pnpm --filter web vercel:env:pull` | Vercelの環境変数を`.env.local`に取得 |
+| コマンド                            | 内容                                  |
+| ----------------------------------- | ------------------------------------- |
+| `pnpm dev`                          | Vite開発サーバーを起動                |
+| `pnpm --filter web build`           | 本番用にビルド                        |
+| `pnpm --filter web start`           | `.output/server/index.mjs` を起動     |
+| `pnpm --filter web build:analyze`   | バンドル分析を有効にしてビルド        |
+| `pnpm --filter web typecheck`       | アプリのTypeScript型チェック          |
+| `pnpm --filter web test`            | Vitestテストを実行                    |
+| `pnpm --filter web sync:content`    | Vercelのビルド環境でコンテンツをclone |
+| `pnpm --filter web vercel:env:pull` | Vercelの環境変数を`.env.local`に取得  |
 
 `sync:content`には非公開の`CONTENT_REPOSITORY_TOKEN`が必要で、外部のローカル環境では使用できません。既存の`kamatte-syndrome-content`ディレクトリを保護するため、ディレクトリがある状態では失敗します。
 
@@ -71,15 +71,15 @@ pnpm dev
 
 Content Collectionsの設定は[content-collections.ts](content-collections.ts)にあります。Privateリポジトリ内で管理される次のデータを読み込みます。ローカルでサイト全体を動かす場合は、この構造を再現してください。
 
-| 種類 | 場所 |
-| --- | --- |
-| ブログ記事 | `content/posts/`のMarkdown / MDX |
-| プロフィール | `content/biography.json` |
-| スキル | `content/skills.json` |
+| 種類                           | 場所                                            |
+| ------------------------------ | ----------------------------------------------- |
+| ブログ記事                     | `content/posts/`のMarkdown / MDX                |
+| プロフィール                   | `content/biography.json`                        |
+| スキル                         | `content/skills.json`                           |
 | 利用規約・プライバシーポリシー | `content/terms.md`、`content/privacy_policy.md` |
-| ポートフォリオ | `content/portfolio/`のMarkdown / MDX |
-| Culture | `content/culture/`のMarkdown / MDX |
-| メディア | `media/` |
+| ポートフォリオ                 | `content/portfolio/`のMarkdown / MDX            |
+| Culture                        | `content/culture/`のMarkdown / MDX              |
+| メディア                       | `media/`                                        |
 
 `media/`の画像はViteプラグインで最適化され、サイトでは`/media/`を基準に参照します。
 
@@ -87,12 +87,12 @@ Content Collectionsの設定は[content-collections.ts](content-collections.ts)�
 
 `.env.local`はGit管理しません。必要な値だけを設定してください。
 
-| 変数 | 用途 |
-| --- | --- |
+| 変数                              | 用途                                                                       |
+| --------------------------------- | -------------------------------------------------------------------------- |
 | `VITE_SHOW_UNPUBLISHED_CONTENT=1` | `publishedAt` が未来のブログ記事も表示する。`1` 以外または未設定では非表示 |
-| `VITE_FACEBOOK_APP_ID` | Facebook App IDをページのメタデータに設定する（任意） |
-| `VITE_GOOGLE_ANALYTICS_ID` | Google Analyticsの測定IDを設定する（任意） |
-| `CONTENT_REPOSITORY_TOKEN` | Vercelが`sync:content`でコンテンツを取得するための非公開トークン |
+| `VITE_FACEBOOK_APP_ID`            | Facebook App IDをページのメタデータに設定する（任意）                      |
+| `VITE_GOOGLE_ANALYTICS_ID`        | Google Analyticsの測定IDを設定する（任意）                                 |
+| `CONTENT_REPOSITORY_TOKEN`        | Vercelが`sync:content`でコンテンツを取得するための非公開トークン           |
 
 `VITE_`接頭辞の変数はクライアントに公開されるため、秘密情報を設定しないでください。`CONTENT_REPOSITORY_TOKEN`はVercelの`sync:content`専用であり、クライアントコードからは参照しません。
 

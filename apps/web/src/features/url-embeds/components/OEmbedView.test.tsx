@@ -30,8 +30,7 @@ describe('OEmbedView', () => {
     expect(shell?.className).toContain('max-w-[576px]');
     expect(shell?.className).not.toContain('border-cutout-hole');
     expect(shell?.className).not.toContain('p-4');
-    expect(htmlShell?.className).toContain('[&_iframe]:h-full');
-    expect(htmlShell?.className).toContain('[&_iframe]:w-full');
+    expect(htmlShell?.className).toContain('[&_iframe]:size-full');
   });
 
   it('renders photo responses as linked images', () => {
@@ -85,6 +84,6 @@ describe('OEmbedView', () => {
     expect(providerPost).toHaveTextContent('Provider HTML');
     expect(container.querySelector('script')).toBeNull();
     expect(shell?.style.aspectRatio).toBe('');
-    expect(htmlShell?.className).not.toContain('[&_iframe]:h-full');
+    expect(htmlShell?.className).not.toContain('[&_iframe]:size-full');
   });
 });

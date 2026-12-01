@@ -29,10 +29,10 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <h2 className="font-bold text-lg leading-snug sm:text-2xl">
+          <h2 className="text-lg leading-snug font-bold sm:text-2xl">
             {post.title}
           </h2>
-          <div className="mt-2 text-cutout-muted text-sm">
+          <div className="mt-2 text-sm text-cutout-muted">
             {formatPostDate(post.publishedAt)}
           </div>
         </div>

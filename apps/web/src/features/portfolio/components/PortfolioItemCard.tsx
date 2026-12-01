@@ -22,7 +22,7 @@ export function PortfolioItemCard({ item }: PortfolioItemCardProps) {
           <header className="grid gap-3">
             <Chip className="font-bold">{item.category}</Chip>
 
-            <h3 className="font-bold text-2xl leading-tight">
+            <h3 className="text-2xl leading-tight font-bold">
               {link ? (
                 <a
                   href={link}

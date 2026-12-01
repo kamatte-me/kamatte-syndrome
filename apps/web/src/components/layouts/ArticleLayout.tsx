@@ -18,11 +18,11 @@ export function ArticleLayout({
       {...props}
       className={cn('sm:border sm:border-cutout-hole sm:p-7 md:p-9', className)}
     >
-      <header className="mb-8 border-cutout-hole border-b-4 pb-5">
-        <h1 className="font-bold text-3xl leading-tight sm:text-4xl">
+      <header className="mb-8 border-b-4 border-cutout-hole pb-5">
+        <h1 className="text-3xl leading-tight font-bold sm:text-4xl">
           {title}
         </h1>
-        <div className="mt-3 text-cutout-muted text-sm">{metadata}</div>
+        <div className="mt-3 text-sm text-cutout-muted">{metadata}</div>
       </header>
 
       {children}

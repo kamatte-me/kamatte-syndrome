@@ -26,7 +26,7 @@ export function BlogPostNavigation({
       {...props}
       aria-label="前後の記事"
       className={cn(
-        'mt-10 grid grid-cols-2 gap-3 border-cutout-hole border-t pt-6 sm:gap-5',
+        'mt-10 grid grid-cols-2 gap-3 border-t border-cutout-hole pt-6 sm:gap-5',
         className,
       )}
     >

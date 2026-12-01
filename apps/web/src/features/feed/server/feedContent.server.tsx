@@ -31,9 +31,11 @@ function createFeedMdxComponents(contentBaseUrl: string): MDXComponents {
   return {
     a: (props) => <FeedAnchor {...props} contentBaseUrl={contentBaseUrl} />,
     img: (props) => <FeedImage {...props} contentBaseUrl={contentBaseUrl} />,
+    // biome-ignore lint/correctness/noComponentHookFactories: Feed MDX is rendered once to static HTML, so there is no component state to preserve.
     LinkCard: (props: FeedUrlEmbedProps) => (
       <FeedUrlEmbedLink {...props} contentBaseUrl={contentBaseUrl} />
     ),
+    // biome-ignore lint/correctness/noComponentHookFactories: Feed MDX is rendered once to static HTML, so there is no component state to preserve.
     OEmbed: (props: FeedUrlEmbedProps) => (
       <FeedUrlEmbedLink {...props} contentBaseUrl={contentBaseUrl} />
     ),

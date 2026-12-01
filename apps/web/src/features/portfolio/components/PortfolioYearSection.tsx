@@ -8,7 +8,7 @@ type PortfolioYearSectionProps = {
 export function PortfolioYearSection({ group }: PortfolioYearSectionProps) {
   return (
     <section className="grid gap-5 md:grid-cols-[minmax(8rem,max-content)_minmax(0,1fr)] md:gap-x-6">
-      <h2 className="top-6 h-fit whitespace-nowrap text-center font-display font-normal text-4xl text-cutout-hole sm:text-5xl md:text-left">
+      <h2 className="top-6 h-fit text-center font-display text-4xl font-normal whitespace-nowrap text-cutout-hole sm:text-5xl md:text-left">
         {group.year}
       </h2>
 

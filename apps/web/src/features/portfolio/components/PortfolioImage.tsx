@@ -20,7 +20,7 @@ export function PortfolioImage({ item, link }: PortfolioImageProps) {
       height={176}
       loading="lazy"
       sizes="(min-width: 640px) 176px, 160px"
-      className="h-full w-full object-contain"
+      className="size-full object-contain"
     />
   ) : (
     <PortfolioImagePlaceholder />

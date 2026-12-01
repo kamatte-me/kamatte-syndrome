@@ -10,11 +10,7 @@
       "react": "recommended"
     },
     "rules": {
-      "nursery": {
-        "useSortedClasses": {
-          "level": "error",
-          "fix": "safe"
-        },
+      "suspicious": {
         "useBaseline": {
           "level": "error",
           "options": {
@@ -36,6 +32,11 @@
       }
     }
   ],
+  // The Tailwind lint rules are enabled in the root biome.jsonc.
+  // https://github.com/biomejs/biome/issues/12936
+  "tailwind": {
+    "stylesheet": "./src/styles.css"
+  },
   "css": {
     "parser": {
       "tailwindDirectives": true

@@ -10,7 +10,7 @@ type BiographySkillsProps = {
 export function BiographySkills({ className, skills }: BiographySkillsProps) {
   return (
     <section className={cn('border border-cutout-hole p-6 sm:p-8', className)}>
-      <h2 className="mb-6 font-display font-normal text-4xl text-cutout-hole sm:mb-8 sm:text-5xl">
+      <h2 className="mb-6 font-display text-4xl font-normal text-cutout-hole sm:mb-8 sm:text-5xl">
         Skills
       </h2>
 

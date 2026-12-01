@@ -29,6 +29,7 @@ export function renderWithRouter(
 ) {
   const router = createTestRouter(initialLocation);
 
+  // biome-ignore lint/correctness/noComponentHookFactories: The wrapper is created once per render call to bind that test's router.
   function Wrapper({ children }: { children: ReactNode }) {
     return (
       <RouterContextProvider router={router}>{children}</RouterContextProvider>
