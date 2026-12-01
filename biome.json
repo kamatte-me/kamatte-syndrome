@@ -59,7 +59,7 @@
   },
   "overrides": [
     {
-      "includes": ["pnpm-lock.yaml", ".agents/skills/**"],
+      "includes": ["pnpm-lock.yaml", ".agents/skills/**", ".claude/skills/**"],
       "formatter": {
         "enabled": false
       },
