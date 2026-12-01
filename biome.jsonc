@@ -20,6 +20,11 @@
     },
     "rules": {
       "preset": "recommended",
+      // These rules belong to apps/web but must stay in the root config:
+      // nested configs don't trigger the project scan that loads
+      // tailwind.stylesheet, so theme tokens sort as unknown classes.
+      // Move them to apps/web/biome.jsonc once this is fixed.
+      // https://github.com/biomejs/biome/issues/12936
       "nursery": {
         "useTailwindSortedClasses": {
           "level": "error",
@@ -59,6 +64,8 @@
   },
   "overrides": [
     {
+      // .claude/skills/* are symlinks to .agents/skills/*. Biome follows them
+      // (since 2.6.9), so both paths must be excluded.
       "includes": ["pnpm-lock.yaml", ".agents/skills/**", ".claude/skills/**"],
       "formatter": {
         "enabled": false

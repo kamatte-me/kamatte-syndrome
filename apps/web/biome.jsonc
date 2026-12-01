@@ -32,6 +32,8 @@
       }
     }
   ],
+  // The Tailwind lint rules are enabled in the root biome.jsonc.
+  // https://github.com/biomejs/biome/issues/12936
   "tailwind": {
     "stylesheet": "./src/styles.css"
   },
