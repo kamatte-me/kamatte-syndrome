@@ -1,7 +1,8 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
-  extends: ['config:js-app', 'schedule:weekly', ':semanticCommits'],
+  extends: ['config:js-app', ':semanticCommits'],
   timezone: 'Asia/Tokyo',
+  schedule: ['* * * * 0,6'],
   prHourlyLimit: 0,
   prConcurrentLimit: 0,
   labels: ['dependencies'],
@@ -15,7 +16,7 @@
     },
     {
       matchPackageNames: ['node'],
-      extends: ['schedule:monthly'],
+      schedule: ['* * 1 * *'],
       minimumReleaseAge: '3 days',
     },
     {
@@ -25,6 +26,7 @@
   ],
   lockFileMaintenance: {
     enabled: true,
+    schedule: ['* * * * 0,6'],
   },
   vulnerabilityAlerts: {
     enabled: true,
