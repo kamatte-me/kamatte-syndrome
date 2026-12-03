@@ -1,7 +1,9 @@
 {
   "extends": "@kamatte-syndrome/tsconfig/tsconfig.node.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    // scripts/ is run directly by Node type stripping
+    "erasableSyntaxOnly": true
   },
-  "include": ["vite.config.ts", "content-collections.ts"]
+  "include": ["vite.config.ts", "content-collections.ts", "scripts"]
 }

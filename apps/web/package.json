@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:analyze": "pnpm build --mode analyze",
-    "sync:content": "node scripts/sync-content.mjs",
+    "sync:content": "node scripts/sync-content.ts",
     "start": "node .output/server/index.mjs",
     "typecheck": "tsc --build",
     "test": "vitest run",
