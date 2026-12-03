@@ -89,7 +89,7 @@
 - `.github/workflows/notify-new-feed-items.yml` は `https://kamatte.me/feed.xml` を毎時監視し、新着記事をXと公式LINEへ通知します。Atomフィードの検知、Xへの投稿、LINEへの配信は、それぞれ `feed-watcher`、`post-to-x`、`broadcast-to-line` のローカルActionが担います。
 - 既読stateはGitHub Actions Artifactに保存します。初回実行またはstate消失時は、手動実行で `mode: initialize` を選び、既存のアイテムを既読化してから通常運用を再開してください。このモードでは通知しません。
 - stateは投稿処理より先に保存します。XまたはLINEへの投稿が失敗したアイテムは、定期実行で自動再送されません。必要なら手動対応または明示的な再送機能で扱ってください。
-- XとLINEの認証情報はGitHub Secretsだけで扱い、ソースコード、workflow、ログへ値を出力しないでください。ローカルActionのソースを変更した場合は、対応する `dist/` を再生成してコミットします。CIが `dist/` の差分を検査します。
+- XとLINEの認証情報はGitHub Secretsだけで扱い、ソースコード、workflow、ログへ値を出力しないでください。ローカルActionの `dist/` はGit管理対象外です。ワークフローはActionを使う前に `pnpm/setup` で依存をインストールし、`pnpm --filter './.github/actions/*' build` でビルドします。ローカルActionを追加する場合は、利用するジョブに同じビルド手順を入れてください。
 
 ## スタイルと UI
 

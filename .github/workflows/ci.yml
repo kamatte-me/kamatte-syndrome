@@ -16,8 +16,6 @@ permissions:
 jobs:
   checks:
     name: Checks
-    outputs:
-      action_bundles_changed: ${{ steps.verify-action-bundles.outputs.changed }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -62,50 +60,3 @@ jobs:
       - run: pnpm test
       - run: pnpm typecheck
       - run: pnpm lint:ci
-      - id: verify-action-bundles
-        name: Verify GitHub Action bundles
-        run: |
-          changes="$(git status --porcelain --untracked-files=all -- .github/actions/*/dist)"
-          if [ -n "$changes" ]; then
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
-            printf '%s\n' "$changes"
-            exit 1
-          fi
-          echo 'changed=false' >> "$GITHUB_OUTPUT"
-
-  update-action-bundles:
-    name: Update GitHub Action bundles
-    needs: checks
-    if: >-
-      !cancelled() &&
-      needs.checks.outputs.action_bundles_changed == 'true' &&
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: pnpm/setup@v3.2.0
-        with:
-          cache: true
-      - run: pnpm --filter './.github/actions/*' build
-      - id: app-token
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ vars.KAMATTE_SYNDROME_BOT_APP_CLIENT_ID }}
-          private-key: ${{ secrets.KAMATTE_SYNDROME_BOT_APP_PRIVATE_KEY }}
-      - name: Commit regenerated bundles
-        env:
-          APP_TOKEN: ${{ steps.app-token.outputs.token }}
-          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        run: |
-          git config user.email 'kamatte-syndrome-bot@users.noreply.github.com'
-          git config user.name 'kamatte-syndrome-bot[bot]'
-          git add .github/actions/*/dist
-          git -c core.hooksPath=/dev/null commit -m 'chore(actions): rebuild bundles'
-          git -c core.hooksPath=/dev/null push \
-            "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            "HEAD:${PR_HEAD_REF}"
