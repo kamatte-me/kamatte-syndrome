@@ -392,11 +392,11 @@ importers:
         version: 3.7.3
     devDependencies:
       '@content-collections/core':
-        specifier: 0.15.3
-        version: 0.15.3(typescript@7.0.2)
+        specifier: 0.15.5
+        version: 0.15.5(typescript@7.0.2)
       '@content-collections/vite':
         specifier: 0.3.1
-        version: 0.3.1(@content-collections/core@0.15.3(typescript@7.0.2))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.3.1(@content-collections/core@0.15.5(typescript@7.0.2))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@kamatte-syndrome/remark-gfm-subset':
         specifier: workspace:*
         version: link:../../packages/remark-gfm-subset
@@ -858,8 +858,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@content-collections/core@0.15.3':
-    resolution: {integrity: sha512-0tdMU9I6U1wQWh8/TcKbcSKWOzICujaWFpogltiZ7trDh8q7RSAEmO4QOs4+wrd2QtMgRmOcFgmT7P8iElH3jw==}
+  '@content-collections/core@0.15.5':
+    resolution: {integrity: sha512-4qFEXxm/qIBw2Pokdxu1m/oSCZ8N788S6KHMXI0y/ZWUQF3SoAZisgB7bXcA2Pxb+x9nhlQ9zaRETd5bVbkTkA==}
     peerDependencies:
       typescript: ^5.0.2 || ^6.0.0 || ^7.0.0
 
@@ -4252,7 +4252,7 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.9':
     optional: true
 
-  '@content-collections/core@0.15.3(typescript@7.0.2)':
+  '@content-collections/core@0.15.5(typescript@7.0.2)':
     dependencies:
       '@11ty/gray-matter': 3.0.0
       '@standard-schema/spec': 1.1.0
@@ -4267,14 +4267,14 @@ snapshots:
       typescript: 7.0.2
       yaml: 2.9.1
 
-  '@content-collections/integrations@0.5.0(@content-collections/core@0.15.3(typescript@7.0.2))':
+  '@content-collections/integrations@0.5.0(@content-collections/core@0.15.5(typescript@7.0.2))':
     dependencies:
-      '@content-collections/core': 0.15.3(typescript@7.0.2)
+      '@content-collections/core': 0.15.5(typescript@7.0.2)
 
-  '@content-collections/vite@0.3.1(@content-collections/core@0.15.3(typescript@7.0.2))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
+  '@content-collections/vite@0.3.1(@content-collections/core@0.15.5(typescript@7.0.2))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@content-collections/core': 0.15.3(typescript@7.0.2)
-      '@content-collections/integrations': 0.5.0(@content-collections/core@0.15.3(typescript@7.0.2))
+      '@content-collections/core': 0.15.5(typescript@7.0.2)
+      '@content-collections/integrations': 0.5.0(@content-collections/core@0.15.5(typescript@7.0.2))
       vite: 8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
 
   '@emnapi/core@1.11.3':
