@@ -70,7 +70,7 @@ pnpm workspaceと[Turborepo](https://turborepo.dev/)を使用したモノレポ�
 
 ## 必要な環境
 
-- Node.js: [`.node-version`](.node-version)
+- Node.js: [`package.json`](package.json) の `devEngines.runtime`
 - pnpm: [`package.json`](package.json) の `packageManager`
 - [`apps/web/content-collections.ts`](apps/web/content-collections.ts)のFrontmatter・JSONのスキーマとファイル構成を読み、サイトコンテンツを再現するガッツ（サイトを完全にローカルで動かしたい場合）
 
