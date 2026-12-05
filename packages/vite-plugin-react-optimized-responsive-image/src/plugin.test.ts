@@ -28,6 +28,34 @@ afterEach(async () => {
 });
 
 describe('optimizedResponsiveImage', () => {
+  it('excludes its virtual modules from the Vitest module cache', () => {
+    const generators: Array<
+      (context: Readonly<{ id: string; sourceCode: string }>) => unknown
+    > = [];
+    const [plugin] = optimizedResponsiveImage({ enabled: false });
+    plugin?.configureVitest({
+      defineCacheKeyGenerator: (generator) => {
+        generators.push(generator);
+      },
+    });
+
+    expect(generators).toHaveLength(1);
+    const [generator] = generators;
+    expect(
+      generator?.({
+        id: '/project/src/BlogPostCard.tsx',
+        sourceCode:
+          "import ContentImage from 'virtual:react-optimized-responsive-image/collection?src=/content/media&base=/media&widths=72;144';",
+      }),
+    ).toBe(false);
+    expect(
+      generator?.({
+        id: '/project/src/app.tsx',
+        sourceCode: "export const name = 'app';",
+      }),
+    ).toBeUndefined();
+  });
+
   it('shares read-only image metadata across build environments', () => {
     const [plugin] = optimizedResponsiveImage({
       enabled: false,
