@@ -8,7 +8,9 @@ import { notFoundMessage } from '@/features/not-found/constants/notFound';
 import { getOpenGraph } from '@/features/url-embeds/api/openGraph.functions';
 import '../styles.css';
 import { siteName, slogan } from '@/constants/site';
+import { createNoindexRobotsMeta } from '@/utils/noindex';
 import { createPageMeta, formatPageTitle } from '@/utils/pageMeta';
+import { isUnpublishedContentPreview } from '@/utils/unpublishedContentPreview';
 
 // LinkCard can be rendered through RSC client references from multiple routes.
 // Keep the server function in the root route graph so production builds register it.
@@ -71,6 +73,11 @@ export const Route = createRootRoute({
           description: isNotFoundPage ? notFoundMessage : slogan,
           path: '/',
         }),
+        ...createNoindexRobotsMeta(
+          isUnpublishedContentPreview(
+            import.meta.env.VITE_SHOW_UNPUBLISHED_CONTENT,
+          ),
+        ),
       ],
       scripts: createGoogleAnalyticsScripts(googleAnalyticsId),
     };
