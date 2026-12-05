@@ -1,5 +1,5 @@
 {
-  "name": "@kamatte-syndrome/remark-mdx-url-embed",
+  "name": "@kamatte-syndrome/satteri-mdast-url-embed",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,10 +13,13 @@
   "dependencies": {
     "@kamatte-syndrome/oembed-endpoint-resolver": "workspace:*"
   },
+  "peerDependencies": {
+    "satteri": "catalog:"
+  },
   "devDependencies": {
     "@kamatte-syndrome/tsconfig": "workspace:*",
     "@types/mdast": "catalog:",
-    "mdast-util-mdx-jsx": "3.2.2",
+    "satteri": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
