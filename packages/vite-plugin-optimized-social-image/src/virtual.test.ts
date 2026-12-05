@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   parseSocialImageCollectionVirtualModuleRequest,
   resolveSocialImageCollectionVirtualModule,
+  shouldBypassVitestModuleCache,
 } from './virtual.ts';
 
 describe('social image collection virtual module', () => {
@@ -63,5 +64,49 @@ describe('social image collection virtual module', () => {
     );
     expect(first.id).toBe(equivalent.id);
     expect(first.id).not.toBe(differentWidth.id);
+  });
+});
+
+describe('shouldBypassVitestModuleCache', () => {
+  it('bypasses resolved collection modules', () => {
+    const { id } = resolveSocialImageCollectionVirtualModule({
+      base: '/media',
+      sourceDirectory: '/project/content/media',
+      src: '/content/media',
+      width: 1200,
+    });
+
+    expect(
+      shouldBypassVitestModuleCache({
+        id,
+        sourceCode: 'export const manifest = {};',
+      }),
+    ).toBe(true);
+  });
+
+  it('bypasses modules that import a collection', () => {
+    expect(
+      shouldBypassVitestModuleCache({
+        id: '/project/src/contentMedia.ts',
+        sourceCode:
+          "import { manifest } from 'virtual:optimized-social-image/collection?src=/content/media&base=/media&width=1200';",
+      }),
+    ).toBe(true);
+  });
+
+  it('keeps other modules cacheable', () => {
+    expect(
+      shouldBypassVitestModuleCache({
+        id: '/project/src/app.ts',
+        sourceCode: "export const name = 'app';",
+      }),
+    ).toBe(false);
+    expect(
+      shouldBypassVitestModuleCache({
+        id: '\0virtual:react-optimized-responsive-image/collection:resolved:hash',
+        sourceCode:
+          "import ContentImage from 'virtual:react-optimized-responsive-image/collection?src=/content/media&base=/media&widths=320';",
+      }),
+    ).toBe(false);
   });
 });

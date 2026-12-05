@@ -11,6 +11,7 @@ import {
 
 export const reactImageCollectionVirtualModuleId =
   'virtual:react-optimized-responsive-image/collection';
+export const resolvedReactImageCollectionVirtualModuleIdPrefix = `\0${reactImageCollectionVirtualModuleId}:resolved:`;
 
 export { isPathInside };
 
@@ -187,7 +188,7 @@ export function resolveReactImageCollectionVirtualModule({
 
   return {
     base,
-    id: `\0${reactImageCollectionVirtualModuleId}:resolved:${hash}`,
+    id: `${resolvedReactImageCollectionVirtualModuleIdPrefix}${hash}`,
     sourceDirectory: normalizedSourceDirectory,
     src,
     watchDirectory: normalizedWatchDirectory,

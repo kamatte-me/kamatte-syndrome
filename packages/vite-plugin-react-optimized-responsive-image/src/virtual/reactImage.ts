@@ -11,6 +11,7 @@ import {
 
 export const reactImageVirtualModuleId =
   'virtual:react-optimized-responsive-image';
+export const resolvedReactImageVirtualModuleIdPrefix = `\0${reactImageVirtualModuleId}:resolved:`;
 const supportedImageExtensions = new Set<string>(imageSourceExtensions);
 
 export type ReactImageVirtualModuleRequest = Readonly<{
@@ -129,7 +130,7 @@ export function resolveReactImageVirtualModule({
     .digest('hex');
 
   return {
-    id: `\0${reactImageVirtualModuleId}:resolved:${hash}`,
+    id: `${resolvedReactImageVirtualModuleIdPrefix}${hash}`,
     lossless,
     sourcePath: normalizedSourcePath,
     src,

@@ -5,6 +5,7 @@ import { normalizePath } from 'vite';
 
 export const socialImageCollectionVirtualModuleId =
   'virtual:optimized-social-image/collection';
+const resolvedSocialImageCollectionVirtualModuleIdPrefix = `\0${socialImageCollectionVirtualModuleId}:resolved:`;
 
 export { isPathInside };
 
@@ -137,12 +138,22 @@ export function resolveSocialImageCollectionVirtualModule({
 
   return {
     base,
-    id: `\0${socialImageCollectionVirtualModuleId}:resolved:${hash}`,
+    id: `${resolvedSocialImageCollectionVirtualModuleIdPrefix}${hash}`,
     sourceDirectory: normalizedSourceDirectory,
     src,
     watchDirectory: normalizedWatchDirectory,
     width,
   } satisfies ResolvedSocialImageCollectionVirtualModule;
+}
+
+export function shouldBypassVitestModuleCache({
+  id,
+  sourceCode,
+}: Readonly<{ id: string; sourceCode: string }>) {
+  return (
+    id.startsWith(resolvedSocialImageCollectionVirtualModuleIdPrefix) ||
+    sourceCode.includes(`${socialImageCollectionVirtualModuleId}?`)
+  );
 }
 
 function assertKnownQueryParameters(

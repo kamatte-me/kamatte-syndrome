@@ -42,6 +42,19 @@ import {
   resolveReactImageCollectionSourceDirectory,
   resolveReactImageCollectionVirtualModule,
 } from './virtual/reactImageCollection.ts';
+import { shouldBypassVitestModuleCache } from './virtual/vitestModuleCache.ts';
+
+type VitestModuleCacheContext = Readonly<{
+  defineCacheKeyGenerator(
+    callback: (
+      context: Readonly<{ id: string; sourceCode: string }>,
+    ) => false | undefined,
+  ): void;
+}>;
+
+type OptimizedResponsiveImagePlugin = Plugin & {
+  configureVitest(context: VitestModuleCacheContext): void;
+};
 
 export type OptimizedResponsiveImagePluginOptions = Readonly<{
   /** AVIF compression settings. Quality defaults to 60. */
@@ -81,7 +94,7 @@ export function optimizedResponsiveImage({
   enabled = true,
   lossless = false,
   webp,
-}: OptimizedResponsiveImagePluginOptions = {}): Plugin[] {
+}: OptimizedResponsiveImagePluginOptions = {}): OptimizedResponsiveImagePlugin[] {
   const formatSettings = resolveImageVariantFormatSettings({ avif, webp });
   const resolvedCacheDirectory = path.resolve(
     cacheDirectory ??
@@ -269,7 +282,7 @@ export function optimizedResponsiveImage({
     buildWatchDirectories.set(normalizedDirectory, { cacheKeys, watcher });
   };
 
-  const plugin: Plugin = {
+  const plugin: OptimizedResponsiveImagePlugin = {
     name: 'react-optimized-responsive-image',
     enforce: 'pre',
     sharedDuringBuild: true,
@@ -278,6 +291,11 @@ export function optimizedResponsiveImage({
       isWatchBuild = isBuild && config.build.watch != null;
       rootDirectory = config.root;
       viteBase = normalizeViteBasePath(config.base);
+    },
+    configureVitest({ defineCacheKeyGenerator }: VitestModuleCacheContext) {
+      defineCacheKeyGenerator((context) =>
+        shouldBypassVitestModuleCache(context) ? false : undefined,
+      );
     },
     async resolveId(id, importer) {
       const imageVariantRequest = parseReactImageVirtualModuleRequest(id);

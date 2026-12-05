@@ -28,6 +28,7 @@ import {
   type ResolvedSocialImageCollectionVirtualModule,
   resolveSocialImageCollectionSourceDirectory,
   resolveSocialImageCollectionVirtualModule,
+  shouldBypassVitestModuleCache,
 } from './virtual.ts';
 
 export type OptimizedSocialImagePluginOptions = Readonly<{
@@ -42,6 +43,18 @@ export type OptimizedSocialImagePluginOptions = Readonly<{
   /** PNG encoding settings. */
   png?: PngSocialImageFormatOptions;
 }>;
+
+type VitestModuleCacheContext = Readonly<{
+  defineCacheKeyGenerator(
+    callback: (
+      context: Readonly<{ id: string; sourceCode: string }>,
+    ) => false | undefined,
+  ): void;
+}>;
+
+type OptimizedSocialImagePlugin = Plugin & {
+  configureVitest(context: VitestModuleCacheContext): void;
+};
 
 const cacheSchemaVersion = 1;
 const cacheEncoderVersion = getSharpEncoderVersion();
@@ -79,7 +92,7 @@ export function optimizedSocialImage({
   gif,
   jpeg,
   png,
-}: OptimizedSocialImagePluginOptions = {}): Plugin {
+}: OptimizedSocialImagePluginOptions = {}): OptimizedSocialImagePlugin {
   const formatSettings = resolveSocialImageFormatSettings({ gif, jpeg, png });
   let devServer: ViteDevServer | undefined;
   let isBuild = false;
@@ -330,6 +343,11 @@ export function optimizedSocialImage({
           'node_modules/.cache/vite-plugin-optimized-social-image',
       );
     },
+    configureVitest({ defineCacheKeyGenerator }: VitestModuleCacheContext) {
+      defineCacheKeyGenerator((context) =>
+        shouldBypassVitestModuleCache(context) ? false : undefined,
+      );
+    },
     async resolveId(id, importer) {
       const request = parseSocialImageCollectionVirtualModuleRequest(id);
       if (!request) {
@@ -461,7 +479,7 @@ export function optimizedSocialImage({
       };
       server.httpServer?.once('close', cleanup);
     },
-  } satisfies Plugin;
+  } satisfies OptimizedSocialImagePlugin;
 }
 
 async function readSourceMetadata(source: Buffer) {

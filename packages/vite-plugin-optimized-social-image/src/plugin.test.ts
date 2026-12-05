@@ -27,6 +27,33 @@ afterEach(async () => {
 });
 
 describe('optimizedSocialImage', () => {
+  it('excludes its virtual modules from the Vitest module cache', () => {
+    const generators: Array<
+      (context: Readonly<{ id: string; sourceCode: string }>) => unknown
+    > = [];
+    optimizedSocialImage({ enabled: false }).configureVitest({
+      defineCacheKeyGenerator: (generator) => {
+        generators.push(generator);
+      },
+    });
+
+    expect(generators).toHaveLength(1);
+    const [generator] = generators;
+    expect(
+      generator?.({
+        id: '/project/src/contentMedia.ts',
+        sourceCode:
+          "import { manifest } from 'virtual:optimized-social-image/collection?src=/content/media&base=/media&width=1200';",
+      }),
+    ).toBe(false);
+    expect(
+      generator?.({
+        id: '/project/src/app.ts',
+        sourceCode: "export const name = 'app';",
+      }),
+    ).toBeUndefined();
+  });
+
   it('processes every vite-imagetools source extension', async () => {
     const rootDirectory = await createRootDirectory();
     const imageDirectory = path.join(rootDirectory, 'images');
