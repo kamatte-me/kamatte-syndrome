@@ -79,7 +79,8 @@
 ## CI とデプロイ
 
 - Vercel の Root Directory は `apps/web` です。[`apps/web/vercel.json`](apps/web/vercel.json) は `pnpm install --frozen-lockfile` の後、`pnpm sync:content && pnpm build` を実行します。
-- Vercel は非公開の `CONTENT_REPOSITORY_TOKEN` で `sync:content` を実行し、Private コンテンツリポジトリを shallow clone します。このトークンを `VITE_` 接頭辞の環境変数やクライアントコードに置かないでください。
+- Vercel は非公開の `CONTENT_REPOSITORY_TOKEN` で `sync:content` を実行し、Private コンテンツリポジトリを shallow fetch します。このトークンを `VITE_` 接頭辞の環境変数やクライアントコードに置かないでください。
+- `sync:content` は既定でコンテンツリポジトリの `main` を取得します。`CONTENT_REF` にブランチ名か40桁の完全なコミットSHAを指定すると、そのrefを取得します。短縮SHAは `git fetch` で取得できないため受け付けません。取得に失敗した場合は作りかけのディレクトリを削除します。CMS下書きのプレビューデプロイ用で、本番では設定しないでください。
 - CI は `sync:content` を使いません。GitHub App の短期トークンを発行し、`actions/checkout` で `apps/web/kamatte-syndrome-content` へコンテンツを checkout します。認証経路を Vercel と統一・置換しないでください。
 - CIは`pnpm install`の後、`.turbo/`全体をGitHub Actions Cacheから復元します。Turborepoのキャッシュ対象を`.turbo/cache`だけに狭めたり、キャッシュキーから`pnpm-lock.yaml`を外したりしないでください。
 - `sync:content` は既存のコンテンツディレクトリを置き換えないよう、ディレクトリが存在すると停止します。ローカルの symlink や checkout を削除して実行しないでください。
@@ -162,3 +163,14 @@ skills:
   - when: "Next.js App Router から TanStack Start へ移行する、または移行差分をレビューする"
     use: "@tanstack/react-start#lifecycle/migrate-from-nextjs"
 <!-- intent-skills:end -->
+
+<!-- BEGIN:turborepo-agent-rules -->
+
+# This is NOT the Turborepo you know
+
+Turborepo configuration, task behavior, and CLI commands can vary between installed versions and may differ from your training data. Resolve the `turbo` package from this file's directory or relevant workspace; in monorepos, it may not be visible from the repository root. For example, run `node -p "require.resolve('turbo/package.json')"` from a workspace that depends on `turbo`.
+
+Read `docs/README.md` inside that installed package first, then read the relevant pages from its `docs/` directory before changing Turborepo configuration or commands. Heed deprecation notices. These bundled docs match the installed package version and are available without network access.
+
+This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
+<!-- END:turborepo-agent-rules -->

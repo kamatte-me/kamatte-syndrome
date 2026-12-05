@@ -134,7 +134,7 @@ export default defineConfig(({ mode }) => {
           test: {
             name: 'node',
             environment: 'node',
-            include: ['src/**/*.server.test.{ts,tsx}'],
+            include: ['src/**/*.server.test.{ts,tsx}', 'scripts/**/*.test.ts'],
           },
         },
         {

@@ -20,7 +20,7 @@ apps/web/
 ├── content-collections.ts           # コンテンツのスキーマと収集設定
 ├── kamatte-syndrome-content/        # ローカルで再現するコンテンツディレクトリ（Git管理外）
 ├── public/                          # そのまま配信する静的ファイル
-├── scripts/sync-content.mjs         # Vercel用コンテンツ取得スクリプト
+├── scripts/sync-content.ts          # Vercel用コンテンツ取得スクリプト
 ├── src/
 │   ├── routes/                      # URL、loader、head、ページ構成
 │   ├── features/                    # 機能ごとのUIとロジック
