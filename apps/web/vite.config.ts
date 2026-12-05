@@ -19,8 +19,15 @@ import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { visualizer } from 'rollup-plugin-visualizer';
 /// <reference types="vitest/config" />
-import { defineConfig, type Plugin, searchForWorkspaceRoot } from 'vite';
+import {
+  defineConfig,
+  loadEnv,
+  type Plugin,
+  searchForWorkspaceRoot,
+} from 'vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
+import { createNoindexVercelRoutes } from './src/utils/noindex';
+import { isUnpublishedContentPreview } from './src/utils/unpublishedContentPreview';
 
 const appDirectory = fileURLToPath(new URL('.', import.meta.url));
 const contentMediaDirectory = realpathSync(
@@ -30,6 +37,9 @@ const sourceDirectory = fileURLToPath(new URL('./src/', import.meta.url));
 
 export default defineConfig(({ mode }) => {
   const isTest = process.env.VITEST === 'true';
+  const noindex = isUnpublishedContentPreview(
+    loadEnv(mode, appDirectory, 'VITE_').VITE_SHOW_UNPUBLISHED_CONTENT,
+  );
 
   return {
     plugins: [
@@ -96,7 +106,15 @@ export default defineConfig(({ mode }) => {
             enabled: true,
           },
         }),
-      !isTest && nitro(),
+      !isTest &&
+        nitro({
+          vercel: {
+            config: {
+              version: 3,
+              routes: createNoindexVercelRoutes(noindex),
+            },
+          },
+        }),
       !isTest && rsc(),
       react({ include: /\.(jsx|js|mdx|md|tsx|ts)$/ }),
       mode === 'analyze' && {
