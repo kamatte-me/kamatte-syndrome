@@ -1,6 +1,5 @@
 {
   "$schema": "./node_modules/turbo/schema.json",
-  "globalDependencies": [".node-version"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

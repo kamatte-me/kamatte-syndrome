@@ -15,7 +15,8 @@
 ## セットアップとコマンド
 
 - パッケージマネージャーは `pnpm` です。`npm` や `yarn` の lockfile を追加しないでください。
-- Node.js は `package.json` の `engines.node` に合わせて `24.x` を想定します。
+- Node.js のバージョンはルート `package.json` の `devEngines.runtime` で指定します。
+- `engines.node` はVercelのNode.jsメジャーバージョン選択用です。`devEngines.runtime` のメジャーバージョンを変える場合は、ルートと `apps/web` の `engines.node` も合わせて更新してください。
 - よく使うコマンド:
   - `pnpm dev`: `apps/web` の開発サーバー
   - `pnpm build`: Turborepoで依存順に実行するworkspace全体の本番ビルド
