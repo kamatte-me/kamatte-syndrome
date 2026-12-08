@@ -108,7 +108,16 @@ export default defineConfig(({ mode }) => {
         }),
       !isTest &&
         nitro({
+          experimental: { tasks: true },
+          tasks: {
+            'feed:notify': {
+              handler: `${sourceDirectory}features/feed-notification/server/notifyNewFeedItemsTask.server.ts`,
+            },
+          },
+          scheduledTasks: { '12,42 * * * *': ['feed:notify'] },
+          scheduler: { runner: false },
           vercel: {
+            schedules: 'private',
             config: {
               version: 3,
               routes: createNoindexVercelRoutes(noindex),
