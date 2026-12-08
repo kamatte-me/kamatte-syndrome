@@ -23,6 +23,10 @@
       matchUpdateTypes: ['lockFileMaintenance'],
       minimumReleaseAge: null,
     },
+    {
+      matchPackageNames: ['nitro'],
+      ignoreUnstable: false,
+    },
   ],
   lockFileMaintenance: {
     enabled: true,
