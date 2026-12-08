@@ -159,14 +159,28 @@
 - 最終報告では、変更したファイル、実行した検証、未実行の検証があればその理由を簡潔に伝えてください。
 
 <!-- intent-skills:start -->
-# Skill mappings - load `use` with `npx @tanstack/intent@latest load <use>`.
+# Skill mappings - load `use` with `pnpm exec intent load <use>`.
 skills:
   - when: "TanStack Start / React 19 / Vite の設定、React Start API、useServerFn、StartClient、StartServer を変更する"
     use: "@tanstack/react-start#react-start"
   - when: "TanStack Start の React Server Components、@tanstack/react-start/rsc、Composite Components、React Flight stream を実装・修正する"
     use: "@tanstack/react-start#react-start/server-components"
-  - when: "Next.js App Router から TanStack Start へ移行する、または移行差分をレビューする"
-    use: "@tanstack/react-start#lifecycle/migrate-from-nextjs"
+  - when: "createServerFn によるサーバー関数、入力のvalidator、リクエスト/レスポンスのユーティリティを追加・変更する"
+    use: "@tanstack/start-client-core#start-core/server-functions"
+  - when: "feed.xml などルートの server プロパティで定義するサーバールート（HTTPメソッドハンドラ）を追加・変更する"
+    use: "@tanstack/start-client-core#start-core/server-routes"
+  - when: "サーバー専用/クライアント専用コードの境界、*.server.ts、環境変数の扱い、ハイドレーション差異を扱う"
+    use: "@tanstack/start-client-core#start-core/execution-model"
+  - when: "Vercel / Nitro へのデプロイ設定、プリレンダリング、Cache-Control、SEO関連の設定を変更する"
+    use: "@tanstack/start-client-core#start-core/deployment"
+  - when: "ルートを追加・改名する、ルートツリーやファイル命名規則、router.tsx の設定を変更する"
+    use: "@tanstack/router-core#router-core"
+  - when: "ルートの loader、loaderDeps、beforeLoad、staleTime、pendingComponent などデータ取得を変更する"
+    use: "@tanstack/router-core#router-core/data-loading"
+  - when: "ルートの head（meta / links / scripts）、HeadContent、SSRやストリーミングの挙動を変更する"
+    use: "@tanstack/router-core#router-core/ssr"
+  - when: "notFound()、notFoundComponent、errorComponent などNot Foundとエラー表示を変更する"
+    use: "@tanstack/router-core#router-core/not-found-and-errors"
 <!-- intent-skills:end -->
 
 <!-- BEGIN:turborepo-agent-rules -->
