@@ -28,9 +28,12 @@ Webサイトは[Vercel](https://vercel.com/)でホスティングしています
 
 GitHub Actionsの[`Notify new feed items`](.github/workflows/notify-new-feed-items.yml)でAtomフィードを監視し、新着ブログ記事をXと公式LINEへ通知します。
 
+GitHub Actionsの`schedule`は実行が数時間単位で遅延・間引きされるため、[Vercel Schedules](https://vercel.com/docs/schedules)から30分ごとに`workflow_dispatch`でワークフローを起動しています。
+
 ```mermaid
 flowchart LR
-  atom[kamatte.me/feed.xml] --> actions[GitHub Actions<br/>Notify new feed items]
+  schedules[Vercel Schedules<br/>30分ごと] -->|workflow_dispatch| actions[GitHub Actions<br/>Notify new feed items]
+  atom[kamatte.me/feed.xml] --> actions
   actions --> x[Twitter（現 X）]
   actions --> line[公式LINE]
 ```
