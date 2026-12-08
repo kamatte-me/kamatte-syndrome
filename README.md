@@ -28,11 +28,36 @@ Webサイトは[Vercel](https://vercel.com/)でホスティングしています
 
 GitHub Actionsの[`Notify new feed items`](.github/workflows/notify-new-feed-items.yml)でAtomフィードを監視し、新着ブログ記事をXと公式LINEへ通知します。
 
+GitHub Actionsの`schedule`は実行が数時間単位で遅延・間引きされるため、[Vercel Schedules](https://vercel.com/docs/schedules)から30分ごとに`workflow_dispatch`でワークフローを起動しています。
+
+## システム構成
+
 ```mermaid
 flowchart LR
-  atom[kamatte.me/feed.xml] --> actions[GitHub Actions<br/>Notify new feed items]
-  actions --> x[Twitter（現 X）]
-  actions --> line[公式LINE]
+  cms[Sveltia CMS<br/>Cloudflare Workers]
+  x[Twitter（現 X）]
+  line[公式LINE]
+
+  subgraph github[GitHub]
+    site[kamatte-syndrome<br/>サイトのソースコード]
+    content[kamatte-syndrome-content<br/>コンテンツとメディア（Private）]
+    actions[GitHub Actions<br/>Notify new feed items]
+  end
+
+  subgraph vercel[Vercel]
+    build[ビルド]
+    web[kamatte.me]
+    schedules[Vercel Schedules]
+  end
+
+  cms -->|コンテンツを更新| content
+  site -->|pushでビルドを開始| build
+  content -->|sync:contentで取得| build
+  build -->|デプロイ| web
+  schedules -->|30分ごとにworkflow_dispatch| actions
+  web -->|feed.xmlを監視| actions
+  actions -->|新着記事を通知| x
+  actions -->|新着記事を通知| line
 ```
 
 ## リポジトリ構成
@@ -122,24 +147,7 @@ pnpm build
 
 ## デプロイ
 
-Vercelで`apps/web`をRoot Directoryとしてデプロイします。インストールには`pnpm install --frozen-lockfile`、ビルドには`pnpm sync:content && pnpm build`を使用します。詳しい設定は[apps/web/vercel.json](apps/web/vercel.json)を参照してください。
-
-```mermaid
-sequenceDiagram
-  participant site as GitHub: kamatte-syndrome
-  participant vercel as Vercel
-  participant content as Private GitHub: kamatte-syndrome-content
-
-  site->>vercel: pushを検知してビルドを開始
-  activate vercel
-  vercel->>vercel: サイトリポジトリをcheckout
-  vercel->>vercel: pnpm install --frozen-lockfile
-  vercel->>content: CONTENT_REPOSITORY_TOKENを使いmainをshallow clone
-  content-->>vercel: content / mediaをapps/web/kamatte-syndrome-contentに取得
-  vercel->>vercel: pnpm build
-  vercel->>vercel: ビルド結果をデプロイ
-  deactivate vercel
-```
+Vercelで`apps/web`をRoot Directoryとしてデプロイします。インストールには`pnpm install --frozen-lockfile`、ビルドには`pnpm sync:content && pnpm build`を使用します。`pnpm sync:content`はPrivateリポジトリ`kamatte-syndrome-content`の`main`をshallow cloneし、コンテンツとメディアを`apps/web/kamatte-syndrome-content`に取得します。詳しい設定は[apps/web/vercel.json](apps/web/vercel.json)を参照してください。
 
 `CONTENT_REPOSITORY_TOKEN`はVercelの環境変数として設定し、`pnpm sync:content`がPrivateリポジトリを読むためだけに使用します。クライアントに公開される`VITE_`接頭辞の環境変数には設定しないでください。
 
