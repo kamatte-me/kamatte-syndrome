@@ -1,8 +1,6 @@
 name: Notify new feed items
 
 on:
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -67,12 +65,12 @@ jobs:
         uses: ./.github/actions/feed-watcher
         with:
           feed-url: https://kamatte.me/feed.xml
-          initialize: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'initialize' }}
+          initialize: ${{ inputs.mode == 'initialize' }}
           state-file: ${{ env.FEED_WATCHER_STATE_FILE }}
 
       - id: save-state
         name: Save RSS read state
-        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'dry-run'
+        if: inputs.mode != 'dry-run'
         uses: actions/upload-artifact@v7.0.2
         with:
           include-hidden-files: true
@@ -93,9 +91,7 @@ jobs:
 
   post-to-x:
     needs: watch-feed
-    if: >-
-      needs.watch-feed.outputs.new-items != '[]' &&
-      (github.event_name != 'workflow_dispatch' || inputs.mode == 'notify')
+    if: needs.watch-feed.outputs.new-items != '[]' && inputs.mode == 'notify'
     strategy:
       fail-fast: false
       matrix:
@@ -130,9 +126,7 @@ jobs:
 
   broadcast-to-line:
     needs: watch-feed
-    if: >-
-      needs.watch-feed.outputs.new-items != '[]' &&
-      (github.event_name != 'workflow_dispatch' || inputs.mode == 'notify')
+    if: needs.watch-feed.outputs.new-items != '[]' && inputs.mode == 'notify'
     strategy:
       fail-fast: false
       matrix:
