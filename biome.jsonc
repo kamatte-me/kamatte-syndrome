@@ -64,9 +64,7 @@
   },
   "overrides": [
     {
-      // .claude/skills/* are symlinks to .agents/skills/*. Biome follows them
-      // (since 2.6.9), so both paths must be excluded.
-      "includes": ["pnpm-lock.yaml", ".agents/skills/**", ".claude/skills/**"],
+      "includes": ["pnpm-lock.yaml"],
       "formatter": {
         "enabled": false
       },
