@@ -26,8 +26,8 @@ import {
   searchForWorkspaceRoot,
 } from 'vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
-import { createNoindexVercelRoutes } from './src/utils/noindex';
-import { isUnpublishedContentPreview } from './src/utils/unpublishedContentPreview';
+import { createNoindexVercelRoutes } from './src/utils/noindex.ts';
+import { isUnpublishedContentPreview } from './src/utils/unpublishedContentPreview.ts';
 
 const appDirectory = fileURLToPath(new URL('.', import.meta.url));
 const contentMediaDirectory = realpathSync(
