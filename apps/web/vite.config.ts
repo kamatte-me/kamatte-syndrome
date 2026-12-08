@@ -111,12 +111,7 @@ export default defineConfig(({ mode }) => {
           experimental: { tasks: true },
           tasks: {
             'feed:notify': {
-              handler: fileURLToPath(
-                new URL(
-                  './src/features/feed-notification/server/notifyNewFeedItemsTask.server.ts',
-                  import.meta.url,
-                ),
-              ),
+              handler: `${sourceDirectory}features/feed-notification/server/notifyNewFeedItemsTask.server.ts`,
             },
           },
           scheduledTasks: { '12,42 * * * *': ['feed:notify'] },
