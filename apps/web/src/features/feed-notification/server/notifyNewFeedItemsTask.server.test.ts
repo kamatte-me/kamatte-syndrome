@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import notifyNewFeedItemsTask from './notifyNewFeedItemsTask.server';
 
-const taskEvent = { name: 'feed:notify', payload: {}, context: {} };
+const taskEvent = { name: 'feed-notify', payload: {}, context: {} };
 
 describe('notifyNewFeedItemsTask', () => {
   afterEach(() => {

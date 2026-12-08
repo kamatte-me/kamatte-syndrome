@@ -3,7 +3,7 @@ import { dispatchNotifyWorkflow } from './dispatchNotifyWorkflow.server';
 
 export default defineTask({
   meta: {
-    name: 'feed:notify',
+    name: 'feed-notify',
     description: 'Dispatch the workflow that notifies new feed items',
   },
   async run() {

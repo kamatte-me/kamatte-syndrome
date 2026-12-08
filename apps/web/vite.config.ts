@@ -110,11 +110,11 @@ export default defineConfig(({ mode }) => {
         nitro({
           experimental: { tasks: true },
           tasks: {
-            'feed:notify': {
+            'feed-notify': {
               handler: `${sourceDirectory}features/feed-notification/server/notifyNewFeedItemsTask.server.ts`,
             },
           },
-          scheduledTasks: { '12,42 * * * *': ['feed:notify'] },
+          scheduledTasks: { '12,42 * * * *': ['feed-notify'] },
           scheduler: { runner: false },
           vercel: {
             schedules: 'private',
