@@ -42,4 +42,13 @@ describe('createAppJwt', () => {
       createAppJwt('test-client-id', privateKey, now),
     );
   });
+
+  it('fails without leaking the key when the private key is not a PEM key', () => {
+    const sign = () => createAppJwt('test-client-id', 'not-a-private-key', now);
+
+    expect(sign).toThrow(
+      'Unable to sign the GitHub App JWT: the private key is not a valid PEM key.',
+    );
+    expect(sign).not.toThrow('not-a-private-key');
+  });
 });

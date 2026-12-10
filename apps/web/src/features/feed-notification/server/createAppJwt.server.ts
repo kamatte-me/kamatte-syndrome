@@ -21,9 +21,16 @@ export function createAppJwt(
       iss: clientId,
     }),
   ].join('.');
-  const signature = createSign('RSA-SHA256')
-    .update(unsignedToken)
-    .sign(privateKey.replaceAll('\\n', '\n'), 'base64url');
 
-  return `${unsignedToken}.${signature}`;
+  try {
+    const signature = createSign('RSA-SHA256')
+      .update(unsignedToken)
+      .sign(privateKey.replaceAll('\\n', '\n').trim(), 'base64url');
+
+    return `${unsignedToken}.${signature}`;
+  } catch {
+    throw new Error(
+      'Unable to sign the GitHub App JWT: the private key is not a valid PEM key.',
+    );
+  }
 }
