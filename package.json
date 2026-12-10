@@ -19,7 +19,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@tanstack/intent": "0.5.7",
-    "turbo": "2.11.13"
+    "turbo": "2.11.14"
   },
   "engines": {
     "node": "26.x"
