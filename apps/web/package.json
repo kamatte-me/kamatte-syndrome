@@ -19,7 +19,7 @@
     "@kamatte-syndrome/vite-plugin-optimized-social-image": "workspace:*",
     "@kamatte-syndrome/vite-plugin-react-optimized-responsive-image": "workspace:*",
     "@octokit/auth-app": "8.3.1",
-    "@radix-ui/react-slot": "1.5.0",
+    "@radix-ui/react-slot": "1.5.3",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-start": "1.170.0",
     "cheerio": "1.2.0",
