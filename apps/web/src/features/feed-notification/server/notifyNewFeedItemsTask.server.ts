@@ -1,6 +1,5 @@
+import { createAppAuth } from '@octokit/auth-app';
 import { defineTask } from 'nitro/task';
-import { createAppJwt } from './createAppJwt.server';
-import { createInstallationAccessToken } from './createInstallationAccessToken.server';
 import { dispatchNotifyWorkflow } from './dispatchNotifyWorkflow.server';
 
 function readRequiredEnv(name: string): string {
@@ -19,13 +18,18 @@ export default defineTask({
     description: 'Dispatch the workflow that notifies new feed items',
   },
   async run() {
-    const clientId = readRequiredEnv('FEED_NOTIFICATION_GITHUB_APP_CLIENT_ID');
-    const privateKey = readRequiredEnv(
-      'FEED_NOTIFICATION_GITHUB_APP_PRIVATE_KEY',
-    );
-    const token = await createInstallationAccessToken(
-      createAppJwt(clientId, privateKey),
-    );
+    const auth = createAppAuth({
+      appId: readRequiredEnv('FEED_NOTIFICATION_GITHUB_APP_CLIENT_ID'),
+      privateKey: readRequiredEnv('FEED_NOTIFICATION_GITHUB_APP_PRIVATE_KEY'),
+      installationId: readRequiredEnv(
+        'FEED_NOTIFICATION_GITHUB_APP_INSTALLATION_ID',
+      ),
+    });
+    const { token } = await auth({
+      type: 'installation',
+      repositoryNames: ['kamatte-syndrome'],
+      permissions: { actions: 'write' },
+    });
 
     await dispatchNotifyWorkflow(token);
 
