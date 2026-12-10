@@ -1,5 +1,11 @@
-const WORKFLOW_DISPATCH_URL =
-  'https://api.github.com/repos/kamatte-me/kamatte-syndrome/actions/workflows/notify-new-feed-items.yml/dispatches';
+import {
+  GITHUB_API_HEADERS,
+  GITHUB_API_URL,
+  GITHUB_REPOSITORY_NAME,
+  GITHUB_REPOSITORY_OWNER,
+} from '../constants/github';
+
+const WORKFLOW_DISPATCH_URL = `${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY_OWNER}/${GITHUB_REPOSITORY_NAME}/actions/workflows/notify-new-feed-items.yml/dispatches`;
 
 export async function dispatchNotifyWorkflow(
   token: string,
@@ -7,13 +13,7 @@ export async function dispatchNotifyWorkflow(
 ): Promise<void> {
   const response = await fetcher(WORKFLOW_DISPATCH_URL, {
     method: 'POST',
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      'User-Agent': 'kamatte-syndrome-feed-notification',
-      'X-GitHub-Api-Version': '2026-03-10',
-    },
+    headers: { ...GITHUB_API_HEADERS, Authorization: `Bearer ${token}` },
     body: JSON.stringify({ ref: 'main', inputs: { mode: 'notify' } }),
   });
 

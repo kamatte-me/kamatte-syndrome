@@ -87,13 +87,14 @@ Content Collectionsの設定は[content-collections.ts](content-collections.ts)�
 
 `.env.local`はGit管理しません。必要な値だけを設定してください。
 
-| 変数                              | 用途                                                                                         |
-| --------------------------------- | -------------------------------------------------------------------------------------------- |
-| `VITE_SHOW_UNPUBLISHED_CONTENT=1` | `publishedAt` が未来のブログ記事も表示する。`1` 以外または未設定では非表示                   |
-| `VITE_FACEBOOK_APP_ID`            | Facebook App IDをページのメタデータに設定する（任意）                                        |
-| `VITE_GOOGLE_ANALYTICS_ID`        | Google Analyticsの測定IDを設定する（任意）                                                   |
-| `CONTENT_REPOSITORY_TOKEN`        | Vercelが`sync:content`でコンテンツを取得するための非公開トークン                             |
-| `FEED_NOTIFICATION_GITHUB_TOKEN`  | Vercel Schedulesが新着記事通知のワークフローを起動するための非公開トークン（Productionのみ） |
+| 変数                                       | 用途                                                                                                |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `VITE_SHOW_UNPUBLISHED_CONTENT=1`          | `publishedAt` が未来のブログ記事も表示する。`1` 以外または未設定では非表示                          |
+| `VITE_FACEBOOK_APP_ID`                     | Facebook App IDをページのメタデータに設定する（任意）                                               |
+| `VITE_GOOGLE_ANALYTICS_ID`                 | Google Analyticsの測定IDを設定する（任意）                                                          |
+| `CONTENT_REPOSITORY_TOKEN`                 | Vercelが`sync:content`でコンテンツを取得するための非公開トークン                                    |
+| `FEED_NOTIFICATION_GITHUB_APP_CLIENT_ID`   | Vercel Schedulesが新着記事通知のワークフローを起動するためのGitHub AppのClient ID（Productionのみ） |
+| `FEED_NOTIFICATION_GITHUB_APP_PRIVATE_KEY` | 同じGitHub Appの非公開の秘密鍵（PEM、Productionのみ）                                               |
 
 `VITE_`接頭辞の変数はクライアントに公開されるため、秘密情報を設定しないでください。`CONTENT_REPOSITORY_TOKEN`はVercelの`sync:content`専用であり、クライアントコードからは参照しません。
 

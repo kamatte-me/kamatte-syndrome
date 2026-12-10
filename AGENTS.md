@@ -92,7 +92,7 @@
 - `.github/workflows/notify-new-feed-items.yml` は `https://kamatte.me/feed.xml` を監視し、新着記事をXと公式LINEへ通知します。Atomフィードの検知、Xへの投稿、LINEへの配信は、それぞれ `feed-watcher`、`post-to-x`、`broadcast-to-line` のローカルActionが担います。
 - GitHub Actionsの`schedule`は実行が大きく遅延・間引きされるため使いません。ワークフローのトリガーは`workflow_dispatch`だけで、Vercel Schedules（ベータ）が30分ごとにNitroのタスク `feed-notify` を実行し、`workflow_dispatch` でこのワークフローを起動します。スケジュールとタスクの登録は `apps/web/vite.config.ts` のNitro設定（`scheduledTasks`、`tasks`、`vercel.schedules`）、タスク本体は `apps/web/src/features/feed-notification/server/` にあります。タスクは起動だけを担い、フィードの取得や通知の処理を持たせないでください。Schedulesが止まると通知も止まるため、その場合は手動実行で補ってください。
 - `vercel.schedules: 'private'` により、タスクは公開URLを持たない専用の関数として出力されます。`scheduler.runner: false` でローカルの開発サーバーやNodeサーバーでは自動実行しません。ローカルで試す場合は開発サーバーの `/_nitro/tasks/feed-notify` を使い、実際にワークフローが起動する点に注意してください。
-- タスクが使うGitHubトークン（Actionsの書き込み権限だけを持つfine-grained PAT）はVercelの環境変数 `FEED_NOTIFICATION_GITHUB_TOKEN` だけで扱い、`VITE_` 接頭辞の環境変数やクライアントコードに置かないでください。
+- タスクはGitHub Appの秘密鍵でJWTを署名し、このリポジトリのActions書き込み権限だけに絞ったインストールアクセストークン（有効期限1時間）を実行のたびに発行して使います。AppのClient IDと秘密鍵はVercelの環境変数 `FEED_NOTIFICATION_GITHUB_APP_CLIENT_ID` と `FEED_NOTIFICATION_GITHUB_APP_PRIVATE_KEY` だけで扱い、`VITE_` 接頭辞の環境変数やクライアントコードに置かないでください。発行したトークンを保存・再利用しないでください。
 - 既読stateはGitHub Actions Artifactに保存します。初回実行またはstate消失時は、手動実行で `mode: initialize` を選び、既存のアイテムを既読化してから通常運用を再開してください。このモードでは通知しません。
 - stateは投稿処理より先に保存します。XまたはLINEへの投稿が失敗したアイテムは、定期実行で自動再送されません。必要なら手動対応または明示的な再送機能で扱ってください。
 - XとLINEの認証情報はGitHub Secretsだけで扱い、ソースコード、workflow、ログへ値を出力しないでください。ローカルActionの `dist/` はGit管理対象外です。ワークフローはActionを使う前に `pnpm/setup` で依存をインストールし、`pnpm --filter './.github/actions/*' build` でビルドします。ローカルActionを追加する場合は、利用するジョブに同じビルド手順を入れてください。
