@@ -150,9 +150,9 @@ export default defineConfig(({ mode }) => {
       },
     },
     ssr: {
-      // These server-only dependencies ship unusable sourcemaps, which makes
-      // Vite warn while transforming them during SSR development.
-      external: ['cheerio', 'feed'],
+      // This server-only dependency ships unusable sourcemaps, which makes
+      // Vite warn while transforming it during SSR development.
+      external: ['feed'],
     },
     test: {
       setupFiles: ['src/testing/setup-tests.ts'],

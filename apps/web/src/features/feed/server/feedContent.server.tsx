@@ -1,8 +1,10 @@
-import { load } from 'cheerio/slim';
+import { Parser } from 'htmlparser2';
 import type { MDXComponents, MDXContent } from 'mdx/types';
 import type { ComponentPropsWithoutRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server.node';
 import { resolveContentMediaUrl } from '@/utils/contentMedia';
+
+const ignoredSummaryTags = new Set(['script', 'style', 'noscript']);
 
 type FeedUrlEmbedProps = {
   url: string;
@@ -18,11 +20,30 @@ export async function renderFeedContentHtml(
 }
 
 export function createFeedSummaryFromHtml(html: string, maxLength = 100) {
-  const $ = load(html);
-  $('script, style, noscript').remove();
-  $('*').append(' ');
+  const chunks: string[] = [];
+  let ignoredDepth = 0;
+  const parser = new Parser({
+    onopentagname(name) {
+      if (ignoredSummaryTags.has(name)) {
+        ignoredDepth += 1;
+      }
+    },
+    ontext(text) {
+      if (ignoredDepth === 0) {
+        chunks.push(text);
+      }
+    },
+    onclosetag(name) {
+      if (ignoredSummaryTags.has(name)) {
+        ignoredDepth -= 1;
+      }
+      // Keep the text of adjacent elements from running together.
+      chunks.push(' ');
+    },
+  });
+  parser.end(html);
 
-  const text = $.root().text().replace(/\s+/g, ' ').trim();
+  const text = chunks.join('').replace(/\s+/g, ' ').trim();
 
   return text.length <= maxLength ? text : `${text.slice(0, maxLength - 1)}...`;
 }
