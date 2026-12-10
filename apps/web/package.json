@@ -53,7 +53,7 @@
     "@webgpu/types": "0.1.74",
     "autoprefixer": "10.7.1",
     "happy-dom": "catalog:",
-    "msw": "3.0.8",
+    "msw": "3.0.10",
     "nitro": "3.0.261103-rc",
     "remark-breaks": "4.0.0",
     "remark-cjk-friendly": "2.3.4",
