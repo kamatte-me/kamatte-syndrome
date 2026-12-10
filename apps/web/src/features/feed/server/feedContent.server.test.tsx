@@ -96,4 +96,12 @@ describe('createFeedSummaryFromHtml', () => {
       ),
     ).toBe('First Second...');
   });
+
+  it('keeps inline elements joined and ignores non-content elements', () => {
+    expect(
+      createFeedSummaryFromHtml(
+        '<p>これは<a href="https://example.com">リンク</a>を含む<strong>本文</strong>です。</p><style>.x{}</style><noscript>ignored</noscript><p>次の段落</p>',
+      ),
+    ).toBe('これはリンクを含む本文です。 次の段落');
+  });
 });
