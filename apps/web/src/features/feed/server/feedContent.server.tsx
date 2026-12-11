@@ -1,4 +1,3 @@
-import { load } from 'cheerio/slim';
 import type { MDXComponents, MDXContent } from 'mdx/types';
 import type { ComponentPropsWithoutRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server.node';
@@ -15,16 +14,6 @@ export async function renderFeedContentHtml(
   return renderToStaticMarkup(
     <MDXContent components={createFeedMdxComponents(contentBaseUrl)} />,
   );
-}
-
-export function createFeedSummaryFromHtml(html: string, maxLength = 100) {
-  const $ = load(html);
-  $('script, style, noscript').remove();
-  $('*').append(' ');
-
-  const text = $.root().text().replace(/\s+/g, ' ').trim();
-
-  return text.length <= maxLength ? text : `${text.slice(0, maxLength - 1)}...`;
 }
 
 function createFeedMdxComponents(contentBaseUrl: string): MDXComponents {

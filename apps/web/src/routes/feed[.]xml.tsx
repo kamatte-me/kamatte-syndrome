@@ -9,10 +9,7 @@ import {
   slogan,
 } from '@/constants/site';
 import { getPosts } from '@/features/blog/server/getPosts.server';
-import {
-  createFeedSummaryFromHtml,
-  renderFeedContentHtml,
-} from '@/features/feed/server/feedContent.server';
+import { renderFeedContentHtml } from '@/features/feed/server/feedContent.server';
 import { resolveContentMediaUrl } from '@/utils/contentMedia';
 
 const feedItemLimit = 10;
@@ -33,12 +30,13 @@ export const Route = createFileRoute('/feed.xml')({
               const url = createAbsoluteUrl(`/blog/${post.slug}`);
               const contentHtml = await renderFeedContentHtml(post.mdx, url);
 
+              // Entries carry the full content, so no summary is generated: an
+              // excerpt of the same text would only duplicate it.
               return {
                 contentHtml,
                 image:
                   resolveContentMediaUrl(post.featuredImage) ?? '/avatar.png',
                 published: post.publishedAt,
-                summary: createFeedSummaryFromHtml(contentHtml),
                 title: post.title,
                 updated: post.revisedAt ?? post.publishedAt ?? new Date(0),
                 url,
@@ -74,7 +72,6 @@ export const Route = createFileRoute('/feed.xml')({
             author: [feedAuthor],
             content: entry.contentHtml,
             date: entry.updated,
-            description: entry.summary,
             id: entry.url,
             image: createAbsoluteUrl(entry.image),
             link: entry.url,
