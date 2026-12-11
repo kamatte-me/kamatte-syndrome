@@ -5,11 +5,5 @@
     // scripts/ is run directly by Node type stripping
     "erasableSyntaxOnly": true
   },
-  "include": [
-    "vite.config.ts",
-    "content-collections.ts",
-    // Imported by content-collections.ts
-    "src/features/blog/utils/postDescription.ts",
-    "scripts"
-  ]
+  "include": ["vite.config.ts", "content-collections.ts", "scripts"]
 }

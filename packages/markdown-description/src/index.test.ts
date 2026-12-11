@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { createPostDescription } from './postDescription';
+import { createMarkdownDescription } from './index';
 
-describe('createPostDescription', () => {
+describe('createMarkdownDescription', () => {
   it('truncates to 100 characters with an ellipsis', () => {
-    const description = createPostDescription(
+    const description = createMarkdownDescription(
       `## Heading\n\nThis is **strong** and [linked](https://example.com). ${'a'.repeat(100)}`,
     );
 
@@ -14,55 +14,55 @@ describe('createPostDescription', () => {
   });
 
   it('keeps a short text as is', () => {
-    expect(createPostDescription('短い本文。')).toBe('短い本文。');
+    expect(createMarkdownDescription('短い本文。')).toBe('短い本文。');
   });
 
   it('joins blocks and lines with a space', () => {
-    expect(createPostDescription('## 見出し\n\n一行目\n二行目\n\n> 引用')).toBe(
-      '見出し 一行目 二行目 引用',
-    );
+    expect(
+      createMarkdownDescription('## 見出し\n\n一行目\n二行目\n\n> 引用'),
+    ).toBe('見出し 一行目 二行目 引用');
   });
 
   it('adds no space around inline markup', () => {
     expect(
-      createPostDescription('これは**強調**と*斜体*と~~取消~~と`code`です'),
+      createMarkdownDescription('これは**強調**と*斜体*と~~取消~~と`code`です'),
     ).toBe('これは強調と斜体と取消とcodeです');
   });
 
   it('parses emphasis next to CJK punctuation', () => {
-    expect(createPostDescription('これは**「強調」**です')).toBe(
+    expect(createMarkdownDescription('これは**「強調」**です')).toBe(
       'これは「強調」です',
     );
   });
 
   it('marks bullet list items with a dot', () => {
-    expect(createPostDescription('前\n\n- 一つ目\n- 二つ目\n  - 入れ子')).toBe(
-      '前 ・一つ目 ・二つ目 ・入れ子',
-    );
+    expect(
+      createMarkdownDescription('前\n\n- 一つ目\n- 二つ目\n  - 入れ子'),
+    ).toBe('前 ・一つ目 ・二つ目 ・入れ子');
   });
 
   it('numbers ordered list items as rendered', () => {
-    expect(createPostDescription('1. 手順\n1. 次')).toBe('1. 手順 2. 次');
-    expect(createPostDescription('3. 三\n4. 四')).toBe('3. 三 4. 四');
+    expect(createMarkdownDescription('1. 手順\n1. 次')).toBe('1. 手順 2. 次');
+    expect(createMarkdownDescription('3. 三\n4. 四')).toBe('3. 三 4. 四');
   });
 
   it('keeps a standalone URL and uses the text of a link', () => {
     expect(
-      createPostDescription(
+      createMarkdownDescription(
         'https://example.com/video\n\n[リンク](https://example.com)',
       ),
     ).toBe('https://example.com/video リンク');
   });
 
   it('uses the alt text of an image', () => {
-    expect(createPostDescription('![猫の写真](/cat.jpg)\n\n本文')).toBe(
+    expect(createMarkdownDescription('![猫の写真](/cat.jpg)\n\n本文')).toBe(
       '猫の写真 本文',
     );
   });
 
   it('skips code blocks, HTML, tables and footnotes', () => {
     expect(
-      createPostDescription(
+      createMarkdownDescription(
         [
           '前',
           '```js\nconst a = 1;\n```',
@@ -76,7 +76,7 @@ describe('createPostDescription', () => {
   });
 
   it('returns an empty string when there is no text', () => {
-    expect(createPostDescription('<br>')).toBe('');
-    expect(createPostDescription('![](/cat.jpg)')).toBe('');
+    expect(createMarkdownDescription('<br>')).toBe('');
+    expect(createMarkdownDescription('![](/cat.jpg)')).toBe('');
   });
 });

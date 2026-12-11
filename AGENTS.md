@@ -75,7 +75,7 @@
 - `apps/web/kamatte-syndrome-content/content` には Markdown / MDX または JSON のコンテンツが、`media` には画像などのメディアが格納されています。コンテンツ管理には Sveltia CMS を使用しています。
 - 記事は `apps/web/kamatte-syndrome-content/content/posts` から読み込まれます。
 - 生成された `content-collections` 型や出力は手で編集しません。このリポジトリでは設定を変更し、元コンテンツの修正は別作業としてコンテンツリポジトリ側で扱ってください。
-- 記事の description は `apps/web/content-collections.ts` の `transform` がビルド時に生成します。本体は `apps/web/src/features/blog/utils/postDescription.ts` で、Markdownを構文木（mdast）にしてからテキストを取り出します。構文解析は `vite.config.ts` の記事描画と同じ構文拡張に揃えてください。パーサーに依存するのは `parsePostContent` だけなので、Satteri移行時はここを `markdownToMdast` に置き換えます。
+- 記事の description は `apps/web/content-collections.ts` の `transform` がビルド時に生成します。本体は `packages/markdown-description` で、Markdownを構文木（mdast）にしてからテキストを取り出します。構文解析は `vite.config.ts` の記事描画と同じ構文拡張に揃えてください。パーサーに依存するのは `parseMarkdown` だけなので、Satteri移行時はここを `markdownToMdast` に置き換えます。
 - 投稿の slug は現在 `apps/web/src/utils/posts.ts` の `toPostSlug` で `_meta.path` をそのまま使います。URL 互換性に影響するため、変更する場合は既存リンクへの影響を確認してください。
 - 未来の `publishedAt` を持つブログ記事の公開制御は `apps/web/src/features/blog/server/getPosts.server.ts` が担います。`VITE_SHOW_UNPUBLISHED_CONTENT=1` は明示的な公開前コンテンツ表示用のため、公開環境では意図した場合だけ設定してください。
 - `VITE_SHOW_UNPUBLISHED_CONTENT=1` のビルドは下書きプレビュー用として全ページを noindex にします。HTML には `__root.tsx` で `<meta name="robots" content="noindex">` を付け、Vercel ではNitroの `vercel.config.routes` で全レスポンスに `X-Robots-Tag: noindex` を付けます。Nitroの `routeRules` のheadersは `continue: true` なしのVercel routeになり、先にマッチした `/assets/**` などのrouteで止まるため使わないでください。`robots.txt` で `Disallow: /` にするとクローラーがnoindexを読めなくなるため、`robots.txt` は変えていません。

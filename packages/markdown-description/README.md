@@ -1,0 +1,27 @@
+# @kamatte-syndrome/markdown-description
+
+Markdownの本文から、meta descriptionやJSON-LDに使うプレーンテキストの説明文を作ります。
+
+Markdownを構文木（mdast）にしてからテキストを取り出すため、強調やリンクの記号は残りません。
+
+## 出力のルール
+
+- 先頭から100文字。超える場合は99文字と`…`
+- ブロックと改行は半角スペース1つでつなぐ
+- 見出し、引用、URLだけの段落はテキストとして含める
+- 箇条書きの項目は`・`、番号付きリストの項目は表示どおりの番号（`1. `）を前に付ける
+- リンクはリンクテキスト、画像はaltを使う
+- コードブロック、HTML、表、脚注は含めない
+
+## Usage
+
+```ts
+import { createMarkdownDescription } from '@kamatte-syndrome/markdown-description';
+
+createMarkdownDescription('## 見出し\n\nこれは**本文**です。');
+// => '見出し これは本文です。'
+```
+
+## パーサー
+
+構文解析は記事の描画（`apps/web/vite.config.ts`）と同じ構文拡張に揃えています。パーサーに依存するのは`parseMarkdown`だけで、それ以降は標準のmdastだけを扱います。描画側のパーサーを変える場合は、`parseMarkdown`を同じパーサーに置き換えてください。

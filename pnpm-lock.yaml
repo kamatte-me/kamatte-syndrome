@@ -403,6 +403,9 @@ importers:
       '@content-collections/vite':
         specifier: 0.3.2
         version: 0.3.2(@content-collections/core@0.15.5(typescript@7.0.2))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      '@kamatte-syndrome/markdown-description':
+        specifier: workspace:*
+        version: link:../../packages/markdown-description
       '@kamatte-syndrome/remark-gfm-subset':
         specifier: workspace:*
         version: link:../../packages/remark-gfm-subset
@@ -439,9 +442,6 @@ importers:
       '@testing-library/react':
         specifier: 'catalog:'
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@types/mdast':
-        specifier: 4.0.4
-        version: 4.0.4
       '@types/mdx':
         specifier: 2.0.14
         version: 2.0.14
@@ -487,9 +487,6 @@ importers:
       remark-mdx-frontmatter:
         specifier: 6.0.0
         version: 6.0.0
-      remark-parse:
-        specifier: 11.0.0
-        version: 11.0.0
       rollup-plugin-visualizer:
         specifier: 7.3.0
         version: 7.3.0(rolldown@1.5.0)(rollup@4.70.2)
@@ -505,9 +502,6 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
-      unified:
-        specifier: 11.0.5
-        version: 11.0.5
       vite:
         specifier: 'catalog:'
         version: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
@@ -551,6 +545,34 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/markdown-description:
+    dependencies:
+      '@kamatte-syndrome/remark-gfm-subset':
+        specifier: workspace:*
+        version: link:../remark-gfm-subset
+      remark-cjk-friendly:
+        specifier: 2.3.4
+        version: 2.3.4(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(unified@11.0.5)
+      remark-parse:
+        specifier: 11.0.0
+        version: 11.0.0
+      unified:
+        specifier: 11.0.5
+        version: 11.0.5
+    devDependencies:
+      '@kamatte-syndrome/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@types/mdast':
+        specifier: 'catalog:'
+        version: 4.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))

@@ -6,14 +6,14 @@ import { unified } from 'unified';
 
 const maxLength = 100;
 
-// The same syntax extensions as the post rendering in vite.config.ts.
+// The same syntax extensions as the post rendering in apps/web/vite.config.ts.
 const parser = unified()
   .use(remarkParse)
   .use(remarkGfmSubset)
   .use(remarkCjkFriendly);
 
 /** The only parser-dependent step: Markdown source to an mdast tree. */
-function parsePostContent(content: string): Root {
+function parseMarkdown(content: string): Root {
   return parser.parse(content);
 }
 
@@ -65,10 +65,10 @@ function collectText(node: Nodes, texts: string[]) {
   }
 }
 
-/** Plain text from the start of a post, for meta description and JSON-LD. */
-export function createPostDescription(content: string) {
+/** Plain text from the start of Markdown, for meta description and JSON-LD. */
+export function createMarkdownDescription(content: string) {
   const texts: string[] = [];
-  collectText(parsePostContent(content), texts);
+  collectText(parseMarkdown(content), texts);
   const text = texts.join('').replace(/\s+/g, ' ').trim();
 
   return text.length <= maxLength ? text : `${text.slice(0, maxLength - 1)}…`;

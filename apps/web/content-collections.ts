@@ -4,9 +4,9 @@ import {
   defineConfig,
   defineSingleton,
 } from '@content-collections/core';
+import { createMarkdownDescription } from '@kamatte-syndrome/markdown-description';
 import type { MDXContent } from 'mdx/types';
 import * as v from 'valibot';
-import { createPostDescription } from './src/features/blog/utils/postDescription';
 
 const contentDirectory = 'kamatte-syndrome-content/content';
 
@@ -42,7 +42,7 @@ const posts = defineCollection({
     );
     return {
       ...post,
-      description: createPostDescription(post.content),
+      description: createMarkdownDescription(post.content),
       slug: _meta.path,
       mdx,
     };
