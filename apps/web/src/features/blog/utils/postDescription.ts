@@ -28,6 +28,8 @@ const remarkRehypeOptions: RemarkRehypeOptions = {
   handlers: {
     // Code samples are not prose, so they are left out of the description.
     code: omit,
+    // Without references, no footnote section is generated either.
+    footnoteReference: omit,
     mdxjsEsm: omit,
     mdxFlowExpression: omit,
     mdxTextExpression: omit,

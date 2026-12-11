@@ -58,6 +58,14 @@ describe('createPostDescription', () => {
     ).toBe('前の段落 inline 後の段落');
   });
 
+  it('omits footnote references and definitions', () => {
+    expect(
+      createPostDescription(
+        '本文[^1]です。\n\n次の段落[^note]。\n\n[^1]: 注釈の内容\n\n[^note]: もうひとつの注釈',
+      ),
+    ).toBe('本文です。 次の段落。');
+  });
+
   it('returns an empty string for a post without text', () => {
     expect(createPostDescription('![alt text](/media/image.png)')).toBe('');
   });
