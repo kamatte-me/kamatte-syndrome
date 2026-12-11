@@ -47,6 +47,14 @@ function collectText(node: Nodes, texts: string[]) {
         collectText(child, texts);
       }
       return;
+    case 'list':
+      for (const item of node.children) {
+        if (!node.ordered) {
+          texts.push('・');
+        }
+        collectText(item, texts);
+      }
+      return;
     default:
       if ('children' in node) {
         for (const child of node.children) {

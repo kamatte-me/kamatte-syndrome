@@ -35,10 +35,14 @@ describe('createPostDescription', () => {
     );
   });
 
-  it('drops list markers', () => {
-    expect(createPostDescription('- 一つ目\n- 二つ目\n\n1. 手順\n2. 次')).toBe(
-      '一つ目 二つ目 手順 次',
+  it('marks bullet list items with a dot', () => {
+    expect(createPostDescription('前\n\n- 一つ目\n- 二つ目\n  - 入れ子')).toBe(
+      '前 ・一つ目 ・二つ目 ・入れ子',
     );
+  });
+
+  it('drops the numbers of an ordered list', () => {
+    expect(createPostDescription('1. 手順\n2. 次')).toBe('手順 次');
   });
 
   it('keeps a standalone URL and uses the text of a link', () => {
