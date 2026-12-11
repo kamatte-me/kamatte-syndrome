@@ -2,7 +2,8 @@ import { baseUrl, siteName } from '@/constants/site';
 import { resolveContentMediaUrl } from './contentMedia';
 
 type PageMetaOptions = {
-  description: string;
+  /** Omitted or empty: no description tags are emitted. */
+  description?: string;
   image?: string;
   openGraphTitle?: string;
   path: string;
@@ -26,6 +27,16 @@ export function formatPageTitle(pageName: string) {
   return `${pageName} - ${siteName}`;
 }
 
+/** Returns no tags for a missing or empty description. */
+export function createDescriptionMeta(description?: string): PageMeta[] {
+  return description
+    ? [
+        { name: 'description', content: description },
+        { property: 'og:description', content: description },
+      ]
+    : [];
+}
+
 export function createPageMeta({
   description,
   image = '/icon.png',
@@ -42,9 +53,8 @@ export function createPageMeta({
 
   return [
     { title },
-    { name: 'description', content: description },
+    ...createDescriptionMeta(description),
     { property: 'og:title', content: openGraphTitle },
-    { property: 'og:description', content: description },
     { property: 'og:type', content: type },
     { property: 'og:url', content: url },
     { property: 'og:site_name', content: siteName },

@@ -50,8 +50,8 @@ describe('createPageMeta', () => {
     ).toEqual([
       { title: 'Article title' },
       { name: 'description', content: 'Article description' },
-      { property: 'og:title', content: 'OG article title' },
       { property: 'og:description', content: 'Article description' },
+      { property: 'og:title', content: 'OG article title' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: 'https://kamatte.me/blog/example' },
       { property: 'og:site_name', content: siteName },
@@ -75,6 +75,24 @@ describe('createPageMeta', () => {
       property: 'og:image',
       content: 'https://kamatte.me/icon.png',
     });
+  });
+
+  it('omits description tags when the description is missing or empty', () => {
+    for (const description of [undefined, '']) {
+      const meta = createPageMeta({
+        title: 'Article title',
+        description,
+        path: '/blog/example',
+      });
+
+      expect(meta).toContainEqual({ title: 'Article title' });
+      expect(meta).not.toContainEqual(
+        expect.objectContaining({ name: 'description' }),
+      );
+      expect(meta).not.toContainEqual(
+        expect.objectContaining({ property: 'og:description' }),
+      );
+    }
   });
 
   it('uses the site icon when the image is empty', () => {
