@@ -59,13 +59,14 @@ export const Route = createFileRoute('/feed.xml')({
           language: 'ja',
           link: createAbsoluteUrl('/'),
           title: siteName,
+          updated: entries.reduce(
+            (latest, entry) =>
+              entry.updated.getTime() > latest.getTime()
+                ? entry.updated
+                : latest,
+            new Date(0),
+          ),
         });
-
-        feed.options.updated = entries.reduce(
-          (latest, entry) =>
-            entry.updated.getTime() > latest.getTime() ? entry.updated : latest,
-          new Date(0),
-        );
 
         entries.forEach((entry) => {
           feed.addItem({

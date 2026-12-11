@@ -19,6 +19,11 @@ const optionalDate = v.pipe(
   v.transform((str) => (str ? new Date(str) : undefined)),
 );
 
+const optionalString = v.pipe(
+  v.optional(v.string()),
+  v.transform((str) => str || undefined),
+);
+
 const posts = defineCollection({
   name: 'posts',
   directory: `${contentDirectory}/posts`,
@@ -27,7 +32,7 @@ const posts = defineCollection({
     title: v.string(),
     publishedAt: optionalDate,
     revisedAt: optionalDate,
-    featuredImage: v.optional(v.string()),
+    featuredImage: optionalString,
     content: v.string(),
   }),
   transform: async ({ _meta, ...post }) => {
@@ -120,8 +125,8 @@ const portfolio = defineCollection({
     order: v.number(),
     year: v.number(),
     name: v.string(),
-    link: v.optional(v.string()),
-    image: v.optional(v.string()),
+    link: optionalString,
+    image: optionalString,
     category: v.string(),
     technologies: v.array(v.string()),
     revisedAt: date,
