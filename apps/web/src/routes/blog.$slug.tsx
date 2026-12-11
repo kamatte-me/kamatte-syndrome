@@ -17,6 +17,7 @@ import {
   createBlogBreadcrumbStructuredData,
   createBlogPostingStructuredData,
 } from '@/features/blog/utils/jsonLd';
+import { blogPostSlugSchema } from '@/features/blog/utils/schemas';
 import {
   LinkCard,
   type LinkCardProps,
@@ -59,7 +60,7 @@ function BlogPostOEmbed({ className, ...props }: OEmbedProps) {
 }
 
 const getPostBySlugServerFn = createServerFn({ method: 'GET' })
-  .validator((slug: string) => slug)
+  .validator(blogPostSlugSchema)
   .handler(async ({ data: slug }) => {
     const posts = getPosts();
     const currentIndex = posts.findIndex((post) => post.slug === slug);
