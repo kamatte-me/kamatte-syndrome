@@ -50,6 +50,21 @@ describe('createPostDescription', () => {
     );
   });
 
+  it('truncates without splitting emoji or combined characters', () => {
+    expect(createPostDescription('😀'.repeat(5), { maxLength: 3 })).toBe(
+      '😀😀…',
+    );
+    expect(createPostDescription('👨‍👩‍👧'.repeat(5), { maxLength: 3 })).toBe(
+      '👨‍👩‍👧👨‍👩‍👧…',
+    );
+    expect(createPostDescription('か\u3099'.repeat(5), { maxLength: 3 })).toBe(
+      'か\u3099か\u3099…',
+    );
+    expect(createPostDescription('😀'.repeat(3), { maxLength: 3 })).toBe(
+      '😀😀😀',
+    );
+  });
+
   it('omits code blocks but keeps inline code', () => {
     expect(
       createPostDescription(

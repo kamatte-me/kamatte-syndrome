@@ -22,6 +22,8 @@ type MdxJsxElement = {
 
 const urlEmbedElementNames = new Set(['LinkCard', 'OEmbed']);
 
+const graphemeSegmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
+
 const omit = () => undefined;
 
 const remarkRehypeOptions: RemarkRehypeOptions = {
@@ -82,7 +84,15 @@ export function createPostDescription(
   // not, and standalone URLs that render as embeds stay as their URL text.
   const text = toText(tree).replace(/\s+/g, ' ').trim();
 
-  return text.length <= maxLength ? text : `${text.slice(0, maxLength - 1)}…`;
+  // Count and cut by grapheme, so emoji and combined characters stay whole.
+  const graphemes = Array.from(
+    graphemeSegmenter.segment(text),
+    (segment) => segment.segment,
+  );
+
+  return graphemes.length <= maxLength
+    ? text
+    : `${graphemes.slice(0, maxLength - 1).join('')}…`;
 }
 
 // Explicit embeds stay as their URL, like standalone URLs in Markdown.
