@@ -35,7 +35,9 @@ const posts = defineCollection({
       ...post,
       // Generated once here so the page meta and the feed share the same text
       // without shipping the Markdown source to the server bundle.
-      description: createPostDescription(content),
+      description: createPostDescription(content, {
+        mdx: _meta.extension === 'mdx',
+      }),
       slug: _meta.path,
       mdx,
     };

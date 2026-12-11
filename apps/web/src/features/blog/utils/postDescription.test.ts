@@ -42,11 +42,43 @@ describe('createPostDescription', () => {
   });
 
   it('returns short text as is', () => {
-    expect(createPostDescription('First Second Third', 18)).toBe(
+    expect(createPostDescription('First Second Third', { maxLength: 18 })).toBe(
       'First Second Third',
     );
-    expect(createPostDescription('First Second Third', 13)).toBe(
+    expect(createPostDescription('First Second Third', { maxLength: 13 })).toBe(
       'First Second…',
+    );
+  });
+
+  it('omits code blocks but keeps inline code', () => {
+    expect(
+      createPostDescription(
+        '前の段落 `inline`\n\n```js\nconst a = 1;\n```\n\n    indented()\n\n後の段落',
+      ),
+    ).toBe('前の段落 inline 後の段落');
+  });
+
+  it('returns an empty string for a post without text', () => {
+    expect(createPostDescription('![alt text](/media/image.png)')).toBe('');
+  });
+
+  it('omits ESM and expressions and keeps JSX children in MDX', () => {
+    expect(
+      createPostDescription(
+        "import Foo from './foo'\n\nexport const meta = {}\n\n<Foo bar={1}>\n  中の**本文**\n</Foo>\n\n外の<b>本文</b> {1 + 1}",
+        { mdx: true },
+      ),
+    ).toBe('中の本文 外の本文');
+  });
+
+  it('keeps the URL of explicit embeds in MDX', () => {
+    expect(
+      createPostDescription(
+        '前の段落\n\n<LinkCard url="https://example.com/a?x=1&y=2" />\n\n<OEmbed url="https://video.example/watch/1" />\n\n後の段落',
+        { mdx: true },
+      ),
+    ).toBe(
+      '前の段落 https://example.com/a?x=1&y=2 https://video.example/watch/1 後の段落',
     );
   });
 });

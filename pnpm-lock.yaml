@@ -481,6 +481,9 @@ importers:
       remark-frontmatter:
         specifier: 5.0.0
         version: 5.0.0
+      remark-mdx:
+        specifier: 3.1.1
+        version: 3.1.1
       remark-mdx-frontmatter:
         specifier: 6.0.0
         version: 6.0.0

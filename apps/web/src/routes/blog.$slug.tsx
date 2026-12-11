@@ -104,7 +104,7 @@ export const Route = createFileRoute('/blog/$slug')({
       meta: createPageMeta({
         title: formatPageTitle(post.title),
         openGraphTitle: post.title,
-        description: post.description ?? slogan,
+        description: post.description || slogan,
         path,
         image: post.featuredImage,
         type: 'article',
