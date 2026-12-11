@@ -396,6 +396,9 @@ importers:
       tailwind-merge:
         specifier: 3.7.3
         version: 3.7.3
+      valibot:
+        specifier: 1.6.0
+        version: 1.6.0(typescript@7.0.2)
     devDependencies:
       '@content-collections/core':
         specifier: 0.15.5
@@ -499,9 +502,6 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
-      valibot:
-        specifier: 1.6.0
-        version: 1.6.0(typescript@7.0.2)
       vite:
         specifier: 'catalog:'
         version: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)

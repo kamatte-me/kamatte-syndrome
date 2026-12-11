@@ -7,16 +7,13 @@ import { BlogPostCard } from '@/features/blog/components/BlogPostCard';
 import { BlogPostList } from '@/features/blog/components/BlogPostList';
 import { getPosts } from '@/features/blog/server/getPosts.server';
 import type { BlogListPost } from '@/features/blog/types';
+import { blogIndexInputSchema } from '@/features/blog/utils/schemas';
 import {
   createCanonicalLink,
   createPageMeta,
   formatPageTitle,
 } from '@/utils/pageMeta';
 import { paginateItems, parseBlogPageSearchParam } from '@/utils/posts';
-
-type BlogIndexInput = {
-  page: number;
-};
 
 type BlogSearch = {
   page?: number;
@@ -33,7 +30,7 @@ function hasPageSearchParam(searchStr: string) {
 }
 
 const getBlogIndex = createServerFn({ method: 'GET' })
-  .validator((input: BlogIndexInput) => input)
+  .validator(blogIndexInputSchema)
   .handler(async ({ data: { page } }) => {
     const posts: BlogListPost[] = getPosts().map(
       ({ featuredImage, publishedAt, slug, title }) => ({
