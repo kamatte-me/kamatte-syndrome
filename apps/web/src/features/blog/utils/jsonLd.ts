@@ -35,8 +35,7 @@ export function createBlogPostingStructuredData({
     '@type': 'BlogPosting',
     '@id': `${url}#article`,
     headline: title,
-    // A post without text or image alt text has no description.
-    description: description || undefined,
+    description,
     url,
     mainEntityOfPage: {
       '@type': 'WebPage',

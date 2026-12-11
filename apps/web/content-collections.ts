@@ -5,39 +5,37 @@ import {
   defineSingleton,
 } from '@content-collections/core';
 import type { MDXContent } from 'mdx/types';
-import { z } from 'zod';
-import { createPostDescription } from './src/features/blog/utils/postDescription';
+import * as v from 'valibot';
 
 const contentDirectory = 'kamatte-syndrome-content/content';
+
+const date = v.pipe(
+  v.string(),
+  v.transform((str) => new Date(str)),
+);
+
+const optionalDate = v.pipe(
+  v.optional(v.string()),
+  v.transform((str) => (str ? new Date(str) : undefined)),
+);
 
 const posts = defineCollection({
   name: 'posts',
   directory: `${contentDirectory}/posts`,
   include: ['**/*.md', '**/*.mdx'],
-  schema: z.object({
-    title: z.string(),
-    publishedAt: z
-      .string()
-      .optional()
-      .transform((str) => (str ? new Date(str) : undefined)),
-    revisedAt: z
-      .string()
-      .optional()
-      .transform((str) => (str ? new Date(str) : undefined)),
-    featuredImage: z.string().optional(),
-    content: z.string(),
+  schema: v.object({
+    title: v.string(),
+    publishedAt: optionalDate,
+    revisedAt: optionalDate,
+    featuredImage: v.optional(v.string()),
+    content: v.string(),
   }),
-  transform: async ({ _meta, content, ...post }) => {
+  transform: async ({ _meta, ...post }) => {
     const mdx = createDefaultImport<MDXContent>(
       `@@/${contentDirectory}/posts/${_meta.filePath}`,
     );
     return {
       ...post,
-      // Generated once here, so the Markdown source does not have to ship in
-      // the server bundle.
-      description: createPostDescription(content, {
-        mdx: _meta.extension === 'mdx',
-      }),
       slug: _meta.path,
       mdx,
     };
@@ -48,14 +46,14 @@ const biography = defineSingleton({
   name: 'biography',
   filePath: `${contentDirectory}/biography.json`,
   parser: 'json',
-  schema: z.object({
-    history: z.array(
-      z.object({
-        year: z.number(),
-        description: z.string(),
+  schema: v.object({
+    history: v.array(
+      v.object({
+        year: v.number(),
+        description: v.string(),
       }),
     ),
-    revisedAt: z.string().transform((str) => new Date(str)),
+    revisedAt: date,
   }),
 });
 
@@ -64,14 +62,14 @@ const skills = defineSingleton({
   typeName: 'Skills',
   filePath: `${contentDirectory}/skills.json`,
   parser: 'json',
-  schema: z.object({
-    skills: z.array(
-      z.object({
-        name: z.string(),
-        level: z.number(),
+  schema: v.object({
+    skills: v.array(
+      v.object({
+        name: v.string(),
+        level: v.number(),
       }),
     ),
-    revisedAt: z.string().transform((str) => new Date(str)),
+    revisedAt: date,
   }),
 });
 
@@ -79,9 +77,9 @@ const terms = defineSingleton({
   name: 'terms',
   typeName: 'Terms',
   filePath: `${contentDirectory}/terms.md`,
-  schema: z.object({
-    revisedAt: z.string().transform((str) => new Date(str)),
-    content: z.string(),
+  schema: v.object({
+    revisedAt: date,
+    content: v.string(),
   }),
   transform: async ({ _meta, ...terms }) => {
     const mdx = createDefaultImport<MDXContent>(
@@ -98,9 +96,9 @@ const terms = defineSingleton({
 const privacyPolicy = defineSingleton({
   name: 'privacyPolicy',
   filePath: `${contentDirectory}/privacy_policy.md`,
-  schema: z.object({
-    revisedAt: z.string().transform((str) => new Date(str)),
-    content: z.string(),
+  schema: v.object({
+    revisedAt: date,
+    content: v.string(),
   }),
   transform: async ({ _meta, ...privacyPolicy }) => {
     const mdx = createDefaultImport<MDXContent>(
@@ -118,16 +116,16 @@ const portfolio = defineCollection({
   name: 'portfolio',
   directory: `${contentDirectory}/portfolio`,
   include: ['**/*.md', '**/*.mdx'],
-  schema: z.object({
-    order: z.number(),
-    year: z.number(),
-    name: z.string(),
-    link: z.string().optional(),
-    image: z.string().optional(),
-    category: z.string(),
-    technologies: z.array(z.string()),
-    revisedAt: z.string().transform((str) => new Date(str)),
-    content: z.string(),
+  schema: v.object({
+    order: v.number(),
+    year: v.number(),
+    name: v.string(),
+    link: v.optional(v.string()),
+    image: v.optional(v.string()),
+    category: v.string(),
+    technologies: v.array(v.string()),
+    revisedAt: date,
+    content: v.string(),
   }),
   transform: async ({ _meta, ...portfolioItem }) => {
     const mdx = createDefaultImport<MDXContent>(
@@ -145,12 +143,12 @@ const culture = defineCollection({
   name: 'culture',
   directory: `${contentDirectory}/culture`,
   include: ['**/*.md', '**/*.mdx'],
-  schema: z.object({
-    order: z.number(),
-    name: z.string(),
-    youtubeVideoId: z.string(),
-    revisedAt: z.string().transform((str) => new Date(str)),
-    content: z.string(),
+  schema: v.object({
+    order: v.number(),
+    name: v.string(),
+    youtubeVideoId: v.string(),
+    revisedAt: date,
+    content: v.string(),
   }),
   transform: async ({ _meta, ...culture }) => {
     const mdx = createDefaultImport<MDXContent>(

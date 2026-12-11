@@ -30,6 +30,8 @@ export const Route = createFileRoute('/feed.xml')({
               const url = createAbsoluteUrl(`/blog/${post.slug}`);
               const contentHtml = await renderFeedContentHtml(post.mdx, url);
 
+              // Entries carry the full content, so no summary is generated: an
+              // excerpt of the same text would only duplicate it.
               return {
                 contentHtml,
                 image:

@@ -17,6 +17,7 @@ import {
   createBlogBreadcrumbStructuredData,
   createBlogPostingStructuredData,
 } from '@/features/blog/utils/jsonLd';
+import { blogPostSlugSchema } from '@/features/blog/utils/schemas';
 import {
   LinkCard,
   type LinkCardProps,
@@ -32,7 +33,7 @@ import {
   createPageMeta,
   formatPageTitle,
 } from '@/utils/pageMeta';
-import { formatPostDate } from '@/utils/posts';
+import { createPostDescription, formatPostDate } from '@/utils/posts';
 
 function toAdjacentPost(post: Post | undefined): BlogAdjacentPost | null {
   if (!post) {
@@ -59,7 +60,7 @@ function BlogPostOEmbed({ className, ...props }: OEmbedProps) {
 }
 
 const getPostBySlugServerFn = createServerFn({ method: 'GET' })
-  .validator((slug: string) => slug)
+  .validator(blogPostSlugSchema)
   .handler(async ({ data: slug }) => {
     const posts = getPosts();
     const currentIndex = posts.findIndex((post) => post.slug === slug);
@@ -69,10 +70,11 @@ const getPostBySlugServerFn = createServerFn({ method: 'GET' })
       throw notFound();
     }
 
-    const { mdx: MDXContent, ...postData } = post;
+    const { content, mdx: MDXContent, ...postData } = post;
 
     return {
       ...postData,
+      description: createPostDescription(content),
       mdx: await renderServerComponent(
         <MDXContent
           components={{
@@ -104,7 +106,7 @@ export const Route = createFileRoute('/blog/$slug')({
       meta: createPageMeta({
         title: formatPageTitle(post.title),
         openGraphTitle: post.title,
-        description: post.description || slogan,
+        description: post.description ?? slogan,
         path,
         image: post.featuredImage,
         type: 'article',

@@ -27,7 +27,8 @@
     "photoswipe": "5.4.4",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "tailwind-merge": "3.7.3"
+    "tailwind-merge": "3.7.3",
+    "valibot": "1.6.0"
   },
   "devDependencies": {
     "@content-collections/core": "0.15.5",
@@ -53,26 +54,20 @@
     "@webgpu/types": "0.1.74",
     "autoprefixer": "10.7.1",
     "happy-dom": "catalog:",
-    "hast-util-to-text": "4.0.5",
     "msw": "3.0.10",
     "nitro": "3.0.261103-rc",
     "remark-breaks": "4.0.0",
     "remark-cjk-friendly": "2.3.4",
     "remark-frontmatter": "5.0.0",
-    "remark-mdx": "3.1.1",
     "remark-mdx-frontmatter": "6.0.0",
-    "remark-parse": "11.0.0",
-    "remark-rehype": "11.1.2",
     "rollup-plugin-visualizer": "7.3.0",
     "schema-dts": "2.1.0",
     "svgo": "4.1.0",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:",
-    "unified": "11.0.5",
     "vite": "catalog:",
     "vite-plugin-image-optimizer": "2.0.3",
-    "vitest": "catalog:",
-    "zod": "4.6.7"
+    "vitest": "catalog:"
   },
   "engines": {
     "node": "26.x"
