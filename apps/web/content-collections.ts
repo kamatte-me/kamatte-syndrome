@@ -6,6 +6,7 @@ import {
 } from '@content-collections/core';
 import type { MDXContent } from 'mdx/types';
 import * as v from 'valibot';
+import { createPostDescription } from './src/features/blog/utils/postDescription';
 
 const contentDirectory = 'kamatte-syndrome-content/content';
 
@@ -41,6 +42,7 @@ const posts = defineCollection({
     );
     return {
       ...post,
+      description: createPostDescription(post.content),
       slug: _meta.path,
       mdx,
     };

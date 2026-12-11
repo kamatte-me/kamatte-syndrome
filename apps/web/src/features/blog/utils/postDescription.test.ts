@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import { createPostDescription } from './postDescription';
+
+describe('createPostDescription', () => {
+  it('truncates to 100 characters with an ellipsis', () => {
+    const description = createPostDescription(
+      `## Heading\n\nThis is **strong** and [linked](https://example.com). ${'a'.repeat(100)}`,
+    );
+
+    expect(description).toHaveLength(100);
+    expect(description).toBe(
+      `Heading This is strong and linked. ${'a'.repeat(64)}…`,
+    );
+  });
+
+  it('keeps a short text as is', () => {
+    expect(createPostDescription('短い本文。')).toBe('短い本文。');
+  });
+
+  it('joins blocks and lines with a space', () => {
+    expect(createPostDescription('## 見出し\n\n一行目\n二行目\n\n> 引用')).toBe(
+      '見出し 一行目 二行目 引用',
+    );
+  });
+
+  it('adds no space around inline markup', () => {
+    expect(
+      createPostDescription('これは**強調**と*斜体*と~~取消~~と`code`です'),
+    ).toBe('これは強調と斜体と取消とcodeです');
+  });
+
+  it('parses emphasis next to CJK punctuation', () => {
+    expect(createPostDescription('これは**「強調」**です')).toBe(
+      'これは「強調」です',
+    );
+  });
+
+  it('drops list markers', () => {
+    expect(createPostDescription('- 一つ目\n- 二つ目\n\n1. 手順\n2. 次')).toBe(
+      '一つ目 二つ目 手順 次',
+    );
+  });
+
+  it('keeps a standalone URL and uses the text of a link', () => {
+    expect(
+      createPostDescription(
+        'https://example.com/video\n\n[リンク](https://example.com)',
+      ),
+    ).toBe('https://example.com/video リンク');
+  });
+
+  it('uses the alt text of an image', () => {
+    expect(createPostDescription('![猫の写真](/cat.jpg)\n\n本文')).toBe(
+      '猫の写真 本文',
+    );
+  });
+
+  it('skips code blocks, HTML, tables and footnotes', () => {
+    expect(
+      createPostDescription(
+        [
+          '前',
+          '```js\nconst a = 1;\n```',
+          '<div>html</div>',
+          '| a | b |\n| - | - |\n| 1 | 2 |',
+          '後[^1]',
+          '[^1]: 脚注',
+        ].join('\n\n'),
+      ),
+    ).toBe('前 後');
+  });
+
+  it('returns an empty string when there is no text', () => {
+    expect(createPostDescription('<br>')).toBe('');
+    expect(createPostDescription('![](/cat.jpg)')).toBe('');
+  });
+});
