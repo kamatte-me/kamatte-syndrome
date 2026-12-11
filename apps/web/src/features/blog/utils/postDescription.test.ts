@@ -81,8 +81,17 @@ describe('createPostDescription', () => {
     ).toBe('本文です。 次の段落。');
   });
 
-  it('returns an empty string for a post without text', () => {
-    expect(createPostDescription('![alt text](/media/image.png)')).toBe('');
+  it('falls back to image alt text for a post without text', () => {
+    expect(
+      createPostDescription(
+        '![最初の  写真](/media/a.png)\n\n![](/media/b.png)\n\n![次の写真](/media/c.png)',
+      ),
+    ).toBe('最初の 写真 次の写真');
+  });
+
+  it('returns an empty string for a post without text or image alt text', () => {
+    expect(createPostDescription('![](/media/image.png)')).toBe('');
+    expect(createPostDescription('')).toBe('');
   });
 
   it('omits ESM and expressions and keeps JSX children in MDX', () => {

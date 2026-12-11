@@ -20,6 +20,8 @@ type MdxJsxElement = {
   attributes: { type: string; name?: string; value?: unknown }[];
 };
 
+type HastNode = Parameters<typeof toText>[0];
+
 const urlEmbedElementNames = new Set(['LinkCard', 'OEmbed']);
 
 const graphemeSegmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
@@ -82,7 +84,11 @@ export function createPostDescription(
   const tree = processor.runSync(processor.parse(source));
   // toText follows innerText: block elements are separated, inline ones are
   // not, and standalone URLs that render as embeds stay as their URL text.
-  const text = toText(tree).replace(/\s+/g, ' ').trim();
+  const text =
+    normalizeWhitespace(toText(tree)) ||
+    // A post without text, such as an image-only one, is described by its
+    // images instead.
+    normalizeWhitespace(collectImageAlts(tree).join(' '));
 
   // Count and cut by grapheme, so emoji and combined characters stay whole.
   const graphemes = Array.from(
@@ -93,6 +99,23 @@ export function createPostDescription(
   return graphemes.length <= maxLength
     ? text
     : `${graphemes.slice(0, maxLength - 1).join('')}…`;
+}
+
+function normalizeWhitespace(text: string) {
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+function collectImageAlts(node: HastNode): string[] {
+  if (node.type !== 'element') {
+    return 'children' in node ? node.children.flatMap(collectImageAlts) : [];
+  }
+
+  if (node.tagName === 'img') {
+    const alt = node.properties.alt;
+    return typeof alt === 'string' ? [alt] : [];
+  }
+
+  return node.children.flatMap(collectImageAlts);
 }
 
 // Explicit embeds stay as their URL, like standalone URLs in Markdown.
