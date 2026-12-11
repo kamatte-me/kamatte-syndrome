@@ -35,7 +35,6 @@ export const Route = createFileRoute('/feed.xml')({
                 image:
                   resolveContentMediaUrl(post.featuredImage) ?? '/avatar.png',
                 published: post.publishedAt,
-                summary: post.description,
                 title: post.title,
                 updated: post.revisedAt ?? post.publishedAt ?? new Date(0),
                 url,
@@ -71,7 +70,6 @@ export const Route = createFileRoute('/feed.xml')({
             author: [feedAuthor],
             content: entry.contentHtml,
             date: entry.updated,
-            description: entry.summary,
             id: entry.url,
             image: createAbsoluteUrl(entry.image),
             link: entry.url,
