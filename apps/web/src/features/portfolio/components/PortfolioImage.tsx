@@ -11,7 +11,7 @@ const frameClassName =
   'block aspect-square w-40 max-w-full justify-self-center overflow-hidden sm:w-44 md:w-full md:justify-self-start';
 
 export function PortfolioImage({ item, link }: PortfolioImageProps) {
-  const image = item.image || undefined;
+  const { image } = item;
   const imageContent = image ? (
     <ContentImage
       src={image}

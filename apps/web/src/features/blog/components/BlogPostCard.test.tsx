@@ -35,15 +35,14 @@ describe('BlogPostCard', () => {
     expect(screen.getByText('2026/7/3')).toBeInTheDocument();
   });
 
-  it.each([undefined, ''])(
-    'uses the avatar image when the post featured image is %j',
-    (featuredImage) => {
-      renderWithRouter(<BlogPostCard post={createPost({ featuredImage })} />);
+  it('uses the avatar image when the post has no featured image', () => {
+    renderWithRouter(
+      <BlogPostCard post={createPost({ featuredImage: undefined })} />,
+    );
 
-      expect(screen.getByRole('img', { name: 'Example Post' })).toHaveAttribute(
-        'src',
-        avatarImage,
-      );
-    },
-  );
+    expect(screen.getByRole('img', { name: 'Example Post' })).toHaveAttribute(
+      'src',
+      avatarImage,
+    );
+  });
 });

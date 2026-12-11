@@ -34,8 +34,7 @@ export const Route = createFileRoute('/feed.xml')({
               // excerpt of the same text would only duplicate it.
               return {
                 contentHtml,
-                image:
-                  resolveContentMediaUrl(post.featuredImage) ?? '/avatar.png',
+                image: resolveContentMediaUrl(post.featuredImage),
                 published: post.publishedAt,
                 title: post.title,
                 updated: post.revisedAt ?? post.publishedAt ?? new Date(0),
@@ -59,13 +58,14 @@ export const Route = createFileRoute('/feed.xml')({
           language: 'ja',
           link: createAbsoluteUrl('/'),
           title: siteName,
+          updated: entries.reduce(
+            (latest, entry) =>
+              entry.updated.getTime() > latest.getTime()
+                ? entry.updated
+                : latest,
+            new Date(0),
+          ),
         });
-
-        feed.options.updated = entries.reduce(
-          (latest, entry) =>
-            entry.updated.getTime() > latest.getTime() ? entry.updated : latest,
-          new Date(0),
-        );
 
         entries.forEach((entry) => {
           feed.addItem({
@@ -73,7 +73,7 @@ export const Route = createFileRoute('/feed.xml')({
             content: entry.contentHtml,
             date: entry.updated,
             id: entry.url,
-            image: createAbsoluteUrl(entry.image),
+            image: entry.image && createAbsoluteUrl(entry.image),
             link: entry.url,
             published: entry.published,
             title: entry.title,

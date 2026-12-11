@@ -11,7 +11,7 @@ type PortfolioItemCardProps = {
 };
 
 export function PortfolioItemCard({ item }: PortfolioItemCardProps) {
-  const link = item.link || undefined;
+  const { link } = item;
 
   return (
     <li className="border border-cutout-hole">
