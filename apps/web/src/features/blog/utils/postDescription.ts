@@ -48,12 +48,11 @@ function collectText(node: Nodes, texts: string[]) {
       }
       return;
     case 'list':
-      for (const item of node.children) {
-        if (!node.ordered) {
-          texts.push('・');
-        }
+      node.children.forEach((item, index) => {
+        // Numbered as rendered, counting up from the first number.
+        texts.push(node.ordered ? `${(node.start ?? 1) + index}. ` : '・');
         collectText(item, texts);
-      }
+      });
       return;
     default:
       if ('children' in node) {

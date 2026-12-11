@@ -41,8 +41,9 @@ describe('createPostDescription', () => {
     );
   });
 
-  it('drops the numbers of an ordered list', () => {
-    expect(createPostDescription('1. 手順\n2. 次')).toBe('手順 次');
+  it('numbers ordered list items as rendered', () => {
+    expect(createPostDescription('1. 手順\n1. 次')).toBe('1. 手順 2. 次');
+    expect(createPostDescription('3. 三\n4. 四')).toBe('3. 三 4. 四');
   });
 
   it('keeps a standalone URL and uses the text of a link', () => {
