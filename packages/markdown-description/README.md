@@ -6,7 +6,7 @@ Markdownを構文木（mdast）にしてからテキストを取り出すため�
 
 ## 出力のルール
 
-- 先頭から100文字。超える場合は99文字と`…`
+- 先頭から最大文字数まで（既定は100文字）。超える場合は末尾を`…`にして最大文字数に収める
 - ブロックと改行は半角スペース1つでつなぐ
 - 見出し、引用、URLだけの段落はテキストとして含める
 - 箇条書きの項目は`・`、番号付きリストの項目は表示どおりの番号（`1. `）を前に付ける
@@ -20,6 +20,9 @@ import { createMarkdownDescription } from '@kamatte-syndrome/markdown-descriptio
 
 createMarkdownDescription('## 見出し\n\nこれは**本文**です。');
 // => '見出し これは本文です。'
+
+createMarkdownDescription('これは**本文**です。', { maxLength: 5 });
+// => 'これは本…'
 ```
 
 ## パーサー

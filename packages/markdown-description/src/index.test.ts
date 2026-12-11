@@ -13,6 +13,15 @@ describe('createMarkdownDescription', () => {
     );
   });
 
+  it('truncates to the given maximum length', () => {
+    expect(
+      createMarkdownDescription('あいうえおかきくけこ', { maxLength: 5 }),
+    ).toBe('あいうえ…');
+    expect(createMarkdownDescription('あいうえお', { maxLength: 5 })).toBe(
+      'あいうえお',
+    );
+  });
+
   it('keeps a short text as is', () => {
     expect(createMarkdownDescription('短い本文。')).toBe('短い本文。');
   });

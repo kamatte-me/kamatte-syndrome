@@ -4,7 +4,10 @@ import remarkCjkFriendly from 'remark-cjk-friendly';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 
-const maxLength = 100;
+export type MarkdownDescriptionOptions = {
+  /** Maximum length in characters, including the ellipsis. Defaults to 100. */
+  maxLength?: number;
+};
 
 // The same syntax extensions as the post rendering in apps/web/vite.config.ts.
 const parser = unified()
@@ -66,7 +69,10 @@ function collectText(node: Nodes, texts: string[]) {
 }
 
 /** Plain text from the start of Markdown, for meta description and JSON-LD. */
-export function createMarkdownDescription(content: string) {
+export function createMarkdownDescription(
+  content: string,
+  { maxLength = 100 }: MarkdownDescriptionOptions = {},
+) {
   const texts: string[] = [];
   collectText(parseMarkdown(content), texts);
   const text = texts.join('').replace(/\s+/g, ' ').trim();
