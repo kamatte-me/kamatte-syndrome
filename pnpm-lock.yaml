@@ -374,7 +374,7 @@ importers:
         version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-start':
         specifier: 1.170.1
-        version: 1.170.1(@types/react@19.3.3)(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.170.1(@types/react@19.3.3)(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       cheerio:
         specifier: 1.2.0
         version: 1.2.0
@@ -486,7 +486,7 @@ importers:
         version: 6.0.0
       rollup-plugin-visualizer:
         specifier: 7.3.0
-        version: 7.3.0(rolldown@1.4.0)(rollup@4.70.2)
+        version: 7.3.0(rolldown@1.5.0)(rollup@4.70.2)
       schema-dts:
         specifier: 2.1.0
         version: 2.1.0
@@ -5188,14 +5188,14 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@tanstack/react-start-rsc@0.1.70(@types/react@19.3.3)(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
+  '@tanstack/react-start-rsc@0.1.70(@types/react@19.3.3)(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@tanstack/react-router': 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/router-core': 1.172.0
       '@tanstack/router-utils': 1.163.0
       '@tanstack/start-client-core': 1.170.40
       '@tanstack/start-fn-stubs': 1.162.0
-      '@tanstack/start-plugin-core': 1.173.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+      '@tanstack/start-plugin-core': 1.173.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@tanstack/start-storage-context': 1.167.42
       pathe: 2.0.3
       react: 19.3.1
@@ -5226,15 +5226,15 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@tanstack/react-start@1.170.1(@types/react@19.3.3)(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
+  '@tanstack/react-start@1.170.1(@types/react@19.3.3)(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@tanstack/react-router': 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-start-client': 1.168.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-start-rsc': 0.1.70(@types/react@19.3.3)(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+      '@tanstack/react-start-rsc': 0.1.70(@types/react@19.3.3)(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@tanstack/react-start-server': 1.167.53(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/router-utils': 1.163.0
       '@tanstack/start-client-core': 1.170.40
-      '@tanstack/start-plugin-core': 1.173.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+      '@tanstack/start-plugin-core': 1.173.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@tanstack/start-server-core': 1.169.46
       pathe: 2.0.3
       react: 19.3.1
@@ -5291,7 +5291,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@tanstack/router-plugin@1.170.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
+  '@tanstack/router-plugin@1.170.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.17
       '@babel/template': 7.29.17
@@ -5300,7 +5300,7 @@ snapshots:
       '@tanstack/router-generator': 1.169.1
       '@tanstack/router-utils': 1.163.0
       chokidar: 5.0.0
-      unplugin: 3.7.0(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+      unplugin: 3.7.0(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       zod: 4.6.7
     optionalDependencies:
       '@tanstack/react-router': 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5337,7 +5337,7 @@ snapshots:
 
   '@tanstack/start-fn-stubs@1.162.0': {}
 
-  '@tanstack/start-plugin-core@1.173.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
+  '@tanstack/start-plugin-core@1.173.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@babel/code-frame': 7.29.7
       '@babel/core': 7.29.17
@@ -5345,7 +5345,7 @@ snapshots:
       '@jridgewell/remapping': 2.3.5
       '@tanstack/router-core': 1.172.0
       '@tanstack/router-generator': 1.169.1
-      '@tanstack/router-plugin': 1.170.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+      '@tanstack/router-plugin': 1.170.1(@tanstack/react-router@1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@tanstack/router-utils': 1.163.0
       '@tanstack/start-server-core': 1.169.46
       exsolve: 1.2.0
@@ -6987,14 +6987,14 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.5.0
       '@rolldown/binding-win32-x64-msvc': 1.5.0
 
-  rollup-plugin-visualizer@7.3.0(rolldown@1.4.0)(rollup@4.70.2):
+  rollup-plugin-visualizer@7.3.0(rolldown@1.5.0)(rollup@4.70.2):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       open: 11.0.4
       picomatch: 4.0.7
       yargs: 18.2.1
     optionalDependencies:
-      rolldown: 1.4.0
+      rolldown: 1.5.0
       rollup: 4.70.2
 
   rollup@4.70.2:
@@ -7290,14 +7290,14 @@ snapshots:
 
   universal-user-agent@7.0.3: {}
 
-  unplugin@3.7.0(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin@3.7.0(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.2
       picomatch: 4.0.7
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
-      rolldown: 1.4.0
+      rolldown: 1.5.0
       rollup: 4.70.2
       vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
 
