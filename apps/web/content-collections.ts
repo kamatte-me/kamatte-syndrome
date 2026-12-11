@@ -6,6 +6,7 @@ import {
 } from '@content-collections/core';
 import type { MDXContent } from 'mdx/types';
 import { z } from 'zod';
+import { createPostDescription } from './src/features/blog/utils/postDescription';
 
 const contentDirectory = 'kamatte-syndrome-content/content';
 
@@ -26,12 +27,15 @@ const posts = defineCollection({
     featuredImage: z.string().optional(),
     content: z.string(),
   }),
-  transform: async ({ _meta, ...post }) => {
+  transform: async ({ _meta, content, ...post }) => {
     const mdx = createDefaultImport<MDXContent>(
       `@@/${contentDirectory}/posts/${_meta.filePath}`,
     );
     return {
       ...post,
+      // Generated once here so the page meta and the feed share the same text
+      // without shipping the Markdown source to the server bundle.
+      description: createPostDescription(content),
       slug: _meta.path,
       mdx,
     };

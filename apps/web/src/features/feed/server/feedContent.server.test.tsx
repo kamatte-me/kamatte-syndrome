@@ -16,10 +16,7 @@ vi.mock(
   }),
 );
 
-import {
-  createFeedSummaryFromHtml,
-  renderFeedContentHtml,
-} from './feedContent.server';
+import { renderFeedContentHtml } from './feedContent.server';
 
 const TestContent: MDXContent = ({ components = {} }: MDXProps) => {
   const Anchor = (components.a ?? 'a') as ElementType<
@@ -76,32 +73,5 @@ describe('renderFeedContentHtml', () => {
     expect(html).not.toContain('Fetched card title');
     expect(html).not.toContain('<iframe');
     expect(html).not.toContain('rel="preload"');
-  });
-});
-
-describe('createFeedSummaryFromHtml', () => {
-  it('creates a short text summary from rendered HTML content', () => {
-    expect(
-      createFeedSummaryFromHtml(
-        '<h2>Heading</h2><p><a href="https://example.com?a=1&amp;b=2">Link &amp; text</a></p><img alt="alt" src="/image.png"/>',
-      ),
-    ).toBe('Heading Link & text');
-  });
-
-  it('normalizes whitespace and truncates extracted text', () => {
-    expect(
-      createFeedSummaryFromHtml(
-        '<ul><li>First</li><li>Second</li><li>Third</li></ul><script>ignored()</script>',
-        13,
-      ),
-    ).toBe('First Second...');
-  });
-
-  it('keeps inline elements joined and ignores non-content elements', () => {
-    expect(
-      createFeedSummaryFromHtml(
-        '<p>これは<a href="https://example.com">リンク</a>を含む<strong>本文</strong>です。</p><style>.x{}</style><noscript>ignored</noscript><p>次の段落</p>',
-      ),
-    ).toBe('これはリンクを含む本文です。 次の段落');
   });
 });

@@ -74,6 +74,7 @@
 - `apps/web/kamatte-syndrome-content/content` には Markdown / MDX または JSON のコンテンツが、`media` には画像などのメディアが格納されています。コンテンツ管理には Sveltia CMS を使用しています。
 - 記事は `apps/web/kamatte-syndrome-content/content/posts` から読み込まれます。
 - 生成された `content-collections` 型や出力は手で編集しません。このリポジトリでは設定を変更し、元コンテンツの修正は別作業としてコンテンツリポジトリ側で扱ってください。
+- 投稿の `description`（先頭100文字の要約）は `apps/web/content-collections.ts` の transform で、`apps/web/src/features/blog/utils/postDescription.ts` を使ってMarkdownソースからビルド時に生成します。記事ページのメタ description とフィードの要約は同じ値を使うため、ルートやフィード側で別途テキストを抽出しないでください。構文プラグインは `vite.config.ts` のMDX設定と揃えてください。
 - 投稿の slug は現在 `apps/web/src/utils/posts.ts` の `toPostSlug` で `_meta.path` をそのまま使います。URL 互換性に影響するため、変更する場合は既存リンクへの影響を確認してください。
 - 未来の `publishedAt` を持つブログ記事の公開制御は `apps/web/src/features/blog/server/getPosts.server.ts` が担います。`VITE_SHOW_UNPUBLISHED_CONTENT=1` は明示的な公開前コンテンツ表示用のため、公開環境では意図した場合だけ設定してください。
 - `VITE_SHOW_UNPUBLISHED_CONTENT=1` のビルドは下書きプレビュー用として全ページを noindex にします。HTML には `__root.tsx` で `<meta name="robots" content="noindex">` を付け、Vercel ではNitroの `vercel.config.routes` で全レスポンスに `X-Robots-Tag: noindex` を付けます。Nitroの `routeRules` のheadersは `continue: true` なしのVercel routeになり、先にマッチした `/assets/**` などのrouteで止まるため使わないでください。`robots.txt` で `Disallow: /` にするとクローラーがnoindexを読めなくなるため、`robots.txt` は変えていません。

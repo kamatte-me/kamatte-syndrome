@@ -1,5 +1,3 @@
-import { fromHtml } from 'hast-util-from-html';
-import { toText } from 'hast-util-to-text';
 import type { MDXComponents, MDXContent } from 'mdx/types';
 import type { ComponentPropsWithoutRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server.node';
@@ -16,16 +14,6 @@ export async function renderFeedContentHtml(
   return renderToStaticMarkup(
     <MDXContent components={createFeedMdxComponents(contentBaseUrl)} />,
   );
-}
-
-export function createFeedSummaryFromHtml(html: string, maxLength = 100) {
-  // toText follows innerText, so it skips script/style/noscript content and
-  // separates block elements without splitting inline ones.
-  const text = toText(fromHtml(html, { fragment: true }))
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  return text.length <= maxLength ? text : `${text.slice(0, maxLength - 1)}...`;
 }
 
 function createFeedMdxComponents(contentBaseUrl: string): MDXComponents {

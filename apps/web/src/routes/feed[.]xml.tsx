@@ -9,10 +9,7 @@ import {
   slogan,
 } from '@/constants/site';
 import { getPosts } from '@/features/blog/server/getPosts.server';
-import {
-  createFeedSummaryFromHtml,
-  renderFeedContentHtml,
-} from '@/features/feed/server/feedContent.server';
+import { renderFeedContentHtml } from '@/features/feed/server/feedContent.server';
 import { resolveContentMediaUrl } from '@/utils/contentMedia';
 
 const feedItemLimit = 10;
@@ -38,7 +35,7 @@ export const Route = createFileRoute('/feed.xml')({
                 image:
                   resolveContentMediaUrl(post.featuredImage) ?? '/avatar.png',
                 published: post.publishedAt,
-                summary: createFeedSummaryFromHtml(contentHtml),
+                summary: post.description,
                 title: post.title,
                 updated: post.revisedAt ?? post.publishedAt ?? new Date(0),
                 url,
