@@ -7,7 +7,7 @@ import { NotFoundPage } from '@/features/not-found/components/NotFoundPage';
 import { notFoundMessage } from '@/features/not-found/constants/notFound';
 import { getOpenGraph } from '@/features/url-embeds/api/openGraph.functions';
 import '../styles.css';
-import { siteName, slogan } from '@/constants/site';
+import { siteName } from '@/constants/site';
 import { createNoindexRobotsMeta } from '@/utils/noindex';
 import { createPageMeta, formatPageTitle } from '@/utils/pageMeta';
 import { isUnpublishedContentPreview } from '@/utils/unpublishedContentPreview';
@@ -70,7 +70,9 @@ export const Route = createRootRoute({
         { name: 'twitter:site', content: '@kamatte_me' },
         ...createPageMeta({
           title: isNotFoundPage ? formatPageTitle('404') : siteName,
-          description: isNotFoundPage ? notFoundMessage : slogan,
+          // No default description: a child route without one, such as a
+          // post without text, must not inherit an unrelated one.
+          description: isNotFoundPage ? notFoundMessage : undefined,
           path: '/',
         }),
         ...createNoindexRobotsMeta(

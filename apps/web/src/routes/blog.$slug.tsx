@@ -5,7 +5,6 @@ import type { Post } from 'content-collections';
 import { ArticleLayout } from '@/components/layouts/ArticleLayout';
 import { PageMain } from '@/components/layouts/PageMain';
 import { ImageLightboxController } from '@/components/ui/ImageLightbox/ImageLightboxController';
-import { slogan } from '@/constants/site';
 import { BlogPostBody } from '@/features/blog/components/BlogPostBody';
 import { BlogPostContentImage } from '@/features/blog/components/BlogPostContentImage';
 import { BlogPostContentLink } from '@/features/blog/components/BlogPostContentLink';
@@ -106,7 +105,7 @@ export const Route = createFileRoute('/blog/$slug')({
       meta: createPageMeta({
         title: formatPageTitle(post.title),
         openGraphTitle: post.title,
-        description: post.description ?? slogan,
+        description: post.description,
         path,
         image: post.featuredImage,
         type: 'article',

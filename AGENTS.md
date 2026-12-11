@@ -65,6 +65,7 @@
 - ルートツリーの生成物である `apps/web/src/routeTree.gen.ts` は直接編集しないでください。
 - 共通の document shell や head 設定は `apps/web/src/routes/__root.tsx` にあります。
 - ルーター本体の設定は `apps/web/src/router.tsx` にあります。
+- `__root.tsx` は既定のメタ description を出しません（404を除く）。TanStack Router は子ルートが出さなかった `meta` を親から引き継ぐため、既定値があると本文にテキストがない記事に無関係な説明文が付いてしまいます。HTMLを返すルートは、それぞれ `createPageMeta` で description を指定してください。トップページだけは title などを `__root.tsx` から引き継ぐため、`createDescriptionMeta` で description 系のタグだけを出します。どちらも `description` が空なら description 系のタグは出力されません。
 
 ## コンテンツ
 

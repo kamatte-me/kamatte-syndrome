@@ -22,6 +22,16 @@ import {
 } from './jsonLd';
 
 describe('createBlogPostingStructuredData', () => {
+  it('omits an empty description', () => {
+    expect(
+      createBlogPostingStructuredData({
+        title: 'Article title',
+        description: '',
+        slug: 'example',
+      }).description,
+    ).toBeUndefined();
+  });
+
   it('creates BlogPosting structured data with available article metadata', () => {
     expect(
       createBlogPostingStructuredData({

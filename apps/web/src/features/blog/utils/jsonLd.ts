@@ -35,7 +35,7 @@ export function createBlogPostingStructuredData({
     '@type': 'BlogPosting',
     '@id': `${url}#article`,
     headline: title,
-    description,
+    description: description || undefined,
     url,
     mainEntityOfPage: {
       '@type': 'WebPage',
