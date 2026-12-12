@@ -505,9 +505,6 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
-      unified:
-        specifier: 11.0.5
-        version: 11.0.5
       vite:
         specifier: 'catalog:'
         version: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)

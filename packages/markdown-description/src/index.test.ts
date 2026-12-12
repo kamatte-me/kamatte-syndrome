@@ -56,6 +56,12 @@ describe('createMarkdownDescription', () => {
     );
   });
 
+  it('leaves no space before the ellipsis', () => {
+    expect(
+      createMarkdownDescription('あいう\n\nえおか', { maxLength: 5 }),
+    ).toBe('あいう…');
+  });
+
   it('keeps a short text as is', () => {
     expect(createMarkdownDescription('短い本文。')).toBe('短い本文。');
   });

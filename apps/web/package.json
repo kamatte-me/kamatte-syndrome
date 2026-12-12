@@ -67,7 +67,6 @@
     "svgo": "4.1.0",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:",
-    "unified": "11.0.5",
     "vite": "catalog:",
     "vite-plugin-image-optimizer": "2.0.3",
     "vitest": "catalog:"

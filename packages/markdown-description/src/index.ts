@@ -1,6 +1,5 @@
-// Adds the MDX node types to mdast.
-
 import type { Nodes, Root } from 'mdast';
+// Adds the MDX node types to mdast; without it the MDX cases below do not type-check.
 import type {} from 'mdast-util-mdx';
 import remarkParse from 'remark-parse';
 import { type PluggableList, unified } from 'unified';
@@ -123,5 +122,8 @@ export function createMarkdownDescription(
 
   return characters.length <= maxLength
     ? text
-    : `${characters.slice(0, maxLength - 1).join('')}…`;
+    : `${characters
+        .slice(0, maxLength - 1)
+        .join('')
+        .trimEnd()}…`;
 }
