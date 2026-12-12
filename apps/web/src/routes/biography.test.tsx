@@ -1,12 +1,6 @@
 import { screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { renderRoute } from '@/testing/renderRoute';
-
-vi.mock('content-collections', () => ({
-  biography: {},
-  skills: {},
-}));
-
 import { Route } from './biography';
 
 describe('/biography', () => {
@@ -29,6 +23,11 @@ describe('/biography', () => {
     expect(match?.meta).toContainEqual({
       title: 'Biography - かまって☆しんどろ〜む',
     });
+    expect(match?.meta).toContainEqual({
+      name: 'description',
+      content: 'kamatteのすべて',
+    });
+    expect(match?.headScripts).toHaveLength(1);
     expect(match?.links).toContainEqual({
       rel: 'canonical',
       href: 'https://kamatte.me/biography',

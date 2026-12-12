@@ -1,12 +1,7 @@
 import { screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import type { PortfolioYearGroup } from '@/features/portfolio/types';
 import { renderRoute } from '@/testing/renderRoute';
-
-vi.mock('content-collections', () => ({
-  allPortfolios: [],
-}));
-
 import { Route } from './portfolio';
 
 const groups: PortfolioYearGroup[] = [

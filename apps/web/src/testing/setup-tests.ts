@@ -45,9 +45,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  consoleErrorSpy?.mockRestore();
   cleanup();
   server.resetHandlers();
+  consoleErrorSpy?.mockRestore();
 });
 
 afterAll(() => {
