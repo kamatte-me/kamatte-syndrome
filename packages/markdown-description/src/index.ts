@@ -22,6 +22,17 @@ function parseMarkdown(content: string): Root {
   return parser.parse(content);
 }
 
+function getFileName(url: string) {
+  const path = url.split(/[?#]/, 1)[0] ?? '';
+  const name = path.slice(path.lastIndexOf('/') + 1);
+
+  try {
+    return decodeURIComponent(name);
+  } catch {
+    return name;
+  }
+}
+
 function collectText(node: Nodes, texts: string[]) {
   switch (node.type) {
     case 'text':
@@ -29,7 +40,8 @@ function collectText(node: Nodes, texts: string[]) {
       texts.push(node.value);
       return;
     case 'image':
-      texts.push(node.alt ?? '');
+      // An image without alt text is named by its file.
+      texts.push(node.alt || getFileName(node.url));
       return;
     case 'code':
     case 'definition':

@@ -84,6 +84,17 @@ describe('createMarkdownDescription', () => {
     ).toBe('前 後');
   });
 
+  it('uses the file name of an image without alt text', () => {
+    expect(createMarkdownDescription('![](/media/cat.jpg)\n\n本文')).toBe(
+      'cat.jpg 本文',
+    );
+    expect(
+      createMarkdownDescription(
+        '![](https://example.com/a/%E7%8C%AB.png?w=100#top)',
+      ),
+    ).toBe('猫.png');
+  });
+
   it('treats a br tag as a line break and drops other inline HTML', () => {
     expect(createMarkdownDescription('一行目<br>二行目<BR />三行目')).toBe(
       '一行目 二行目 三行目',
@@ -95,6 +106,5 @@ describe('createMarkdownDescription', () => {
 
   it('returns an empty string when there is no text', () => {
     expect(createMarkdownDescription('<br>')).toBe('');
-    expect(createMarkdownDescription('![](/cat.jpg)')).toBe('');
   });
 });
