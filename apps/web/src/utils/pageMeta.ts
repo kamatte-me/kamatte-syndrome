@@ -2,8 +2,11 @@ import { baseUrl, siteName } from '@/constants/site';
 import { resolveContentMediaUrl } from './contentMedia';
 
 type PageMetaOptions = {
-  /** Omitted or empty: no description tags are emitted. */
-  description?: string;
+  /**
+   * Required so that a route cannot forget it. Undefined or empty: no
+   * description tags are emitted.
+   */
+  description: string | undefined;
   image?: string;
   openGraphTitle?: string;
   path: string;
