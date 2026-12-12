@@ -84,15 +84,22 @@ describe('createMarkdownDescription', () => {
     ).toBe('前 後');
   });
 
-  it('uses the file name of an image without alt text', () => {
+  it('labels an image without alt text', () => {
     expect(createMarkdownDescription('![](/media/cat.jpg)\n\n本文')).toBe(
-      'cat.jpg 本文',
+      '（画像） 本文',
+    );
+    expect(createMarkdownDescription('- ![](/a.jpg)\n- ![](/b.jpg)')).toBe(
+      '・（画像） ・（画像）',
     );
     expect(
-      createMarkdownDescription(
-        '![](https://example.com/a/%E7%8C%AB.png?w=100#top)',
-      ),
-    ).toBe('猫.png');
+      createMarkdownDescription('![](/media/cat.jpg)', { imageLabel: '' }),
+    ).toBe('');
+  });
+
+  it('uses the alt text of a reference-style image', () => {
+    expect(
+      createMarkdownDescription('![猫の写真][cat]\n\n[cat]: /cat.jpg'),
+    ).toBe('猫の写真');
   });
 
   it('treats a br tag as a line break and drops other inline HTML', () => {

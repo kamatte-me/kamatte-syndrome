@@ -7,6 +7,8 @@ import { unified } from 'unified';
 export type MarkdownDescriptionOptions = {
   /** Maximum length in characters, including the ellipsis. Defaults to 100. */
   maxLength?: number;
+  /** Text used for an image without alt text. Defaults to `（画像）`. */
+  imageLabel?: string;
 };
 
 const lineBreakTag = /^<br\s*\/?>$/i;
@@ -22,26 +24,15 @@ function parseMarkdown(content: string): Root {
   return parser.parse(content);
 }
 
-function getFileName(url: string) {
-  const path = url.split(/[?#]/, 1)[0] ?? '';
-  const name = path.slice(path.lastIndexOf('/') + 1);
-
-  try {
-    return decodeURIComponent(name);
-  } catch {
-    return name;
-  }
-}
-
-function collectText(node: Nodes, texts: string[]) {
+function collectText(node: Nodes, texts: string[], imageLabel: string) {
   switch (node.type) {
     case 'text':
     case 'inlineCode':
       texts.push(node.value);
       return;
     case 'image':
-      // An image without alt text is named by its file.
-      texts.push(node.alt || getFileName(node.url));
+    case 'imageReference':
+      texts.push(node.alt || imageLabel);
       return;
     case 'code':
     case 'definition':
@@ -66,20 +57,20 @@ function collectText(node: Nodes, texts: string[]) {
     case 'linkReference':
     case 'strong':
       for (const child of node.children) {
-        collectText(child, texts);
+        collectText(child, texts, imageLabel);
       }
       return;
     case 'list':
       node.children.forEach((item, index) => {
         // Numbered as rendered, counting up from the first number.
         texts.push(node.ordered ? `${(node.start ?? 1) + index}. ` : '・');
-        collectText(item, texts);
+        collectText(item, texts, imageLabel);
       });
       return;
     default:
       if ('children' in node) {
         for (const child of node.children) {
-          collectText(child, texts);
+          collectText(child, texts, imageLabel);
         }
         // Blocks separate words; inline nodes above do not.
         texts.push(' ');
@@ -90,10 +81,10 @@ function collectText(node: Nodes, texts: string[]) {
 /** Plain text from the start of Markdown, for meta description and JSON-LD. */
 export function createMarkdownDescription(
   content: string,
-  { maxLength = 100 }: MarkdownDescriptionOptions = {},
+  { maxLength = 100, imageLabel = '（画像）' }: MarkdownDescriptionOptions = {},
 ) {
   const texts: string[] = [];
-  collectText(parseMarkdown(content), texts);
+  collectText(parseMarkdown(content), texts, imageLabel);
   const text = texts.join('').replace(/\s+/g, ' ').trim();
 
   return text.length <= maxLength ? text : `${text.slice(0, maxLength - 1)}…`;
