@@ -1,0 +1,41 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { renderRoute } from '@/testing/renderRoute';
+
+vi.mock('content-collections', () => ({
+  terms: {},
+}));
+
+import { Route } from './terms';
+
+describe('/terms', () => {
+  it('renders the document with its revision date and sets the page meta', async () => {
+    const { router } = await renderRoute(Route, {
+      path: '/terms',
+      loaderData: {
+        body: <p>本文</p>,
+        revisedAt: new Date('2026-02-01T00:00:00+09:00'),
+      },
+    });
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: '免責事項' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('最終改定日: 2026/2/1')).toBeInTheDocument();
+    expect(screen.getByText('本文')).toBeInTheDocument();
+
+    const match = router.state.matches.at(-1);
+
+    expect(match?.meta).toContainEqual({
+      title: '免責事項 - かまって☆しんどろ〜む',
+    });
+    expect(match?.meta).toContainEqual({
+      name: 'description',
+      content: 'かまって☆しんどろ〜むの免責事項',
+    });
+    expect(match?.links).toContainEqual({
+      rel: 'canonical',
+      href: 'https://kamatte.me/terms',
+    });
+  });
+});
