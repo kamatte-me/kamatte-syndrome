@@ -1,0 +1,22 @@
+{
+  "name": "@kamatte-syndrome/satteri-hast-table-whitespace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "satteri": "catalog:"
+  },
+  "devDependencies": {
+    "@kamatte-syndrome/tsconfig": "workspace:*",
+    "satteri": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
