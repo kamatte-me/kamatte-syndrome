@@ -81,12 +81,14 @@ pnpm workspaceと[Turborepo](https://turborepo.dev/)を使用したモノレポ�
 │   ├── image-optimization-core/
 │   ├── markdown-description/         # Markdown本文から説明文を作る処理
 │   ├── oembed-endpoint-resolver/
-│   ├── remark-gfm-subset/
-│   ├── remark-mdx-url-embed/
+│   ├── satteri-hast-table-whitespace/
+│   ├── satteri-mdast-newline-to-break/
+│   ├── satteri-mdast-url-embed/
 │   ├── sitemap-generator/
 │   ├── tsconfig/
 │   ├── vite-plugin-optimized-social-image/
-│   └── vite-plugin-react-optimized-responsive-image/
+│   ├── vite-plugin-react-optimized-responsive-image/
+│   └── vite-plugin-satteri-mdx/
 ├── pnpm-workspace.yaml
 ├── package.json
 └── turbo.json

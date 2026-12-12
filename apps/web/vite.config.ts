@@ -1,10 +1,12 @@
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import contentCollections from '@content-collections/vite';
-import { remarkMdxUrlEmbed } from '@kamatte-syndrome/remark-mdx-url-embed';
+import { satteriTableWhitespace } from '@kamatte-syndrome/satteri-hast-table-whitespace';
+import { satteriNewlineToBreak } from '@kamatte-syndrome/satteri-mdast-newline-to-break';
+import { satteriUrlEmbed } from '@kamatte-syndrome/satteri-mdast-url-embed';
 import { optimizedSocialImage } from '@kamatte-syndrome/vite-plugin-optimized-social-image';
 import { optimizedResponsiveImage } from '@kamatte-syndrome/vite-plugin-react-optimized-responsive-image';
-import mdx from '@mdx-js/rollup';
+import { satteriMdx } from '@kamatte-syndrome/vite-plugin-satteri-mdx';
 import tailwindcss from '@tailwindcss/vite';
 import { devtools } from '@tanstack/devtools-vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
@@ -12,9 +14,6 @@ import react from '@vitejs/plugin-react';
 import rsc from '@vitejs/plugin-rsc';
 import autoprefixer from 'autoprefixer';
 import { nitro } from 'nitro/vite';
-import remarkBreaks from 'remark-breaks';
-import remarkFrontmatter from 'remark-frontmatter';
-import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { visualizer } from 'rollup-plugin-visualizer';
 /// <reference types="vitest/config" />
 import {
@@ -24,7 +23,7 @@ import {
   searchForWorkspaceRoot,
 } from 'vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
-import { markdownSyntaxPlugins } from './markdownSyntax.ts';
+import { markdownFeatures } from './markdownSyntax.ts';
 import { createNoindexVercelRoutes } from './src/utils/noindex.ts';
 import { isUnpublishedContentPreview } from './src/utils/unpublishedContentPreview.ts';
 
@@ -70,18 +69,12 @@ export default defineConfig(({ mode }) => {
           });
         },
       },
-      {
-        enforce: 'pre',
-        ...mdx({
-          remarkPlugins: [
-            remarkFrontmatter,
-            remarkMdxFrontmatter,
-            ...markdownSyntaxPlugins,
-            remarkBreaks,
-            remarkMdxUrlEmbed,
-          ],
-        }),
-      },
+      satteriMdx({
+        features: markdownFeatures,
+        mdastPlugins: [satteriNewlineToBreak, satteriUrlEmbed],
+        hastPlugins: [satteriTableWhitespace],
+        jsxImportSource: 'react',
+      }),
       optimizedResponsiveImage({
         enabled: !isTest,
       }),
