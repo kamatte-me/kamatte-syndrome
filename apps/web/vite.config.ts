@@ -1,7 +1,6 @@
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import contentCollections from '@content-collections/vite';
-import { markdownSyntaxPlugins } from '@kamatte-syndrome/markdown-syntax';
 import { remarkMdxUrlEmbed } from '@kamatte-syndrome/remark-mdx-url-embed';
 import { optimizedSocialImage } from '@kamatte-syndrome/vite-plugin-optimized-social-image';
 import { optimizedResponsiveImage } from '@kamatte-syndrome/vite-plugin-react-optimized-responsive-image';
@@ -25,6 +24,7 @@ import {
   searchForWorkspaceRoot,
 } from 'vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
+import { markdownSyntaxPlugins } from './markdownSyntax.ts';
 import { createNoindexVercelRoutes } from './src/utils/noindex.ts';
 import { isUnpublishedContentPreview } from './src/utils/unpublishedContentPreview.ts';
 

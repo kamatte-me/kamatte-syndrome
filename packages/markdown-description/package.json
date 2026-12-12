@@ -10,8 +10,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
+  "dependencies": {
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5"
+  },
   "devDependencies": {
-    "@kamatte-syndrome/markdown-syntax": "workspace:*",
+    "@kamatte-syndrome/remark-gfm-subset": "workspace:*",
     "@kamatte-syndrome/tsconfig": "workspace:*",
     "@types/mdast": "catalog:",
     "typescript": "catalog:",

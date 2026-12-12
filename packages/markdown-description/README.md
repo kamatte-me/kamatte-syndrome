@@ -1,8 +1,8 @@
 # @kamatte-syndrome/markdown-description
 
-Markdownの構文木（mdast）から、meta descriptionやJSON-LDに使うプレーンテキストの説明文を作ります。
+Markdownの本文から、meta descriptionやJSON-LDに使うプレーンテキストの説明文を作ります。
 
-構文木からテキストを取り出すため、強調やリンクの記号は残りません。
+Markdownを構文木（mdast）にしてからテキストを取り出すため、強調やリンクの記号は残りません。
 
 ## 出力のルール
 
@@ -12,30 +12,32 @@ Markdownの構文木（mdast）から、meta descriptionやJSON-LDに使うプ�
 - 見出し、引用、URLだけの段落はテキストとして含める
 - 箇条書きの項目は`・`、番号付きリストの項目は表示どおりの番号（`1. `）を前に付ける
 - リンクはリンクテキスト、画像はaltを使う。altがなければ`imageLabel`の文字列を使い、`imageLabel`を省略すると何も出さない
-- コードブロック、HTMLタグ、表、脚注は含めない。`<br>`だけは改行として半角スペースにする
+- コードブロック、HTMLタグは含めない。構文拡張を渡した場合は表と脚注も含めない。`<br>`だけは改行として半角スペースにする
 
 ## Usage
 
-Markdownの構文木（mdast）を渡します。構文解析はこのpackageの外で行います。
-
 ```ts
 import { createMarkdownDescription } from '@kamatte-syndrome/markdown-description';
-import { parseMarkdown } from '@kamatte-syndrome/markdown-syntax';
 
-createMarkdownDescription(parseMarkdown('## 見出し\n\nこれは**本文**です。'));
+createMarkdownDescription('## 見出し\n\nこれは**本文**です。');
 // => '見出し これは本文です。'
 
-createMarkdownDescription(parseMarkdown('これは**本文**です。'), {
-  maxLength: 5,
-});
+createMarkdownDescription('これは**本文**です。', { maxLength: 5 });
 // => 'これは本…'
 
-createMarkdownDescription(parseMarkdown('![](/cat.jpg)\n\n本文'), {
-  imageLabel: '（画像）',
-});
+createMarkdownDescription('![](/cat.jpg)\n\n本文', { imageLabel: '（画像）' });
 // => '（画像） 本文'
 ```
 
-## パーサー
+## 構文拡張
 
-このpackageは標準のmdastだけを扱い、パーサーには依存しません。mdastを返すパーサーであれば、どれで解析した構文木でも渡せます。
+既定ではCommonMarkとして解析します。GFMなどの構文拡張は、remark pluginを`remarkPlugins`で渡します。本文の描画に使っているものと同じ一覧を渡してください。
+
+```ts
+import { remarkGfmSubset } from '@kamatte-syndrome/remark-gfm-subset';
+
+createMarkdownDescription('~~取消~~', { remarkPlugins: [remarkGfmSubset] });
+// => '取消'
+```
+
+パーサーに依存するのは内部の`parseMarkdown`だけで、それ以降は標準のmdastだけを扱います。

@@ -1,4 +1,6 @@
 import type { Nodes, Root } from 'mdast';
+import remarkParse from 'remark-parse';
+import { type PluggableList, unified } from 'unified';
 
 export type MarkdownDescriptionOptions = {
   /**
@@ -9,6 +11,11 @@ export type MarkdownDescriptionOptions = {
   maxLength?: number;
   /** Text used for an image without alt text. Nothing when omitted. */
   imageLabel?: string;
+  /**
+   * remark plugins that extend the Markdown syntax, such as GFM. Pass the ones
+   * the content is rendered with, so it is read the same way.
+   */
+  remarkPlugins?: PluggableList;
 };
 
 const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
@@ -68,17 +75,19 @@ function collectText(node: Nodes, texts: string[], imageLabel: string) {
   }
 }
 
-/**
- * Plain text of a Markdown syntax tree (mdast), for meta description and
- * JSON-LD.
- */
+/** The only parser-dependent step: Markdown source to an mdast tree. */
+function parseMarkdown(content: string, remarkPlugins: PluggableList): Root {
+  return unified().use(remarkParse).use(remarkPlugins).parse(content);
+}
+
+/** Plain text from the start of Markdown, for meta description and JSON-LD. */
 export function createMarkdownDescription(
-  tree: Root,
+  content: string,
   options: MarkdownDescriptionOptions = {},
 ) {
-  const { maxLength, imageLabel = '' } = options;
+  const { maxLength, imageLabel = '', remarkPlugins = [] } = options;
   const texts: string[] = [];
-  collectText(tree, texts, imageLabel);
+  collectText(parseMarkdown(content, remarkPlugins), texts, imageLabel);
   const text = texts.join('').replace(/\s+/g, ' ').trim();
 
   if (

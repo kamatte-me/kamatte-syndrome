@@ -1,16 +1,6 @@
-import { parseMarkdown } from '@kamatte-syndrome/markdown-syntax';
+import { remarkGfmSubset } from '@kamatte-syndrome/remark-gfm-subset';
 import { describe, expect, it } from 'vitest';
-import {
-  createMarkdownDescription as createDescription,
-  type MarkdownDescriptionOptions,
-} from './index';
-
-function createMarkdownDescription(
-  content: string,
-  options?: MarkdownDescriptionOptions,
-) {
-  return createDescription(parseMarkdown(content), options);
-}
+import { createMarkdownDescription } from './index';
 
 describe('createMarkdownDescription', () => {
   it('truncates to the maximum length with an ellipsis', () => {
@@ -77,8 +67,8 @@ describe('createMarkdownDescription', () => {
 
   it('adds no space around inline markup', () => {
     expect(
-      createMarkdownDescription('これは**強調**と*斜体*と~~取消~~と`code`です'),
-    ).toBe('これは強調と斜体と取消とcodeです');
+      createMarkdownDescription('これは**強調**と*斜体*と`code`です'),
+    ).toBe('これは強調と斜体とcodeです');
   });
 
   it('marks bullet list items with a dot', () => {
@@ -106,19 +96,28 @@ describe('createMarkdownDescription', () => {
     );
   });
 
-  it('skips code blocks, HTML, tables and footnotes', () => {
+  it('skips code blocks and HTML', () => {
     expect(
       createMarkdownDescription(
-        [
-          '前',
-          '```js\nconst a = 1;\n```',
-          '<div>html</div>',
-          '| a | b |\n| - | - |\n| 1 | 2 |',
-          '後[^1]',
-          '[^1]: 脚注',
-        ].join('\n\n'),
+        ['前', '```js\nconst a = 1;\n```', '<div>html</div>', '後'].join(
+          '\n\n',
+        ),
       ),
     ).toBe('前 後');
+  });
+
+  it('reads the syntax of the given remark plugins', () => {
+    const content = [
+      '~~取消~~の前',
+      '| a | b |\n| - | - |\n| 1 | 2 |',
+      '後[^1]',
+      '[^1]: 脚注',
+    ].join('\n\n');
+
+    expect(
+      createMarkdownDescription(content, { remarkPlugins: [remarkGfmSubset] }),
+    ).toBe('取消の前 後');
+    expect(createMarkdownDescription(content)).toContain('~~取消~~');
   });
 
   it('labels an image without alt text when a label is given', () => {
