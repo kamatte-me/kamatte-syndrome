@@ -1,8 +1,4 @@
-import { remarkGfmSubset } from '@kamatte-syndrome/remark-gfm-subset';
 import type { Nodes, Root } from 'mdast';
-import remarkCjkFriendly from 'remark-cjk-friendly';
-import remarkParse from 'remark-parse';
-import { unified } from 'unified';
 
 export type MarkdownDescriptionOptions = {
   /**
@@ -17,17 +13,6 @@ export type MarkdownDescriptionOptions = {
 
 const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
 const lineBreakTag = /^<br\s*\/?>$/i;
-
-// The same syntax extensions as the post rendering in apps/web/vite.config.ts.
-const parser = unified()
-  .use(remarkParse)
-  .use(remarkGfmSubset)
-  .use(remarkCjkFriendly);
-
-/** The only parser-dependent step: Markdown source to an mdast tree. */
-function parseMarkdown(content: string): Root {
-  return parser.parse(content);
-}
 
 function collectText(node: Nodes, texts: string[], imageLabel: string) {
   switch (node.type) {
@@ -83,14 +68,17 @@ function collectText(node: Nodes, texts: string[], imageLabel: string) {
   }
 }
 
-/** Plain text from the start of Markdown, for meta description and JSON-LD. */
+/**
+ * Plain text of a Markdown syntax tree (mdast), for meta description and
+ * JSON-LD.
+ */
 export function createMarkdownDescription(
-  content: string,
+  tree: Root,
   options: MarkdownDescriptionOptions = {},
 ) {
   const { maxLength, imageLabel = '' } = options;
   const texts: string[] = [];
-  collectText(parseMarkdown(content), texts, imageLabel);
+  collectText(tree, texts, imageLabel);
   const text = texts.join('').replace(/\s+/g, ' ').trim();
 
   if (

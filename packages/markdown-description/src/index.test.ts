@@ -1,5 +1,16 @@
+import { parseMarkdown } from '@kamatte-syndrome/markdown-syntax';
 import { describe, expect, it } from 'vitest';
-import { createMarkdownDescription } from './index';
+import {
+  createMarkdownDescription as createDescription,
+  type MarkdownDescriptionOptions,
+} from './index';
+
+function createMarkdownDescription(
+  content: string,
+  options?: MarkdownDescriptionOptions,
+) {
+  return createDescription(parseMarkdown(content), options);
+}
 
 describe('createMarkdownDescription', () => {
   it('truncates to the maximum length with an ellipsis', () => {
@@ -68,12 +79,6 @@ describe('createMarkdownDescription', () => {
     expect(
       createMarkdownDescription('これは**強調**と*斜体*と~~取消~~と`code`です'),
     ).toBe('これは強調と斜体と取消とcodeです');
-  });
-
-  it('parses emphasis next to CJK punctuation', () => {
-    expect(createMarkdownDescription('これは**「強調」**です')).toBe(
-      'これは「強調」です',
-    );
   });
 
   it('marks bullet list items with a dot', () => {

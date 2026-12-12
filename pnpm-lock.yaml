@@ -406,9 +406,9 @@ importers:
       '@kamatte-syndrome/markdown-description':
         specifier: workspace:*
         version: link:../../packages/markdown-description
-      '@kamatte-syndrome/remark-gfm-subset':
+      '@kamatte-syndrome/markdown-syntax':
         specifier: workspace:*
-        version: link:../../packages/remark-gfm-subset
+        version: link:../../packages/markdown-syntax
       '@kamatte-syndrome/remark-mdx-url-embed':
         specifier: workspace:*
         version: link:../../packages/remark-mdx-url-embed
@@ -478,9 +478,6 @@ importers:
       remark-breaks:
         specifier: 4.0.0
         version: 4.0.0
-      remark-cjk-friendly:
-        specifier: 2.3.4
-        version: 2.3.4(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(unified@11.0.5)
       remark-frontmatter:
         specifier: 5.0.0
         version: 5.0.0
@@ -550,6 +547,24 @@ importers:
         version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/markdown-description:
+    devDependencies:
+      '@kamatte-syndrome/markdown-syntax':
+        specifier: workspace:*
+        version: link:../markdown-syntax
+      '@kamatte-syndrome/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@types/mdast':
+        specifier: 'catalog:'
+        version: 4.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/markdown-syntax:
     dependencies:
       '@kamatte-syndrome/remark-gfm-subset':
         specifier: workspace:*

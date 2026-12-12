@@ -5,6 +5,7 @@ import {
   defineSingleton,
 } from '@content-collections/core';
 import { createMarkdownDescription } from '@kamatte-syndrome/markdown-description';
+import { parseMarkdown } from '@kamatte-syndrome/markdown-syntax';
 import type { MDXContent } from 'mdx/types';
 import * as v from 'valibot';
 
@@ -42,7 +43,7 @@ const posts = defineCollection({
     );
     return {
       ...post,
-      description: createMarkdownDescription(post.content, {
+      description: createMarkdownDescription(parseMarkdown(post.content), {
         maxLength: 100,
         imageLabel: '（画像）',
       }),

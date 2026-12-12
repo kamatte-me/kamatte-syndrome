@@ -1,8 +1,8 @@
 # @kamatte-syndrome/markdown-description
 
-Markdownの本文から、meta descriptionやJSON-LDに使うプレーンテキストの説明文を作ります。
+Markdownの構文木（mdast）から、meta descriptionやJSON-LDに使うプレーンテキストの説明文を作ります。
 
-Markdownを構文木（mdast）にしてからテキストを取り出すため、強調やリンクの記号は残りません。
+構文木からテキストを取り出すため、強調やリンクの記号は残りません。
 
 ## 出力のルール
 
@@ -16,19 +16,26 @@ Markdownを構文木（mdast）にしてからテキストを取り出すため�
 
 ## Usage
 
+Markdownの構文木（mdast）を渡します。構文解析はこのpackageの外で行います。
+
 ```ts
 import { createMarkdownDescription } from '@kamatte-syndrome/markdown-description';
+import { parseMarkdown } from '@kamatte-syndrome/markdown-syntax';
 
-createMarkdownDescription('## 見出し\n\nこれは**本文**です。');
+createMarkdownDescription(parseMarkdown('## 見出し\n\nこれは**本文**です。'));
 // => '見出し これは本文です。'
 
-createMarkdownDescription('これは**本文**です。', { maxLength: 5 });
+createMarkdownDescription(parseMarkdown('これは**本文**です。'), {
+  maxLength: 5,
+});
 // => 'これは本…'
 
-createMarkdownDescription('![](/cat.jpg)\n\n本文', { imageLabel: '（画像）' });
+createMarkdownDescription(parseMarkdown('![](/cat.jpg)\n\n本文'), {
+  imageLabel: '（画像）',
+});
 // => '（画像） 本文'
 ```
 
 ## パーサー
 
-構文解析は記事の描画（`apps/web/vite.config.ts`）と同じ構文拡張に揃えています。パーサーに依存するのは`parseMarkdown`だけで、それ以降は標準のmdastだけを扱います。描画側のパーサーを変える場合は、`parseMarkdown`を同じパーサーに置き換えてください。
+このpackageは標準のmdastだけを扱い、パーサーには依存しません。mdastを返すパーサーであれば、どれで解析した構文木でも渡せます。
