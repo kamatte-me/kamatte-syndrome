@@ -1,4 +1,5 @@
 import { remarkGfmSubset } from '@kamatte-syndrome/remark-gfm-subset';
+import remarkMdx from 'remark-mdx';
 import { describe, expect, it } from 'vitest';
 import { createMarkdownDescription } from './index';
 
@@ -153,6 +154,21 @@ describe('createMarkdownDescription', () => {
     expect(createMarkdownDescription('文字<span>強調</span>文字')).toBe(
       '文字強調文字',
     );
+  });
+
+  it('skips MDX code and keeps the text inside JSX', () => {
+    const content = [
+      "import Chart from './Chart'",
+      'export const year = 2026',
+      '前{year}後',
+      '<Note>注意書き</Note>',
+      '一行目<br />二行目と<b>太字</b>です',
+      '{/* コメント */}',
+    ].join('\n\n');
+
+    expect(
+      createMarkdownDescription(content, { remarkPlugins: [remarkMdx] }),
+    ).toBe('前後 注意書き 一行目 二行目と太字です');
   });
 
   it('returns an empty string when there is no text', () => {

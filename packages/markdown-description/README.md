@@ -40,4 +40,15 @@ createMarkdownDescription('~~取消~~', { remarkPlugins: [remarkGfmSubset] });
 // => '取消'
 ```
 
+MDXの本文には[`remark-mdx`](https://mdxjs.com/packages/remark-mdx/)を渡します。`import`・`export`・`{式}`は含めず、JSXは中のテキストだけを使います。インラインの`<br />`は改行として半角スペースにします。
+
+```ts
+import remarkMdx from 'remark-mdx';
+
+createMarkdownDescription("import A from './A'\n\n<Note>注意</Note>", {
+  remarkPlugins: [remarkMdx],
+});
+// => '注意'
+```
+
 パーサーに依存するのは内部の`parseMarkdown`だけで、それ以降は標準のmdastだけを扱います。

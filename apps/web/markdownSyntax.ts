@@ -1,5 +1,6 @@
 import { remarkGfmSubset } from '@kamatte-syndrome/remark-gfm-subset';
 import remarkCjkFriendly from 'remark-cjk-friendly';
+import remarkMdx from 'remark-mdx';
 import type { PluggableList } from 'unified';
 
 /**
@@ -10,4 +11,13 @@ import type { PluggableList } from 'unified';
 export const markdownSyntaxPlugins: PluggableList = [
   remarkGfmSubset,
   remarkCjkFriendly,
+];
+
+/**
+ * The same extensions for MDX content. MDX.js adds the MDX syntax itself when
+ * it renders .mdx files, so only readers of the source need this list.
+ */
+export const mdxSyntaxPlugins: PluggableList = [
+  remarkMdx,
+  ...markdownSyntaxPlugins,
 ];

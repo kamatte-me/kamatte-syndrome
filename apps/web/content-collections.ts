@@ -7,7 +7,7 @@ import {
 import { createMarkdownDescription } from '@kamatte-syndrome/markdown-description';
 import type { MDXContent } from 'mdx/types';
 import * as v from 'valibot';
-import { markdownSyntaxPlugins } from './markdownSyntax.ts';
+import { markdownSyntaxPlugins, mdxSyntaxPlugins } from './markdownSyntax.ts';
 
 const contentDirectory = 'kamatte-syndrome-content/content';
 
@@ -44,7 +44,8 @@ const posts = defineCollection({
     return {
       ...post,
       description: createMarkdownDescription(post.content, {
-        remarkPlugins: markdownSyntaxPlugins,
+        remarkPlugins:
+          _meta.extension === 'mdx' ? mdxSyntaxPlugins : markdownSyntaxPlugins,
         maxLength: 100,
         imageLabel: '（画像）',
       }),

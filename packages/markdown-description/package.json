@@ -18,6 +18,8 @@
     "@kamatte-syndrome/remark-gfm-subset": "workspace:*",
     "@kamatte-syndrome/tsconfig": "workspace:*",
     "@types/mdast": "catalog:",
+    "mdast-util-mdx": "3.0.0",
+    "remark-mdx": "3.1.1",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

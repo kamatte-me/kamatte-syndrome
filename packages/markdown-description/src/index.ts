@@ -1,4 +1,7 @@
+// Adds the MDX node types to mdast.
+
 import type { Nodes, Root } from 'mdast';
+import type {} from 'mdast-util-mdx';
 import remarkParse from 'remark-parse';
 import { type PluggableList, unified } from 'unified';
 
@@ -46,6 +49,20 @@ function collectText(node: Nodes, texts: string[], imageLabel: string) {
       // Other HTML is dropped; a line break still separates words.
       if (lineBreakTag.test(node.value)) {
         texts.push(' ');
+      }
+      return;
+    case 'mdxFlowExpression':
+    case 'mdxTextExpression':
+    case 'mdxjsEsm':
+      // MDX imports, exports and expressions are code, not text.
+      return;
+    case 'mdxJsxTextElement':
+      // Inline JSX is treated like inline HTML: <br /> is a line break.
+      if (node.name === 'br') {
+        texts.push(' ');
+      }
+      for (const child of node.children) {
+        collectText(child, texts, imageLabel);
       }
       return;
     case 'delete':

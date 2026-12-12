@@ -75,7 +75,7 @@
 - `apps/web/kamatte-syndrome-content/content` には Markdown / MDX または JSON のコンテンツが、`media` には画像などのメディアが格納されています。コンテンツ管理には Sveltia CMS を使用しています。
 - 記事は `apps/web/kamatte-syndrome-content/content/posts` から読み込まれます。
 - 生成された `content-collections` 型や出力は手で編集しません。このリポジトリでは設定を変更し、元コンテンツの修正は別作業としてコンテンツリポジトリ側で扱ってください。
-- Markdownの構文拡張は `apps/web/markdownSyntax.ts` の `markdownSyntaxPlugins` だけで定義します。記事の描画（`vite.config.ts`）と description の生成（`content-collections.ts`）の両方がこれを使うので、構文拡張を足す・外すときはここを変えてください。
+- Markdownの構文拡張は `apps/web/markdownSyntax.ts` の `markdownSyntaxPlugins` だけで定義します。記事の描画（`vite.config.ts`）と description の生成（`content-collections.ts`）の両方がこれを使うので、構文拡張を足す・外すときはここを変えてください。`.mdx` の本文を読む処理には、MDXの構文を加えた `mdxSyntaxPlugins` を使います。
 - 記事の description は `apps/web/content-collections.ts` の `transform` がビルド時に生成します。本体は `packages/markdown-description` で、Markdownを構文木（mdast）にしてからテキストを取り出します。構文拡張、文字数、画像のラベルは呼び出し側で渡します。パーサーに依存するのは package 内の `parseMarkdown` だけなので、Satteri移行時はここを `markdownToMdast` に置き換えます。
 - 投稿の slug は現在 `apps/web/src/utils/posts.ts` の `toPostSlug` で `_meta.path` をそのまま使います。URL 互換性に影響するため、変更する場合は既存リンクへの影響を確認してください。
 - 未来の `publishedAt` を持つブログ記事の公開制御は `apps/web/src/features/blog/server/getPosts.server.ts` が担います。`VITE_SHOW_UNPUBLISHED_CONTENT=1` は明示的な公開前コンテンツ表示用のため、公開環境では意図した場合だけ設定してください。
