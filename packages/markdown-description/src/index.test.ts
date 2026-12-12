@@ -84,6 +84,15 @@ describe('createMarkdownDescription', () => {
     ).toBe('前 後');
   });
 
+  it('treats a br tag as a line break and drops other inline HTML', () => {
+    expect(createMarkdownDescription('一行目<br>二行目<BR />三行目')).toBe(
+      '一行目 二行目 三行目',
+    );
+    expect(createMarkdownDescription('文字<span>強調</span>文字')).toBe(
+      '文字強調文字',
+    );
+  });
+
   it('returns an empty string when there is no text', () => {
     expect(createMarkdownDescription('<br>')).toBe('');
     expect(createMarkdownDescription('![](/cat.jpg)')).toBe('');

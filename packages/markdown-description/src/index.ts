@@ -9,6 +9,8 @@ export type MarkdownDescriptionOptions = {
   maxLength?: number;
 };
 
+const lineBreakTag = /^<br\s*\/?>$/i;
+
 // The same syntax extensions as the post rendering in apps/web/vite.config.ts.
 const parser = unified()
   .use(remarkParse)
@@ -33,13 +35,18 @@ function collectText(node: Nodes, texts: string[]) {
     case 'definition':
     case 'footnoteDefinition':
     case 'footnoteReference':
-    case 'html':
     case 'table':
     case 'thematicBreak':
     case 'yaml':
       return;
     case 'break':
       texts.push(' ');
+      return;
+    case 'html':
+      // Other HTML is dropped; a line break still separates words.
+      if (lineBreakTag.test(node.value)) {
+        texts.push(' ');
+      }
       return;
     case 'delete':
     case 'emphasis':
