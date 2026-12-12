@@ -1,7 +1,6 @@
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import contentCollections from '@content-collections/vite';
-import { remarkGfmSubset } from '@kamatte-syndrome/remark-gfm-subset';
 import { remarkMdxUrlEmbed } from '@kamatte-syndrome/remark-mdx-url-embed';
 import { optimizedSocialImage } from '@kamatte-syndrome/vite-plugin-optimized-social-image';
 import { optimizedResponsiveImage } from '@kamatte-syndrome/vite-plugin-react-optimized-responsive-image';
@@ -14,7 +13,6 @@ import rsc from '@vitejs/plugin-rsc';
 import autoprefixer from 'autoprefixer';
 import { nitro } from 'nitro/vite';
 import remarkBreaks from 'remark-breaks';
-import remarkCjkFriendly from 'remark-cjk-friendly';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { visualizer } from 'rollup-plugin-visualizer';
@@ -26,6 +24,7 @@ import {
   searchForWorkspaceRoot,
 } from 'vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
+import { markdownSyntaxPlugins } from './markdownSyntax.ts';
 import { createNoindexVercelRoutes } from './src/utils/noindex.ts';
 import { isUnpublishedContentPreview } from './src/utils/unpublishedContentPreview.ts';
 
@@ -77,8 +76,7 @@ export default defineConfig(({ mode }) => {
           remarkPlugins: [
             remarkFrontmatter,
             remarkMdxFrontmatter,
-            remarkGfmSubset,
-            remarkCjkFriendly,
+            ...markdownSyntaxPlugins,
             remarkBreaks,
             remarkMdxUrlEmbed,
           ],

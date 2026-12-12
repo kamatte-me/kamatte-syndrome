@@ -403,6 +403,9 @@ importers:
       '@content-collections/vite':
         specifier: 0.3.2
         version: 0.3.2(@content-collections/core@0.15.5(typescript@7.0.2))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      '@kamatte-syndrome/markdown-description':
+        specifier: workspace:*
+        version: link:../../packages/markdown-description
       '@kamatte-syndrome/remark-gfm-subset':
         specifier: workspace:*
         version: link:../../packages/remark-gfm-subset
@@ -481,6 +484,9 @@ importers:
       remark-frontmatter:
         specifier: 5.0.0
         version: 5.0.0
+      remark-mdx:
+        specifier: 3.1.1
+        version: 3.1.1
       remark-mdx-frontmatter:
         specifier: 6.0.0
         version: 6.0.0
@@ -542,6 +548,37 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/markdown-description:
+    dependencies:
+      remark-parse:
+        specifier: 11.0.0
+        version: 11.0.0
+      unified:
+        specifier: 11.0.5
+        version: 11.0.5
+    devDependencies:
+      '@kamatte-syndrome/remark-gfm-subset':
+        specifier: workspace:*
+        version: link:../remark-gfm-subset
+      '@kamatte-syndrome/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@types/mdast':
+        specifier: 'catalog:'
+        version: 4.0.4
+      mdast-util-mdx:
+        specifier: 3.0.0
+        version: 3.0.0
+      remark-mdx:
+        specifier: 3.1.1
+        version: 3.1.1
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))

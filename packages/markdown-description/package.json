@@ -1,0 +1,26 @@
+{
+  "name": "@kamatte-syndrome/markdown-description",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5"
+  },
+  "devDependencies": {
+    "@kamatte-syndrome/remark-gfm-subset": "workspace:*",
+    "@kamatte-syndrome/tsconfig": "workspace:*",
+    "@types/mdast": "catalog:",
+    "mdast-util-mdx": "3.0.0",
+    "remark-mdx": "3.1.1",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

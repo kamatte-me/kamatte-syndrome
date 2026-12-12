@@ -79,6 +79,7 @@ pnpm workspaceと[Turborepo](https://turborepo.dev/)を使用したモノレポ�
 ├── packages/                        # アプリ内で使う共有パッケージ
 │   ├── github-actions-artifacts/     # GitHub Actions Artifact操作の共通処理
 │   ├── image-optimization-core/
+│   ├── markdown-description/         # Markdown本文から説明文を作る処理
 │   ├── oembed-endpoint-resolver/
 │   ├── remark-gfm-subset/
 │   ├── remark-mdx-url-embed/

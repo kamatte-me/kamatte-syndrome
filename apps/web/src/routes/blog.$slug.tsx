@@ -32,7 +32,7 @@ import {
   createPageMeta,
   formatPageTitle,
 } from '@/utils/pageMeta';
-import { createPostDescription, formatPostDate } from '@/utils/posts';
+import { formatPostDate } from '@/utils/posts';
 
 function toAdjacentPost(post: Post | undefined): BlogAdjacentPost | null {
   if (!post) {
@@ -73,7 +73,6 @@ const getPostBySlugServerFn = createServerFn({ method: 'GET' })
 
     return {
       ...postData,
-      description: createPostDescription(content),
       mdx: await renderServerComponent(
         <MDXContent
           components={{
