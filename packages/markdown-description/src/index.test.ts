@@ -22,6 +22,21 @@ describe('createMarkdownDescription', () => {
     );
   });
 
+  it('counts and cuts by user-perceived characters', () => {
+    expect(createMarkdownDescription('あ😀い', { maxLength: 3 })).toBe(
+      'あ😀い',
+    );
+    expect(createMarkdownDescription('あい😀う', { maxLength: 3 })).toBe(
+      'あい…',
+    );
+    expect(createMarkdownDescription('あ👨‍👩‍👧う', { maxLength: 3 })).toBe(
+      'あ👨‍👩‍👧う',
+    );
+    expect(createMarkdownDescription('あ👨‍👩‍👧うえ', { maxLength: 3 })).toBe(
+      'あ👨‍👩‍👧…',
+    );
+  });
+
   it('keeps a short text as is', () => {
     expect(createMarkdownDescription('短い本文。')).toBe('短い本文。');
   });

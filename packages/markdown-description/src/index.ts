@@ -5,12 +5,16 @@ import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 
 export type MarkdownDescriptionOptions = {
-  /** Maximum length in characters, including the ellipsis. Defaults to 100. */
+  /**
+   * Maximum length in user-perceived characters, including the ellipsis.
+   * Defaults to 100.
+   */
   maxLength?: number;
   /** Text used for an image without alt text. Defaults to `（画像）`. */
   imageLabel?: string;
 };
 
+const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
 const lineBreakTag = /^<br\s*\/?>$/i;
 
 // The same syntax extensions as the post rendering in apps/web/vite.config.ts.
@@ -87,5 +91,13 @@ export function createMarkdownDescription(
   collectText(parseMarkdown(content), texts, imageLabel);
   const text = texts.join('').replace(/\s+/g, ' ').trim();
 
-  return text.length <= maxLength ? text : `${text.slice(0, maxLength - 1)}…`;
+  // Counted in user-perceived characters, so an emoji is never cut in half.
+  const characters = Array.from(
+    segmenter.segment(text),
+    ({ segment }) => segment,
+  );
+
+  return characters.length <= maxLength
+    ? text
+    : `${characters.slice(0, maxLength - 1).join('')}…`;
 }
