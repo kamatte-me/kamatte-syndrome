@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@kamatte-syndrome/satteri-hast-table-whitespace": "workspace:*",
     "@kamatte-syndrome/satteri-mdast-newline-to-break": "workspace:*",
     "@kamatte-syndrome/satteri-mdast-url-embed": "workspace:*",
     "@kamatte-syndrome/tsconfig": "workspace:*",

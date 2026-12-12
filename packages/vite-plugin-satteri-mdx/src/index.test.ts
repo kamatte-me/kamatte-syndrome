@@ -1,3 +1,4 @@
+import { satteriTableWhitespace } from '@kamatte-syndrome/satteri-hast-table-whitespace';
 import { satteriNewlineToBreak } from '@kamatte-syndrome/satteri-mdast-newline-to-break';
 import { satteriUrlEmbed } from '@kamatte-syndrome/satteri-mdast-url-embed';
 import { describe, expect, it } from 'vitest';
@@ -10,6 +11,7 @@ import {
 const options = {
   features: { gfm: true, frontmatter: true },
   mdastPlugins: [satteriNewlineToBreak, satteriUrlEmbed],
+  hastPlugins: [satteriTableWhitespace],
   jsxImportSource: 'react',
 } satisfies SatteriMdxOptions;
 
@@ -69,6 +71,10 @@ describe('compileSatteriMdx', () => {
     const code = await compile('| A | B |\n| - | - |\n| 1 | 2 |\n\n~~Gone~~');
 
     expect(code).toContain('table: "table"');
+    // No whitespace text between table elements, which React rejects.
+    expect(code).not.toMatch(
+      /_components\.(?:table|thead|tbody|tr), \{ children: \[\s*"\\n"/,
+    );
     expect(code).toContain('del: "del"');
     expect(code).toContain('"Gone"');
   });

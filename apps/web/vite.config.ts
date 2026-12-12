@@ -1,6 +1,7 @@
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import contentCollections from '@content-collections/vite';
+import { satteriTableWhitespace } from '@kamatte-syndrome/satteri-hast-table-whitespace';
 import { satteriNewlineToBreak } from '@kamatte-syndrome/satteri-mdast-newline-to-break';
 import { satteriUrlEmbed } from '@kamatte-syndrome/satteri-mdast-url-embed';
 import { optimizedSocialImage } from '@kamatte-syndrome/vite-plugin-optimized-social-image';
@@ -70,6 +71,7 @@ export default defineConfig(({ mode }) => {
       satteriMdx({
         features: { gfm: true, frontmatter: true },
         mdastPlugins: [satteriNewlineToBreak, satteriUrlEmbed],
+        hastPlugins: [satteriTableWhitespace],
         jsxImportSource: 'react',
       }),
       optimizedResponsiveImage({

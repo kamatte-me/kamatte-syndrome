@@ -412,6 +412,9 @@ importers:
       '@kamatte-syndrome/remark-gfm-subset':
         specifier: workspace:*
         version: link:../../packages/remark-gfm-subset
+      '@kamatte-syndrome/satteri-hast-table-whitespace':
+        specifier: workspace:*
+        version: link:../../packages/satteri-hast-table-whitespace
       '@kamatte-syndrome/satteri-mdast-newline-to-break':
         specifier: workspace:*
         version: link:../../packages/satteri-mdast-newline-to-break
@@ -639,6 +642,21 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
+  packages/satteri-hast-table-whitespace:
+    devDependencies:
+      '@kamatte-syndrome/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      satteri:
+        specifier: 'catalog:'
+        version: 0.11.7
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+
   packages/satteri-mdast-newline-to-break:
     dependencies:
       mdast-util-newline-to-break:
@@ -773,6 +791,9 @@ importers:
 
   packages/vite-plugin-satteri-mdx:
     devDependencies:
+      '@kamatte-syndrome/satteri-hast-table-whitespace':
+        specifier: workspace:*
+        version: link:../satteri-hast-table-whitespace
       '@kamatte-syndrome/satteri-mdast-newline-to-break':
         specifier: workspace:*
         version: link:../satteri-mdast-newline-to-break
