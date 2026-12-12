@@ -7,10 +7,11 @@ import { unified } from 'unified';
 export type MarkdownDescriptionOptions = {
   /**
    * Maximum length in user-perceived characters, including the ellipsis.
-   * Defaults to 100.
+   * The whole text is returned when this is omitted or is not a positive
+   * integer.
    */
   maxLength?: number;
-  /** Text used for an image without alt text. Defaults to `（画像）`. */
+  /** Text used for an image without alt text. Nothing when omitted. */
   imageLabel?: string;
 };
 
@@ -85,11 +86,20 @@ function collectText(node: Nodes, texts: string[], imageLabel: string) {
 /** Plain text from the start of Markdown, for meta description and JSON-LD. */
 export function createMarkdownDescription(
   content: string,
-  { maxLength = 100, imageLabel = '（画像）' }: MarkdownDescriptionOptions = {},
+  options: MarkdownDescriptionOptions = {},
 ) {
+  const { maxLength, imageLabel = '' } = options;
   const texts: string[] = [];
   collectText(parseMarkdown(content), texts, imageLabel);
   const text = texts.join('').replace(/\s+/g, ' ').trim();
+
+  if (
+    maxLength === undefined ||
+    !Number.isInteger(maxLength) ||
+    maxLength < 1
+  ) {
+    return text;
+  }
 
   // Counted in user-perceived characters, so an emoji is never cut in half.
   const characters = Array.from(

@@ -2,15 +2,32 @@ import { describe, expect, it } from 'vitest';
 import { createMarkdownDescription } from './index';
 
 describe('createMarkdownDescription', () => {
-  it('truncates to 100 characters with an ellipsis', () => {
+  it('truncates to the maximum length with an ellipsis', () => {
     const description = createMarkdownDescription(
       `## Heading\n\nThis is **strong** and [linked](https://example.com). ${'a'.repeat(100)}`,
+      { maxLength: 100 },
     );
 
     expect(description).toHaveLength(100);
     expect(description).toBe(
       `Heading This is strong and linked. ${'a'.repeat(64)}…`,
     );
+  });
+
+  it('returns the whole text without a valid maximum length', () => {
+    const text = 'a'.repeat(300);
+
+    expect(createMarkdownDescription(text)).toBe(text);
+
+    for (const maxLength of [
+      0,
+      -1,
+      1.5,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+    ]) {
+      expect(createMarkdownDescription(text, { maxLength })).toBe(text);
+    }
   });
 
   it('truncates to the given maximum length', () => {
@@ -99,16 +116,24 @@ describe('createMarkdownDescription', () => {
     ).toBe('前 後');
   });
 
-  it('labels an image without alt text', () => {
-    expect(createMarkdownDescription('![](/media/cat.jpg)\n\n本文')).toBe(
-      '（画像） 本文',
-    );
-    expect(createMarkdownDescription('- ![](/a.jpg)\n- ![](/b.jpg)')).toBe(
-      '・（画像） ・（画像）',
-    );
+  it('labels an image without alt text when a label is given', () => {
     expect(
-      createMarkdownDescription('![](/media/cat.jpg)', { imageLabel: '' }),
-    ).toBe('');
+      createMarkdownDescription('![](/media/cat.jpg)\n\n本文', {
+        imageLabel: '（画像）',
+      }),
+    ).toBe('（画像） 本文');
+    expect(
+      createMarkdownDescription('- ![](/a.jpg)\n- ![](/b.jpg)', {
+        imageLabel: '（画像）',
+      }),
+    ).toBe('・（画像） ・（画像）');
+  });
+
+  it('drops an image without alt text when no label is given', () => {
+    expect(createMarkdownDescription('![](/media/cat.jpg)\n\n本文')).toBe(
+      '本文',
+    );
+    expect(createMarkdownDescription('![](/media/cat.jpg)')).toBe('');
   });
 
   it('uses the alt text of a reference-style image', () => {

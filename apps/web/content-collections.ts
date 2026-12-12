@@ -42,7 +42,10 @@ const posts = defineCollection({
     );
     return {
       ...post,
-      description: createMarkdownDescription(post.content),
+      description: createMarkdownDescription(post.content, {
+        maxLength: 100,
+        imageLabel: '（画像）',
+      }),
       slug: _meta.path,
       mdx,
     };
