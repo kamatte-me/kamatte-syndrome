@@ -7,15 +7,15 @@ import {
 } from '@tanstack/react-router';
 import { render } from '@testing-library/react';
 
-type RenderRouteOptions = {
+type RenderRouteOptions<TRoute extends AnyRoute> = {
   path: string;
-  loaderData?: unknown;
+  loaderData?: TRoute['types']['loaderData'];
   initialLocation?: string;
 };
 
-export async function renderRoute(
-  route: AnyRoute,
-  { path, loaderData, initialLocation = path }: RenderRouteOptions,
+export async function renderRoute<TRoute extends AnyRoute>(
+  route: TRoute,
+  { path, loaderData, initialLocation = path }: RenderRouteOptions<TRoute>,
 ) {
   const rootRoute = createRootRoute();
 

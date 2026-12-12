@@ -3,10 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { renderRoute } from '@/testing/renderRoute';
 import { Route } from './blog.$slug';
 
-const post = {
+type LoaderData = (typeof Route)['types']['loaderData'];
+
+const post: LoaderData = {
   description: 'Example description',
   featuredImage: '/media/example.png',
-  mdx: <p>Post body</p>,
+  mdx: (<p>Post body</p>) as LoaderData['mdx'],
   nextPost: { slug: 'next-post', title: 'Next Post' },
   previousPost: { slug: 'previous-post', title: 'Previous Post' },
   publishedAt: new Date('2026-07-03T10:00:00+09:00'),

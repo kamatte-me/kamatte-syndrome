@@ -13,7 +13,7 @@ describe('/privacy', () => {
     const { router } = await renderRoute(Route, {
       path: '/privacy',
       loaderData: {
-        body: <p>本文</p>,
+        body: (<p>本文</p>) as (typeof Route)['types']['loaderData']['body'],
         revisedAt: new Date('2026-02-01T00:00:00+09:00'),
       },
     });

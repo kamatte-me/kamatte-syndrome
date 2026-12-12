@@ -16,7 +16,7 @@ const posts: BlogListPost[] = [
 function createLoaderData(currentPage: number) {
   return {
     posts,
-    pageInfo: { currentPage, totalPages: 3 },
+    pageInfo: { currentPage, perPage: 5, totalItems: 11, totalPages: 3 },
   };
 }
 
