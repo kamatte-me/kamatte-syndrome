@@ -10,16 +10,14 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
-  "dependencies": {
-    "remark-parse": "11.0.0",
-    "unified": "11.0.5"
+  "peerDependencies": {
+    "satteri": "catalog:"
   },
   "devDependencies": {
-    "@kamatte-syndrome/remark-gfm-subset": "workspace:*",
     "@kamatte-syndrome/tsconfig": "workspace:*",
     "@types/mdast": "catalog:",
     "mdast-util-mdx": "3.0.0",
-    "remark-mdx": "3.1.1",
+    "satteri": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
