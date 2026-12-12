@@ -31,24 +31,20 @@ createMarkdownDescription('![](/cat.jpg)\n\n本文', { imageLabel: '（画像）
 
 ## 構文拡張
 
-既定ではCommonMarkとして解析します。GFMなどの構文拡張は、remark pluginを`remarkPlugins`で渡します。本文の描画に使っているものと同じ一覧を渡してください。
+既定ではCommonMarkとして解析します。GFMなどの構文拡張は、[Satteri](https://github.com/bruits/satteri)の`features`で渡します。本文の描画に使っているものと同じ設定を渡してください。
 
 ```ts
-import { remarkGfmSubset } from '@kamatte-syndrome/remark-gfm-subset';
-
-createMarkdownDescription('~~取消~~', { remarkPlugins: [remarkGfmSubset] });
+createMarkdownDescription('~~取消~~', { features: { gfm: true } });
 // => '取消'
 ```
 
-MDXの本文には[`remark-mdx`](https://mdxjs.com/packages/remark-mdx/)を渡します。`import`・`export`・`{式}`は含めず、JSXは中のテキストだけを使います。インラインの`<br />`は改行として半角スペースにします。
+MDXの本文には`mdx: true`を渡します。`import`・`export`・`{式}`は含めず、JSXは中のテキストだけを使います。インラインの`<br />`は改行として半角スペースにします。
 
 ```ts
-import remarkMdx from 'remark-mdx';
-
 createMarkdownDescription("import A from './A'\n\n<Note>注意</Note>", {
-  remarkPlugins: [remarkMdx],
+  mdx: true,
 });
 // => '注意'
 ```
 
-パーサーに依存するのは内部の`parseMarkdown`だけで、それ以降は標準のmdastだけを扱います。
+パーサーに依存するのは内部の`parseMarkdown`（Satteriの`markdownToMdast`と`mdxToMdast`）だけで、それ以降は標準のmdastだけを扱います。

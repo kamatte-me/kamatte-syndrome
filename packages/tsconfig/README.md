@@ -46,7 +46,7 @@ Vite configやContent Collections configなど、Node.js上で動くファイル
 }
 ```
 
-remark pluginやresolverのようなshared packageは、Node.js APIに依存しない限り`tsconfig.browser.json`を使います。
+Satteriのプラグインやresolverのようなshared packageは、Node.js APIに依存しない限り`tsconfig.browser.json`を使います。
 
 ```json
 {

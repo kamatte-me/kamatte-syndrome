@@ -1,5 +1,3 @@
-import { remarkGfmSubset } from '@kamatte-syndrome/remark-gfm-subset';
-import remarkMdx from 'remark-mdx';
 import { describe, expect, it } from 'vitest';
 import { createMarkdownDescription } from './index';
 
@@ -113,7 +111,7 @@ describe('createMarkdownDescription', () => {
     ).toBe('前 後');
   });
 
-  it('reads the syntax of the given remark plugins', () => {
+  it('reads the syntax of the given features', () => {
     const content = [
       '~~取消~~の前',
       '| a | b |\n| - | - |\n| 1 | 2 |',
@@ -122,7 +120,7 @@ describe('createMarkdownDescription', () => {
     ].join('\n\n');
 
     expect(
-      createMarkdownDescription(content, { remarkPlugins: [remarkGfmSubset] }),
+      createMarkdownDescription(content, { features: { gfm: true } }),
     ).toBe('取消の前 後');
     expect(createMarkdownDescription(content)).toContain('~~取消~~');
   });
@@ -172,9 +170,9 @@ describe('createMarkdownDescription', () => {
       '{/* コメント */}',
     ].join('\n\n');
 
-    expect(
-      createMarkdownDescription(content, { remarkPlugins: [remarkMdx] }),
-    ).toBe('前後 注意書き 一行目 二行目と太字です');
+    expect(createMarkdownDescription(content, { mdx: true })).toBe(
+      '前後 注意書き 一行目 二行目と太字です',
+    );
   });
 
   it('returns an empty string when there is no text', () => {

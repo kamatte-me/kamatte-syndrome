@@ -23,6 +23,7 @@ import {
   searchForWorkspaceRoot,
 } from 'vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
+import { markdownFeatures } from './markdownSyntax.ts';
 import { createNoindexVercelRoutes } from './src/utils/noindex.ts';
 import { isUnpublishedContentPreview } from './src/utils/unpublishedContentPreview.ts';
 
@@ -69,7 +70,7 @@ export default defineConfig(({ mode }) => {
         },
       },
       satteriMdx({
-        features: { gfm: true, frontmatter: true },
+        features: markdownFeatures,
         mdastPlugins: [satteriNewlineToBreak, satteriUrlEmbed],
         hastPlugins: [satteriTableWhitespace],
         jsxImportSource: 'react',

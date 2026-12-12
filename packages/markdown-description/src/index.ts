@@ -1,8 +1,7 @@
 import type { Nodes, Root } from 'mdast';
 // Adds the MDX node types to mdast; without it the MDX cases below do not type-check.
 import type {} from 'mdast-util-mdx';
-import remarkParse from 'remark-parse';
-import { type PluggableList, unified } from 'unified';
+import { type Features, markdownToMdast, mdxToMdast } from 'satteri';
 
 export type MarkdownDescriptionOptions = {
   /**
@@ -14,11 +13,17 @@ export type MarkdownDescriptionOptions = {
   /** Text used for an image without alt text. Nothing when omitted. */
   imageLabel?: string;
   /**
-   * remark plugins that extend the Markdown syntax, such as GFM. Pass the ones
-   * the content is rendered with, so it is read the same way.
+   * Satteri features that extend the Markdown syntax, such as GFM. Pass the
+   * ones the content is rendered with, so it is read the same way. Plain
+   * CommonMark when omitted.
    */
-  remarkPlugins?: PluggableList;
+  features?: Features;
+  /** Read the content as MDX. */
+  mdx?: boolean;
 };
+
+/** Satteri turns GFM and frontmatter on by default; this package does not. */
+const commonMark: Features = { gfm: false, frontmatter: false };
 
 const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
 const lineBreakTag = /^<br\s*\/?>$/i;
@@ -92,8 +97,13 @@ function collectText(node: Nodes, texts: string[], imageLabel: string) {
 }
 
 /** The only parser-dependent step: Markdown source to an mdast tree. */
-function parseMarkdown(content: string, remarkPlugins: PluggableList): Root {
-  return unified().use(remarkParse).use(remarkPlugins).parse(content);
+function parseMarkdown(
+  content: string,
+  features: Features,
+  mdx: boolean,
+): Root {
+  const options = { features: { ...commonMark, ...features }, position: false };
+  return mdx ? mdxToMdast(content, options) : markdownToMdast(content, options);
 }
 
 /** Plain text from the start of Markdown, for meta description and JSON-LD. */
@@ -101,9 +111,9 @@ export function createMarkdownDescription(
   content: string,
   options: MarkdownDescriptionOptions = {},
 ) {
-  const { maxLength, imageLabel = '', remarkPlugins = [] } = options;
+  const { maxLength, imageLabel = '', features = {}, mdx = false } = options;
   const texts: string[] = [];
-  collectText(parseMarkdown(content, remarkPlugins), texts, imageLabel);
+  collectText(parseMarkdown(content, features, mdx), texts, imageLabel);
   const text = texts.join('').replace(/\s+/g, ' ').trim();
 
   if (
