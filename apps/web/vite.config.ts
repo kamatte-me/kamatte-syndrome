@@ -98,12 +98,14 @@ export default defineConfig(({ mode }) => {
       }),
       !isTest && devtools(),
       tailwindcss(),
-      !isTest &&
-        tanstackStart({
-          rsc: {
-            enabled: true,
-          },
-        }),
+      tanstackStart({
+        router: {
+          routeFileIgnorePattern: '\\.test\\.',
+        },
+        rsc: {
+          enabled: true,
+        },
+      }),
       !isTest &&
         nitro({
           experimental: { tasks: true },
@@ -140,7 +142,6 @@ export default defineConfig(({ mode }) => {
         { find: /^@\//, replacement: sourceDirectory },
       ],
       tsconfigPaths: true,
-      preserveSymlinks: isTest,
     },
     server: {
       fs: {

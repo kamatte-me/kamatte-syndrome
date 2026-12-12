@@ -44,6 +44,8 @@
 - 文字列は Biome 設定に従い、TypeScript/TSX では single quote を使います。
 - React コンポーネントは既存ルートと同じく関数コンポーネントで書いてください。
 - テストは対象ファイルと同じディレクトリに配置し、実装を変更した場合は対応するテストを追加または更新してください。
+- `apps/web` のテストでも TanStack Start の Vite プラグインが有効です。`*.server.test.{ts,tsx}` は `node` 環境でサーバー向けに、それ以外の `*.test.{ts,tsx}` は `happy-dom` 環境でクライアント向けにコンパイルされます。クライアント向けのコンパイルでは `*.server.ts` の import と `createServerFn` の handler が取り除かれます。`*.server.ts` の処理を実行する、またはモックするテストは `*.server.test.*` にしてください。
+- `apps/web/src/routes/` 配下のテストは、`biography.test.tsx` のようにルートファイルと同じ名前で置きます。`vite.config.ts` の `routeFileIgnorePattern` が `.test.` を含むファイルをルートから除外します。ページは `@/testing/renderRoute` の `renderRoute` に loader の結果を渡して描画します。`createServerFn` の handler はテストから直接呼べないため、処理の本体は `features/<feature>/server/` に切り出してテストしてください。
 
 ## `apps/web/src` のディレクトリ構成
 
