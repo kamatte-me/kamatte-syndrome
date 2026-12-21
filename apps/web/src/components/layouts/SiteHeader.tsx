@@ -47,11 +47,7 @@ type DesktopHeaderScrollActionInput = {
 };
 
 type DesktopHeaderScrollAction =
-  | 'clear'
-  | 'hide'
-  | 'none'
-  | 'prepare-hidden'
-  | 'reveal';
+  'clear' | 'hide' | 'none' | 'prepare-hidden' | 'reveal';
 
 type SiteHeaderProps = {
   cutoutLayer: 'stencil' | 'content';
