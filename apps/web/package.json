@@ -35,7 +35,6 @@
     "@content-collections/vite": "0.3.2",
     "@kamatte-syndrome/markdown-description": "workspace:*",
     "@kamatte-syndrome/satteri-hast-table-whitespace": "workspace:*",
-    "@kamatte-syndrome/satteri-mdast-newline-to-break": "workspace:*",
     "@kamatte-syndrome/satteri-mdast-url-embed": "workspace:*",
     "@kamatte-syndrome/tsconfig": "workspace:*",
     "@kamatte-syndrome/vite-plugin-satteri-mdx": "workspace:*",

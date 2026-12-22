@@ -8,7 +8,6 @@ Vite設定からSatteriのMDX変換オプションを指定できます。`fileU
 
 ```ts
 import { satteriTableWhitespace } from '@kamatte-syndrome/satteri-hast-table-whitespace';
-import { satteriNewlineToBreak } from '@kamatte-syndrome/satteri-mdast-newline-to-break';
 import { satteriUrlEmbed } from '@kamatte-syndrome/satteri-mdast-url-embed';
 import { satteriMdx } from '@kamatte-syndrome/vite-plugin-satteri-mdx';
 import { defineConfig } from 'vite';
@@ -16,8 +15,8 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [
     satteriMdx({
-      features: { gfm: true, frontmatter: true },
-      mdastPlugins: [satteriNewlineToBreak, satteriUrlEmbed],
+      features: { gfm: true, frontmatter: true, breaks: true },
+      mdastPlugins: [satteriUrlEmbed],
       hastPlugins: [satteriTableWhitespace],
       jsxImportSource: 'react',
     }),

@@ -82,7 +82,6 @@ pnpm workspaceと[Turborepo](https://turborepo.dev/)を使用したモノレポ�
 │   ├── markdown-description/         # Markdown本文から説明文を作る処理
 │   ├── oembed-endpoint-resolver/
 │   ├── satteri-hast-table-whitespace/
-│   ├── satteri-mdast-newline-to-break/
 │   ├── satteri-mdast-url-embed/
 │   ├── sitemap-generator/
 │   ├── tsconfig/

@@ -1,5 +1,4 @@
 import { satteriTableWhitespace } from '@kamatte-syndrome/satteri-hast-table-whitespace';
-import { satteriNewlineToBreak } from '@kamatte-syndrome/satteri-mdast-newline-to-break';
 import { satteriUrlEmbed } from '@kamatte-syndrome/satteri-mdast-url-embed';
 import { describe, expect, it } from 'vitest';
 import {
@@ -9,8 +8,8 @@ import {
 } from './index.ts';
 
 const options = {
-  features: { gfm: true, frontmatter: true },
-  mdastPlugins: [satteriNewlineToBreak, satteriUrlEmbed],
+  features: { gfm: true, frontmatter: true, breaks: true },
+  mdastPlugins: [satteriUrlEmbed],
   hastPlugins: [satteriTableWhitespace],
   jsxImportSource: 'react',
 } satisfies SatteriMdxOptions;

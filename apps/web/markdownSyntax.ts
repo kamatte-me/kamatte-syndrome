@@ -8,4 +8,6 @@ import type { Features } from 'satteri';
 export const markdownFeatures = {
   gfm: true,
   frontmatter: true,
+  breaks: true,
+  cjkFriendlyEmphasis: true,
 } as const satisfies Features;
