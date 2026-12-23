@@ -40,6 +40,14 @@ const TestContent: MDXContent = ({ components = {} }: MDXProps) => {
   );
 };
 
+const BrokenLink: MDXContent = ({ components = {} }: MDXProps) => {
+  const Anchor = (components.a ?? 'a') as ElementType<
+    ComponentPropsWithoutRef<'a'>
+  >;
+
+  return <Anchor href="http://localhost:3000を開く">Broken</Anchor>;
+};
+
 describe('renderFeedContentHtml', () => {
   it('renders MDX content to static HTML with absolute links and images', async () => {
     const html = await renderFeedContentHtml(
@@ -56,6 +64,12 @@ describe('renderFeedContentHtml', () => {
       'src="https://example.com/assets/cover.1200x800.hash.png"',
     );
     expect(html).not.toContain('rel="preload"');
+  });
+
+  it('leaves a URL that cannot be parsed as it is', async () => {
+    await expect(
+      renderFeedContentHtml(BrokenLink, 'https://example.com/blog/post'),
+    ).resolves.toBe('<a href="http://localhost:3000を開く">Broken</a>');
   });
 
   it('renders LinkCard and OEmbed components as plain links', async () => {
