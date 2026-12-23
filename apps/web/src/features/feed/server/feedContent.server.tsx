@@ -78,5 +78,6 @@ function FeedUrlEmbedLink({
 }
 
 function createAbsoluteUrl(value: string, baseUrl: string) {
-  return new URL(value, baseUrl).href;
+  // One mistyped link must not fail the whole feed.
+  return URL.canParse(value, baseUrl) ? new URL(value, baseUrl).href : value;
 }
