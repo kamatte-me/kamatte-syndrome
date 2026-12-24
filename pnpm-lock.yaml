@@ -401,11 +401,11 @@ importers:
         version: 1.6.0(typescript@7.0.2)
     devDependencies:
       '@content-collections/core':
-        specifier: 0.15.5
-        version: 0.15.5(typescript@7.0.2)
+        specifier: 0.15.6
+        version: 0.15.6(typescript@7.0.2)
       '@content-collections/vite':
         specifier: 0.3.2
-        version: 0.3.2(@content-collections/core@0.15.5(typescript@7.0.2))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.3.2(@content-collections/core@0.15.6(typescript@7.0.2))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@kamatte-syndrome/markdown-description':
         specifier: workspace:*
         version: link:../../packages/markdown-description
@@ -939,8 +939,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@content-collections/core@0.15.5':
-    resolution: {integrity: sha512-4qFEXxm/qIBw2Pokdxu1m/oSCZ8N788S6KHMXI0y/ZWUQF3SoAZisgB7bXcA2Pxb+x9nhlQ9zaRETd5bVbkTkA==}
+  '@content-collections/core@0.15.6':
+    resolution: {integrity: sha512-jCuPRYdFGptT2/8cCS7A7iJUiDdfOLQbbTxboNxCcSG4r8ijf5uyW1xb4XHLiu3dwAXbMYpkz6TbXgJSlmRuEg==}
     peerDependencies:
       typescript: ^5.0.2 || ^6.0.0 || ^7.0.0
 
@@ -3847,7 +3847,7 @@ snapshots:
   '@bruits/satteri-win32-x64-msvc@0.12.0':
     optional: true
 
-  '@content-collections/core@0.15.5(typescript@7.0.2)':
+  '@content-collections/core@0.15.6(typescript@7.0.2)':
     dependencies:
       '@11ty/gray-matter': 3.1.1
       '@standard-schema/spec': 1.1.0
@@ -3862,14 +3862,14 @@ snapshots:
       typescript: 7.0.2
       yaml: 2.9.1
 
-  '@content-collections/integrations@0.6.0(@content-collections/core@0.15.5(typescript@7.0.2))':
+  '@content-collections/integrations@0.6.0(@content-collections/core@0.15.6(typescript@7.0.2))':
     dependencies:
-      '@content-collections/core': 0.15.5(typescript@7.0.2)
+      '@content-collections/core': 0.15.6(typescript@7.0.2)
 
-  '@content-collections/vite@0.3.2(@content-collections/core@0.15.5(typescript@7.0.2))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+  '@content-collections/vite@0.3.2(@content-collections/core@0.15.6(typescript@7.0.2))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@content-collections/core': 0.15.5(typescript@7.0.2)
-      '@content-collections/integrations': 0.6.0(@content-collections/core@0.15.5(typescript@7.0.2))
+      '@content-collections/core': 0.15.6(typescript@7.0.2)
+      '@content-collections/integrations': 0.6.0(@content-collections/core@0.15.6(typescript@7.0.2))
       vite: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   '@emnapi/core@1.11.1':
