@@ -55,7 +55,7 @@
     "@webgpu/types": "0.1.74",
     "autoprefixer": "10.7.1",
     "happy-dom": "catalog:",
-    "msw": "3.0.11",
+    "msw": "3.0.13",
     "nitro": "3.0.261211-rc",
     "rollup-plugin-visualizer": "7.3.0",
     "satteri": "catalog:",
