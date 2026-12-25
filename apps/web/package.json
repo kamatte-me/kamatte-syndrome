@@ -41,7 +41,7 @@
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/devtools-vite": "0.8.8",
-    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-devtools": "0.10.17",
     "@tanstack/react-router-devtools": "1.167.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "catalog:",
