@@ -9,7 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "fast-xml-parser": "5.12.1"
+    "fast-xml-parser": "5.12.2"
   },
   "devDependencies": {
     "@kamatte-syndrome/tsconfig": "workspace:*",
