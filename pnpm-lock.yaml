@@ -2294,8 +2294,8 @@ packages:
     resolution: {integrity: sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==}
     engines: {node: '>=12'}
 
-  ansis@4.6.0:
-    resolution: {integrity: sha512-wz6SzXjMHELF8Q0dvMj3HKSRvnOxFwE91kH2BSgAf3ogDujfsjCdwUAsMfKtFonIIH8zSJHJXjeeDeyBkUP5ZQ==}
+  ansis@4.6.2:
+    resolution: {integrity: sha512-6trINiWJ9ihLLBlRggiE7HRXYA9zHwjHuDiyeP7c6B1epqi5qRISfQ6E8DzVwM/TMl+MiqHIcKllX/SXwmBR4Q==}
     engines: {node: '>=14'}
 
   anynum@1.0.1:
@@ -2509,8 +2509,8 @@ packages:
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
 
-  electron-to-chromium@1.5.514:
-    resolution: {integrity: sha512-RXFaN3odEsS5dAlmZ2k3HJ506RnVpTNBDobgViNgEQ5oz2OFAgOvB1DNgbdz/uff65MD5ngGKF8s3m3anj9uSw==}
+  electron-to-chromium@1.5.516:
+    resolution: {integrity: sha512-qcVQGedSRCTGwKH73iaJeqt8zolKv69/exvw/V3bQrXvsMdlHtN39bQyXd9VbiqnItnpdrpB4Bod6+YSJHIRXg==}
 
   emoji-regex@10.6.0:
     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
@@ -2684,8 +2684,8 @@ packages:
     resolution: {integrity: sha512-e6rvdUCiQCAuumZslxRJWR/Doq4VpPR82kqclvcS0efgt430SlGIk05vdCN58+VrzgtIcfNODjozVielycD4Sw==}
     engines: {node: '>=16'}
 
-  isbot@5.2.6:
-    resolution: {integrity: sha512-o2QvNgpEkbUBUiFaQ0rJyFV4ZArNNFalAFqbK0fKMLAs4icBnDYZQGpwF1jg4IkwlTE6DVcFSJBg9SnXS4fNWw==}
+  isbot@5.2.11:
+    resolution: {integrity: sha512-22Lg6uLwfQPNqjulvjskVLChvo+TFSJfLnogwydkWvsZuC+02IPYn35QRWakC5vLe12lssc0Ua3lCtjwzxuN5w==}
     engines: {node: '>=18'}
 
   jiti@2.7.0:
@@ -2702,8 +2702,8 @@ packages:
     resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
-  js-yaml@5.6.1:
-    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
+  js-yaml@5.6.2:
+    resolution: {integrity: sha512-sdRI1lX9CcF2TGbGBgpzy7A4+IBwOKVtasPmXuU/L/vrW2IJABgSUpsZu0+N1OoSSsIgarWLaFCR7VvqQv2/5w==}
     hasBin: true
 
   jsesc@3.1.0:
@@ -2813,8 +2813,8 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
-  magic-string@1.5.3:
-    resolution: {integrity: sha512-0sEF9Kk18C0lziFk/Dkn8b3q4pCSNp19gNJeWY1FfjMFAjIgq/PgGCq9qzwoTRSVNRkR+lNG0lM7wnsncgmB1w==}
+  magic-string@1.5.4:
+    resolution: {integrity: sha512-h3hh94s2g376Fvz58EmyQopu6y+lwzlFt16iMSfhm8WY9NMCxbBszS/n6vrFU8HwZZOc+INayL+kqTi6wcOtPw==}
 
   mdast-util-from-markdown@2.1.0:
     resolution: {integrity: sha512-KRLgmPaP2H1ul2bpoJkOS+9pAcDAAj9Nu1mqLnh8NLeJG5tlvj42TH80PIGBpROWlRXLk0lDrWNuZCFy/tsB4A==}
@@ -3256,18 +3256,18 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  serialize-javascript@7.1.6:
-    resolution: {integrity: sha512-ig+UqQwIFgDLXrhdgJBMEvLQ7SwEDlIy7gOdt/7hhqzivcYAbh/VuAtImD0RjEr5UMO2/elTYnurrdMvZOWhRA==}
+  serialize-javascript@7.1.7:
+    resolution: {integrity: sha512-1UgUFZEUwMlyfcBUsxdfjTLgmoOP0WRIdmcMUbolVmy/SuL85kt1KUaz2TepFLrG+May/bOCEae8Cm8zq4RtAQ==}
     engines: {node: '>=20.0.0'}
 
-  seroval-plugins@1.9.1:
-    resolution: {integrity: sha512-tu5L02e0+ebhJpw7ODw10mUvGiRiAJxswfW8qqNEyCA+FjXGOutG48e3sp/kkMY9Fs9xrBVs+JI94SNstRTpDw==}
+  seroval-plugins@1.9.4:
+    resolution: {integrity: sha512-+jArv9SjFOmQ8zs+43Hq4RJy4II6vp3y9/dgLOn6Ko2LxJZE5VBlDCL+CF/uQd+TOkckqLy+eXaIMuVRA6i3eA==}
     engines: {node: '>=20'}
     peerDependencies:
       seroval: ^1.8.0
 
-  seroval@1.9.6:
-    resolution: {integrity: sha512-sB5G7jhKffvevGY3+6uljNunyWXi+dYDuDFlYt6/s2To1NQzotXo/8WG3qI42EkE8C7qyQf2gSjtZo+ryBx/rQ==}
+  seroval@1.9.12:
+    resolution: {integrity: sha512-sJu8ZdqN4hyo0IDIezc+1/Gi570hcNTfg1fD+sLKiAd2pX/Ap4jcYonlY0D0SBtBoS5lioor/cGyHZZXJtM+vA==}
     engines: {node: '>=20'}
 
   set-cookie-parser@3.2.3:
@@ -3282,8 +3282,8 @@ packages:
       '@types/node':
         optional: true
 
-  shell-quote@1.12.0:
-    resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
+  shell-quote@1.12.1:
+    resolution: {integrity: sha512-sQ6hnTp4V2/qmAV5HniaAkzIuAO6BmdVkf4V98XJEXNP8PMDf5OLyPBGyia3cXuL24QSD3moZ36UFV3FgUyPZA==}
     engines: {node: '>= 0.4'}
 
   signal-exit@4.1.0:
@@ -3402,8 +3402,8 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  unist-util-is@6.0.1:
-    resolution: {integrity: sha512-LsiILbtBETkDz8I9p1dQ0uyRUWuaQzd/cuEeS1hoRSyW5E5XGmTzlwY1OrNzzakGowI9Dr/I8HVaw4hTtnxy8g==}
+  unist-util-is@6.0.2:
+    resolution: {integrity: sha512-HVCAXUlyOkFxf2ep5B0ynE6lrmMpC0KJnlmc2tbmFnDyVRJF27n9LObAN+7IBI9ku+7vgiYwBOnp0666gH5RnA==}
 
   unist-util-stringify-position@4.0.0:
     resolution: {integrity: sha512-0ASV06AAoKCDkS2+xw5RXJywruurpbC4JZSm7nr7MOt1ojAzvyyaO+UxZf18j8FCF6kmzCZKcAgN/yu2gm2XgQ==}
@@ -3667,7 +3667,7 @@ snapshots:
 
   '@11ty/gray-matter@3.1.1':
     dependencies:
-      js-yaml: 5.6.1
+      js-yaml: 5.6.2
       section-matter: 1.0.0
 
   '@adobe/css-tools@4.5.0': {}
@@ -3863,7 +3863,7 @@ snapshots:
       p-limit: 6.2.0
       picomatch: 4.0.7
       pluralize: 8.0.0
-      serialize-javascript: 7.1.6
+      serialize-javascript: 7.1.7
       tinyglobby: 0.2.17
       typescript: 7.1.2
       yaml: 2.9.1
@@ -4388,7 +4388,7 @@ snapshots:
       enhanced-resolve: 5.27.3
       jiti: 2.7.0
       lightningcss: 1.33.0
-      magic-string: 1.5.3
+      magic-string: 1.5.4
       source-map-js: 1.3.0
       tailwindcss: 4.3.5
 
@@ -4636,9 +4636,9 @@ snapshots:
     dependencies:
       '@tanstack/history': 1.162.6
       cookie-es: 3.1.1
-      isbot: 5.2.6
-      seroval: 1.9.6
-      seroval-plugins: 1.9.1(seroval@1.9.6)
+      isbot: 5.2.11
+      seroval: 1.9.12
+      seroval-plugins: 1.9.4(seroval@1.9.12)
 
   '@tanstack/router-devtools-core@1.168.7(@tanstack/router-core@1.173.1)(csstype@3.2.4)':
     dependencies:
@@ -4688,7 +4688,7 @@ snapshots:
       '@babel/generator': 7.29.21
       '@babel/parser': 7.29.21
       '@babel/types': 7.29.20
-      ansis: 4.6.0
+      ansis: 4.6.2
       babel-dead-code-elimination: 1.0.12
       diff: 9.0.0
       pathe: 2.0.3
@@ -4701,7 +4701,7 @@ snapshots:
       '@tanstack/router-core': 1.173.1
       '@tanstack/start-fn-stubs': 1.162.1
       '@tanstack/start-storage-context': 1.167.44
-      seroval: 1.9.6
+      seroval: 1.9.12
 
   '@tanstack/start-fn-stubs@1.162.1': {}
 
@@ -4720,7 +4720,7 @@ snapshots:
       lightningcss: 1.33.0
       pathe: 2.0.3
       picomatch: 4.0.7
-      seroval: 1.9.6
+      seroval: 1.9.12
       source-map: 0.7.6
       srvx: 1.0.11
       tinyglobby: 0.2.17
@@ -4751,7 +4751,7 @@ snapshots:
       '@tanstack/start-storage-context': 1.167.44
       cookie-es: 3.1.1
       fetchdts: 0.2.2
-      seroval: 1.9.6
+      seroval: 1.9.12
 
   '@tanstack/start-storage-context@1.167.44':
     dependencies:
@@ -4945,7 +4945,7 @@ snapshots:
       '@rolldown/pluginutils': 1.1.2
       es-module-lexer: 3.0.6
       estree-walker: 3.0.3
-      magic-string: 1.5.3
+      magic-string: 1.5.4
       obug: 3.0.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -4960,7 +4960,7 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
-      magic-string: 1.5.3
+      magic-string: 1.5.4
     optionalDependencies:
       msw: 3.0.13(@types/node@26.6.12)(typescript@7.1.2)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       vite: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
@@ -4979,7 +4979,7 @@ snapshots:
 
   ansi-styles@6.2.3: {}
 
-  ansis@4.6.0: {}
+  ansis@4.6.2: {}
 
   anynum@1.0.1: {}
 
@@ -5021,7 +5021,7 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.514
+      electron-to-chromium: 1.5.516
       node-releases: 2.0.71
       update-browserslist-db: 1.4.1(browserslist@4.30.0)
 
@@ -5158,7 +5158,7 @@ snapshots:
       domelementtype: 2.3.0
       domhandler: 5.0.3
 
-  electron-to-chromium@1.5.514: {}
+  electron-to-chromium@1.5.516: {}
 
   emoji-regex@10.6.0: {}
 
@@ -5331,7 +5331,7 @@ snapshots:
     dependencies:
       is-inside-container: 1.0.0
 
-  isbot@5.2.6: {}
+  isbot@5.2.11: {}
 
   jiti@2.7.0: {}
 
@@ -5343,7 +5343,7 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  js-yaml@5.6.1:
+  js-yaml@5.6.2:
     dependencies:
       argparse: 3.0.5
 
@@ -5358,7 +5358,7 @@ snapshots:
   launch-editor@2.14.2:
     dependencies:
       picocolors: 1.1.1
-      shell-quote: 1.12.0
+      shell-quote: 1.12.1
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -5421,7 +5421,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  magic-string@1.5.3:
+  magic-string@1.5.4:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
@@ -5494,7 +5494,7 @@ snapshots:
   mdast-util-phrasing@4.1.0:
     dependencies:
       '@types/mdast': 4.0.4
-      unist-util-is: 6.0.1
+      unist-util-is: 6.0.2
 
   mdast-util-to-markdown@2.2.6:
     dependencies:
@@ -5892,13 +5892,13 @@ snapshots:
 
   semver@7.8.6: {}
 
-  serialize-javascript@7.1.6: {}
+  serialize-javascript@7.1.7: {}
 
-  seroval-plugins@1.9.1(seroval@1.9.6):
+  seroval-plugins@1.9.4(seroval@1.9.12):
     dependencies:
-      seroval: 1.9.6
+      seroval: 1.9.12
 
-  seroval@1.9.6: {}
+  seroval@1.9.12: {}
 
   set-cookie-parser@3.2.3: {}
 
@@ -5935,7 +5935,7 @@ snapshots:
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 26.6.12
 
-  shell-quote@1.12.0: {}
+  shell-quote@1.12.1: {}
 
   signal-exit@4.1.0: {}
 
@@ -6064,7 +6064,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  unist-util-is@6.0.1:
+  unist-util-is@6.0.2:
     dependencies:
       '@types/unist': 3.0.3
 
@@ -6075,12 +6075,12 @@ snapshots:
   unist-util-visit-parents@6.1.0:
     dependencies:
       '@types/unist': 3.0.3
-      unist-util-is: 6.0.1
+      unist-util-is: 6.0.2
 
   unist-util-visit@5.2.0:
     dependencies:
       '@types/unist': 3.0.3
-      unist-util-is: 6.0.1
+      unist-util-is: 6.0.2
       unist-util-visit-parents: 6.1.0
 
   universal-github-app-jwt@2.2.2: {}
@@ -6154,7 +6154,7 @@ snapshots:
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
-      magic-string: 1.5.3
+      magic-string: 1.5.4
       obug: 3.0.0
       picomatch: 4.0.7
       std-env: 4.3.0
