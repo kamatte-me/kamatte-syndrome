@@ -476,8 +476,8 @@ importers:
         specifier: 3.0.13
         version: 3.0.13(@types/node@26.6.12)(typescript@7.1.2)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       nitro:
-        specifier: 3.0.26122300
-        version: 3.0.26122300
+        specifier: 3.0.26123000
+        version: 3.0.26123000
       rollup-plugin-visualizer:
         specifier: 7.3.0
         version: 7.3.0(rolldown@1.6.0)
@@ -2950,8 +2950,8 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
-  nitro@3.0.26122300:
-    resolution: {integrity: sha512-VSoemesx9g+tH+/HjroMywLaBc8XEBoQf3GKKf4r/ihlxM2OfBnIhVXl9Yj3LpTj2qvgufd3DLDB/OOEJ2oavQ==}
+  nitro@3.0.26123000:
+    resolution: {integrity: sha512-1Y83TpkCleMoT+ol9HLqJizjnjcdW6Ppa9ijjEOzle/hN2SRrbM6fT/fOiFKur5RbDbj47N4EqHKBUyyRLP7Wg==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -5689,7 +5689,7 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  nitro@3.0.26122300:
+  nitro@3.0.26123000:
     dependencies:
       crossws: 0.4.17(srvx@1.0.11)
       env-runner: 0.3.15
